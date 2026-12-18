@@ -31,27 +31,31 @@ const fallenChrono = [...fallenList].sort(
 const eras = [
   {
     id: 'early',
-    title: '1994–2011 · Classical Search, Exact Bounds & Trivia',
-    subtitle: 'Deterministic trees, rollout evaluation, and open-domain QA.',
-    items: fallenChrono.filter((c) => c.decisive_year <= 2011)
+    badge: '1994–2014',
+    title: '1994–2014 · Stochastic Rollouts & Foundational Search',
+    subtitle: 'Early rollout equity engines surpassing human grandmasters in Backgammon (1995–2010), alongside early Checkers, Chess, and Jeopardy! breakthroughs.',
+    items: fallenChrono.filter((c) => c.decisive_year <= 2014)
   },
   {
     id: 'deep-rl',
-    title: '2015–2020 · Deep RL, CFR+ & Arcade Benchmarks',
-    subtitle: 'Imperfect-information poker, restricted MOBAs, and Atari 57.',
+    badge: '2015–2020',
+    title: '2015–2020 · Classical Board Completion, Poker, Dota 2 & Atari 57',
+    subtitle: 'AlphaGo/AlphaZero completing classical board games, CFR+ solving Limit/NL Hold’em, OpenAI Five (17-hero Dota 2), and Agent57.',
     items: fallenChrono.filter((c) => c.decisive_year >= 2015 && c.decisive_year <= 2020)
   },
   {
     id: 'multimodal',
-    title: '2021–2025 · Physical Racing, Geolocation & Specialized Perceptual',
-    subtitle: 'Real-world drones, Street View geolocation, and clean forensic stills.',
+    badge: '2021–2025',
+    title: '2021–2025 · Racing, Drones, Bridge Declarer, Grid Solvers, Trivia & Audio',
+    subtitle: 'GT Sophy & Swift drone racing, NooK declarer play, Scrabble/Morpion Solitaire solvers, LLM trivia distractors, and ESC-50 audio classifiers.',
     items: fallenChrono.filter((c) => c.decisive_year >= 2021 && c.decisive_year <= 2025)
   },
   {
     id: 'wave-2026',
-    title: '2026 Surge · Six Domains Crossed in a Single Year',
+    badge: '2026',
+    title: '2026 Surge · Imperfect-Info, RTS, Cryptics, Small-Pool TCGs & Persuasion',
     subtitle:
-      'Stratego (Ataraxos), Generals.io (Average Joe), Cryptic Crosswords (Darmok), Small-Pool TCGs (The Rogue AI), Pure Transport/Closed-Grid Factories, and Unconstrained Persuasion.',
+      'Eight categories crossing or completing in 2026—led by Stratego (Ataraxos), Generals.io (Average Joe), Cryptic Crosswords (Darmok), Cyberpunk TCG (The Rogue AI), and Unconstrained Persuasion.',
     items: fallenChrono.filter((c) => c.decisive_year >= 2026)
   }
 ];
@@ -819,7 +823,7 @@ const tierShortMap: Record<string, string> = {
               <div class="surface-alt rounded-lg px-2.5 py-1.5 text-center">
                 <div class="text-base font-bold" style="color: var(--fallen);">{era.items.length}</div>
                 <div class="text-[10px] uppercase" style="color: var(--text-subtle);">
-                  {era.id === 'wave-2026' ? '2026' : era.title.split(' ')[0]}
+                  {era.badge}
                 </div>
               </div>
             ))}
