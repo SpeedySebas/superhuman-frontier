@@ -75,29 +75,43 @@ export interface Dataset {
 export const REPO_URL = 'https://github.com/SpeedySebas/superhuman-frontier';
 export const SITE_URL = 'https://speedysebas.github.io/superhuman-frontier';
 
+export const GROUP_META: Record<CategoryGroup, { label: string; short: string }> = {
+  'Core Games': { label: 'Games', short: 'Games' },
+  'Perceptual & Forensic': { label: 'Sound & Fakes', short: 'Sound & Fakes' },
+  'Subjective & Creative': { label: 'Writing, Art & Debate', short: 'Creative & Debate' }
+};
+
+export const BOTTLENECK_LABELS: Record<Bottleneck, string> = {
+  'Inference Latency': 'Too slow in real time',
+  'Modality Gaps': 'Vision or physical gaps',
+  'Compute Budget': 'Too expensive to search/train',
+  'Verification Ceiling': 'Hard to verify or score'
+};
+
 export const PROOF_TIER_META: Record<
   ProofTier,
   { short: string; label: string; tierNumber: string; description: string }
 > = {
   direct_h2h: {
-    short: 'Direct H2H',
-    label: 'Tier 1 · Direct H2H',
+    short: 'Head-to-head',
+    label: 'Tier 1: Beat the champ head-to-head',
     tierNumber: 'Tier 1',
-    description: 'Defeated the reigning world #1 or world championship field in a regulated, fair match.'
+    description:
+      'Beat the reigning world #1 or a championship field in fair regulated matches.'
   },
   mathematical_proof: {
-    short: 'Mathematical Proof',
-    label: 'Tier 2 · Mathematical',
+    short: 'Math solve',
+    label: 'Tier 2: Solved the math',
     tierNumber: 'Tier 2',
     description:
-      'Formally weakly/strongly solved or proven near-Nash optimal with exploitability below human error.'
+      'Formally solved or proven close enough to optimal play that its mistakes stay below human error rates.'
   },
   statistical_extrapolation: {
-    short: 'Statistical (>95%)',
-    label: 'Tier 3 · Statistical (>95%)',
+    short: 'Stats (>95%)',
+    label: 'Tier 3: Overwhelming ladder/study stats',
     tierNumber: 'Tier 3',
     description:
-      'Overwhelming Elo/ladder dominance or large-sample controlled evidence proving >95% probability of matching or beating world #1.'
+      'Sustained #1 ranked ladder dominance or controlled study stats proving >95% odds of matching world #1.'
   }
 };
 
@@ -132,8 +146,7 @@ export function buildChallengeIssueUrl(
   const params = new URLSearchParams({
     template,
     title: `${prefix} ${categoryId}: ${categoryName}`,
-    category_id: `${categoryId} — ${categoryName}`
+    category_id: `${categoryId} - ${categoryName}`
   });
   return `${REPO_URL}/issues/new?${params.toString()}`;
 }
-

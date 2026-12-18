@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://speedysebas.github.io/superhuman-frontier/data/schema.json",
-  "title": "Superhuman AI Frontier Canonical Dataset",
-  "description": "Schema for the 44 canonical AI frontier categories (18 Fallen + 26 Unsolved as of December 17, 2026).",
+  "title": "Superhuman AI Scoreboard Dataset",
+  "description": "Schema for the 44 tracked categories (18 fallen, 26 still human as of December 17, 2026).",
   "type": "object",
   "required": ["version", "as_of", "summary", "categories"],
   "additionalProperties": false,

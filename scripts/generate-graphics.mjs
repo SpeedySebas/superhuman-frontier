@@ -28,16 +28,7 @@ const fallen = dataset.categories.filter((c) => c.status === 'fallen');
 const unsolved = dataset.categories.filter((c) => c.status === 'unsolved');
 const highThreats = unsolved.filter((c) => c.threat_level === 'high');
 
-const fallenPct = ((fallen.length / dataset.summary.total) * 100).toFixed(1);
-const unsolvedPct = ((unsolved.length / dataset.summary.total) * 100).toFixed(1);
-
-const groups = ['Core Games', 'Perceptual & Forensic', 'Subjective & Creative'].map((g) => ({
-  name: g,
-  fallen: fallen.filter((c) => c.group === g).length,
-  unsolved: unsolved.filter((c) => c.group === g).length
-}));
-
-const wave2026 = fallen.filter((c) => c.year_fallen === '2026' || c.canonical_number === 12);
+const wave2026 = fallen.filter((c) => c.decisive_year === 2026);
 const priorCount = fallen.length - wave2026.length;
 
 function escapeHtml(s) {
@@ -48,7 +39,31 @@ function escapeHtml(s) {
     .replaceAll('"', '&quot;');
 }
 
+function renderWaffleTiles(small = false) {
+  const size = small ? 28 : 34;
+  const fontSize = small ? 11 : 12;
+  const fallenTiles = fallen
+    .map(
+      (c) =>
+        `<div style="width:${size}px;height:${size}px;background:#E3F1E9;border:1.5px solid #176846;color:#176846;font-family:Consolas,monospace;font-size:${fontSize}px;font-weight:700;display:flex;align-items:center;justify-content:center;border-radius:2px;">${String(c.canonical_number).padStart(2, '0')}</div>`
+    )
+    .join('');
+  const unsolvedTiles = unsolved
+    .map((c) => {
+      const high = c.threat_level === 'high';
+      const bg = high ? '#FFF3D6' : '#FCECE7';
+      const border = high ? '#A65D00' : '#C9421E';
+      const color = high ? '#A65D00' : '#C9421E';
+      const bw = high ? '2px' : '1.5px';
+      return `<div style="width:${size}px;height:${size}px;background:${bg};border:${bw} solid ${border};color:${color};font-family:Consolas,monospace;font-size:${fontSize}px;font-weight:700;display:flex;align-items:center;justify-content:center;border-radius:2px;">${String(c.canonical_number).padStart(2, '0')}</div>`;
+    })
+    .join('');
+
+  return { fallenTiles, unsolvedTiles };
+}
+
 function buildOgHtml() {
+  const { fallenTiles, unsolvedTiles } = renderWaffleTiles(false);
   return `<!doctype html>
 <html>
 <head>
@@ -58,171 +73,141 @@ function buildOgHtml() {
   body {
     width: 1200px;
     height: 630px;
-    background: #0B0E13;
-    color: #F3F5F8;
+    background: #F6F3EB;
+    color: #1A1917;
     font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
-    padding: 56px 64px;
+    padding: 46px 56px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    position: relative;
-    overflow: hidden;
   }
-  .grid-bg {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
-    background-size: 40px 40px;
-    pointer-events: none;
-  }
-  .content { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
-  .eyebrow {
-    font-family: Consolas, "Courier New", monospace;
-    font-size: 16px;
-    letter-spacing: 0.14em;
-    color: #9CA5B4;
-    text-transform: uppercase;
+  .mono { font-family: Consolas, "Courier New", monospace; }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+  .top-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    border-bottom: 1.5px solid #1A1917;
+    padding-bottom: 14px;
+    font-size: 15px;
+    color: #555047;
   }
-  .pill {
-    border: 1px solid #2C3647;
-    background: #141922;
-    padding: 6px 14px;
-    border-radius: 6px;
-    color: #E2E8F0;
-    font-size: 14px;
-  }
-  .headline {
-    margin-top: 22px;
-    font-size: 62px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.08;
-  }
-  .fallen-num { color: #2DD4BF; }
-  .unsolved-num { color: #60A5FA; }
-  .subtitle {
-    margin-top: 18px;
-    font-size: 24px;
-    line-height: 1.4;
-    color: #A1AAB8;
-    max-width: 960px;
-  }
-  .bar-wrap { margin-top: 28px; }
-  .bar-labels {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-    font-family: Consolas, monospace;
-    font-size: 14.5px;
-    margin-bottom: 10px;
-  }
-  .bar {
-    height: 22px;
-    width: 100%;
-    border-radius: 999px;
-    overflow: hidden;
-    display: flex;
-    border: 1px solid #2C3647;
-    background: #141922;
-  }
-  .cards {
+  .mid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: 22px;
+    grid-template-columns: 0.98fr 1.12fr;
+    gap: 32px;
+    align-items: center;
   }
-  .card {
-    background: #131820;
-    border: 1px solid #263040;
-    border-radius: 12px;
-    padding: 18px 20px;
-  }
-  .card-title { font-size: 15px; color: #9CA5B4; font-weight: 600; }
-  .card-nums {
-    margin-top: 8px;
-    font-family: Consolas, monospace;
-    font-size: 20px;
+  .h1 {
+    font-size: 54px;
     font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .sub {
+    margin-top: 16px;
+    font-size: 20px;
+    line-height: 1.45;
+    color: #555047;
+  }
+  .groups {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #555047;
+    line-height: 1.5;
     white-space: nowrap;
   }
+  .map-box {
+    background: #FCFBF7;
+    border: 2px solid #1A1917;
+    box-shadow: 5px 5px 0 #1A1917;
+    padding: 20px 22px;
+  }
+  .map-hdr {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #555047;
+    border-bottom: 1px solid #D8D1C2;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .tile-sec-label {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .grid-6 { display: grid; grid-template-columns: repeat(6, 34px); gap: 5px; }
+  .grid-7 { display: grid; grid-template-columns: repeat(7, 34px); gap: 5px; }
   .footer {
+    border-top: 1px solid #D8D1C2;
+    padding-top: 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-top: 1px solid #252E3D;
-    padding-top: 18px;
-    font-family: Consolas, monospace;
-    font-size: 16px;
-    color: #9CA5B4;
+    font-size: 15px;
+    color: #555047;
   }
   .cta {
+    background: #C9421E;
     color: #FFFFFF;
-    background: #1D4ED8;
+    border: 1.5px solid #1A1917;
+    box-shadow: 3px 3px 0 #1A1917;
     padding: 8px 16px;
-    border-radius: 8px;
-    font-weight: 600;
+    font-weight: 700;
+    font-size: 14px;
   }
 </style>
 </head>
 <body>
-  <div class="grid-bg"></div>
-  <div class="content">
+  <div class="mono top-meta">
+    <span><strong style="color:#1A1917;">superhuman frontier</strong> · 44 categories tracked</span>
+    <span>snapshot: dec 17, 2026</span>
+  </div>
+
+  <div class="mid">
     <div>
-      <div class="eyebrow">
-        <span>SUPERHUMAN AI FRONTIER TRACKER · CANONICAL v${escapeHtml(dataset.version)}</span>
-        <span class="pill">AS OF DEC 17, 2026</span>
+      <div class="serif h1">
+        <div style="color:#176846;">${fallen.length} fallen.</div>
+        <div style="color:#C9421E;">${unsolved.length} still human.</div>
       </div>
-      <div class="headline">
-        <span class="fallen-num">${fallen.length} Fallen</span>
-        <span style="color:#4B5563"> · </span>
-        <span class="unsolved-num">${unsolved.length} Still Human</span>
+      <div class="sub">
+        Where autonomous AI beats the best human on earth, and where top humans still win.
+        No average-human benchmarks or memory-reading shortcuts.
       </div>
-      <div class="subtitle">
-        Mapping the exact boundary where autonomous machines beat the best human on Earth—verified across Direct H2H, Mathematical Proof, and &gt;95% Statistical Extrapolation.
-      </div>
-      <div class="bar-wrap">
-        <div class="bar-labels">
-          <span style="color:#2DD4BF">${fallen.length} Checked-Off (${fallenPct}%)</span>
-          <span style="color:#F87171">High Threat Near-Misses: #12 Expanding TCGs · #14 Full-Roster MOBAs</span>
-          <span style="color:#60A5FA">${unsolved.length} Unsolved (${unsolvedPct}%)</span>
-        </div>
-        <div class="bar">
-          <div style="width:${fallenPct}%; background:#14B8A6;"></div>
-          <div style="width:${unsolvedPct}%; background:#2563EB;"></div>
-        </div>
-      </div>
-      <div class="cards">
-        ${groups
-          .map(
-            (g) => `
-          <div class="card">
-            <div class="card-title">${escapeHtml(g.name)}</div>
-            <div class="card-nums">
-              <span style="color:#2DD4BF">${g.fallen} Fallen</span>
-              <span style="color:#4B5563"> / </span>
-              <span style="color:#60A5FA">${g.unsolved} Unsolved</span>
-            </div>
-          </div>`
-          )
-          .join('')}
+      <div class="mono groups">
+        games: 14 / 19 &nbsp;·&nbsp; sound &amp; fakes: 3 / 2 &nbsp;·&nbsp; writing, art &amp; debate: 1 / 5
       </div>
     </div>
-    <div class="footer">
-      <span>github.com/SpeedySebas/superhuman-frontier</span>
-      <span class="cta">Prove Us Wrong → Submit a PR</span>
+
+    <div class="map-box">
+      <div class="mono map-hdr">
+        <span style="color:#1A1917;font-weight:700;">the 44-tile scoreboard</span>
+        <span>amber = close call (#12, #14)</span>
+      </div>
+      <div style="display:flex;gap:20px;align-items:flex-start;">
+        <div>
+          <div class="mono tile-sec-label" style="color:#176846;">fallen (${fallen.length})</div>
+          <div class="grid-6">${fallenTiles}</div>
+        </div>
+        <div>
+          <div class="mono tile-sec-label" style="color:#C9421E;">still human (${unsolved.length})</div>
+          <div class="grid-7">${unsolvedTiles}</div>
+        </div>
+      </div>
     </div>
+  </div>
+
+  <div class="mono footer">
+    <span>speedysebas.github.io/superhuman-frontier</span>
+    <span class="cta">prove us wrong -&gt;</span>
   </div>
 </body>
 </html>`;
 }
 
 function buildScoreboardHtml() {
+  const { fallenTiles, unsolvedTiles } = renderWaffleTiles(true);
   return `<!doctype html>
 <html>
 <head>
@@ -232,258 +217,208 @@ function buildScoreboardHtml() {
   body {
     width: 1600px;
     height: 900px;
-    background: #0B0E13;
-    color: #F3F5F8;
+    background: #F6F3EB;
+    color: #1A1917;
     font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
-    padding: 36px 48px;
+    padding: 28px 46px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    position: relative;
-    overflow: hidden;
   }
-  .grid-bg {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
-    background-size: 36px 36px;
-    pointer-events: none;
-  }
-  .wrap { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; justify-content: space-between; }
+  .mono { font-family: Consolas, "Courier New", monospace; }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
   .top {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    border-bottom: 1px solid #252E3D;
-    padding-bottom: 16px;
-  }
-  .mono { font-family: Consolas, "Courier New", monospace; }
-  .eyebrow {
-    font-size: 13.5px;
-    letter-spacing: 0.14em;
-    color: #9CA5B4;
-    text-transform: uppercase;
+    border-bottom: 2px solid #1A1917;
+    padding-bottom: 12px;
   }
   .h1 {
-    margin-top: 6px;
-    font-size: 48px;
+    font-size: 46px;
     font-weight: 700;
     letter-spacing: -0.03em;
-    line-height: 1.05;
+    line-height: 1.02;
+    margin-top: 4px;
   }
-  .badge {
-    border: 1px solid #2E384A;
-    background: #141922;
+  .note-box {
+    border: 1.5px solid #1A1917;
+    background: #FCFBF7;
     padding: 8px 14px;
-    border-radius: 8px;
-    font-size: 14px;
-    color: #CBD5E1;
+    font-size: 13px;
+    color: #1A1917;
+    box-shadow: 3px 3px 0 #1A1917;
   }
-  .bar-row { margin-top: 14px; }
-  .bar-meta {
-    display: flex;
-    justify-content: space-between;
-    font-size: 15px;
-    margin-bottom: 7px;
-  }
-  .bar {
-    height: 16px;
-    border-radius: 999px;
-    overflow: hidden;
-    display: flex;
-    border: 1px solid #2A3444;
-    background: #141922;
-  }
-  .columns {
+  .cols {
     display: grid;
     grid-template-columns: 1fr 1.12fr;
-    gap: 22px;
-    margin-top: 18px;
+    gap: 24px;
+    margin-top: 16px;
     flex: 1;
     min-height: 0;
   }
-  .panel {
-    background: #121720;
-    border: 1px solid #252E3D;
-    border-radius: 14px;
-    padding: 18px 22px;
+  .sheet {
+    background: #FCFBF7;
+    border: 1.5px solid #1A1917;
+    padding: 16px 22px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
-  .panel-hdr {
+  .sec-hdr {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #222B3A;
+    align-items: baseline;
+    border-bottom: 1.5px solid #1A1917;
+    padding-bottom: 8px;
   }
-  .panel-title { font-size: 18px; font-weight: 700; }
-  .list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
-  .item {
-    background: #181F2B;
-    border: 1px solid #283244;
-    border-radius: 8px;
-    padding: 9px 12px;
-    font-size: 13.5px;
-    line-height: 1.3;
+  .row-item {
+    border-bottom: 1px solid #D8D1C2;
+    padding: 7px 0;
   }
-  .item-threat {
-    background: rgba(239, 68, 68, 0.10);
-    border: 1px solid rgba(248, 113, 113, 0.42);
-    border-radius: 8px;
-    padding: 11px 14px;
-    font-size: 14px;
-    line-height: 1.35;
+  .row-item:last-child { border-bottom: 0; }
+  .threat-item {
+    background: #FFF3D6;
+    border: 1.5px solid #A65D00;
+    padding: 10px 14px;
+    margin-top: 10px;
   }
-  .tag-fallen { color: #2DD4BF; font-weight: 700; }
-  .tag-threat { color: #F87171; font-weight: 700; }
-  .tag-unsolved { color: #60A5FA; font-weight: 700; }
-  .sub-grid {
+  .mini-cols {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-top: 12px;
-  }
-  .mini {
-    background: #171E29;
-    border: 1px solid #263143;
-    border-radius: 8px;
-    padding: 11px 12px;
+    gap: 14px;
+    margin-top: 14px;
+    border-top: 1px solid #D8D1C2;
+    padding-top: 12px;
   }
   .footer {
     margin-top: 14px;
     padding-top: 12px;
-    border-top: 1px solid #252E3D;
+    border-top: 1.5px solid #1A1917;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 14.5px;
-    color: #9CA5B4;
+    font-size: 14px;
+    color: #555047;
   }
 </style>
 </head>
 <body>
-  <div class="grid-bg"></div>
-  <div class="wrap">
+  <div class="top">
     <div>
-      <div class="top">
-        <div>
-          <div class="mono eyebrow">SUPERHUMAN AI FRONTIER SCOREBOARD · DEC 17, 2026 · 44 CANONICAL CATEGORIES</div>
-          <div class="h1">
-            <span style="color:#2DD4BF">${fallen.length} Fallen</span>
-            <span style="color:#4B5563"> · </span>
-            <span style="color:#60A5FA">${unsolved.length} Still Human</span>
-          </div>
+      <div class="mono" style="font-size:14px;color:#555047;">
+        superhuman frontier · snapshot dec 17, 2026 · 44 categories
+      </div>
+      <div class="serif h1">
+        <span style="color:#176846;">${fallen.length} fallen.</span>
+        <span style="color:#C9421E;margin-left:14px;">${unsolved.length} still human.</span>
+      </div>
+    </div>
+    <div class="mono note-box">
+      world-#1 bar · head-to-head, math, or &gt;95% ladder stats · fair rules
+    </div>
+  </div>
+
+  <div class="cols">
+    <!-- Left Column: Fallen + 2026 wave -->
+    <div class="sheet">
+      <div>
+        <div class="sec-hdr">
+          <span class="serif" style="font-size:22px;font-weight:700;color:#176846;">the 2026 fallen wave (${wave2026.length})</span>
+          <span class="mono" style="font-size:12px;color:#555047;">+${priorCount} earlier (1994-2025)</span>
         </div>
-        <div class="mono badge">World-#1 Bar · 3 Proof Tiers · Anti-Loophole Carve-Outs</div>
+
+        <div style="margin-top:4px;">
+          ${wave2026
+            .slice(0, 8)
+            .map(
+              (c) => `
+            <div class="row-item">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
+                <span style="font-size:13.5px;font-weight:700;color:#1A1917;">#${String(c.canonical_number).padStart(2, '0')} ${escapeHtml(c.name)}</span>
+                <span class="mono" style="font-size:11px;color:#176846;white-space:nowrap;">${escapeHtml(c.proof_tier.replace('_', ' '))}</span>
+              </div>
+              <div style="font-size:11.5px;color:#555047;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.flagship_agent)}</div>
+            </div>`
+            )
+            .join('')}
+        </div>
       </div>
 
-      <div class="bar-row">
-        <div class="mono bar-meta">
-          <span style="color:#2DD4BF">${fallen.length} Checked Off (${fallenPct}%)</span>
-          <span style="color:#9CA5B4">Core Games: 14 / 19 &nbsp;|&nbsp; Perceptual &amp; Forensic: 3 / 2 &nbsp;|&nbsp; Subjective &amp; Creative: 1 / 5</span>
-          <span style="color:#60A5FA">${unsolved.length} Unsolved (${unsolvedPct}%)</span>
-        </div>
-        <div class="bar">
-          <div style="width:${fallenPct}%; background:#14B8A6;"></div>
-          <div style="width:${unsolvedPct}%; background:#2563EB;"></div>
+      <div style="background:#EDE8DC;border:1px solid #D8D1C2;padding:10px 12px;margin-top:8px;">
+        <div class="mono" style="font-size:11px;font-weight:700;color:#176846;">1994-2025 ALSO FALLEN (${priorCount})</div>
+        <div style="font-size:12px;color:#1A1917;margin-top:3px;line-height:1.35;">
+          Chess, Go, Checkers, Shogi · Backgammon · Poker · Bridge declarer play · 17-hero Dota 2 · GT Sophy &amp; Swift drones · Atari 57 · Jeopardy! &amp; trivia · Scrabble &amp; grid solvers · ESC-50 sound sorting
         </div>
       </div>
     </div>
 
-    <div class="columns">
-      <div class="panel">
-        <div>
-          <div class="panel-hdr">
-            <span class="panel-title" style="color:#2DD4BF">✓ The 2026 Fallen Wave (${wave2026.length} Flagships)</span>
-            <span class="mono" style="font-size:12px; color:#9CA5B4;">+${priorCount} Prior / Multi-Year (1994–2026)</span>
+    <!-- Right Column: Still Human + 44-tile map + High-threat near misses -->
+    <div class="sheet">
+      <div>
+        <div class="sec-hdr">
+          <span class="serif" style="font-size:22px;font-weight:700;color:#C9421E;">still human (${unsolved.length}) &amp; close calls</span>
+          <span class="mono" style="font-size:12px;color:#555047;">44-tile map below</span>
+        </div>
+
+        ${highThreats
+          .map(
+            (c) => `
+          <div class="threat-item">
+            <div class="mono" style="font-size:11.5px;font-weight:700;color:#A65D00;">
+              CLOSE CALL · STILL HUMAN #${String(c.canonical_number).padStart(2, '0')}
+            </div>
+            <div style="font-size:16px;font-weight:700;color:#1A1917;margin-top:2px;">${escapeHtml(c.name)}</div>
+            <div style="font-size:12.5px;color:#555047;margin-top:3px;line-height:1.35;">
+              <strong style="color:#1A1917;">${escapeHtml(c.closest_challenger.name)}:</strong> ${escapeHtml(c.closest_challenger.why_falls_short)}
+            </div>
+          </div>`
+          )
+          .join('')}
+
+        <div class="mini-cols">
+          <div>
+            <div class="mono" style="font-size:12px;font-weight:700;color:#C9421E;">GAMES (19)</div>
+            <div style="font-size:12.5px;color:#555047;margin-top:4px;line-height:1.4;">
+              Factorio Space Age, NetHack/DCSS streaks, War in the East 2, MIT Mystery Hunt, Full-Press Diplomacy, Trackmania COTD, EVE Online
+            </div>
           </div>
-          <div class="list">
-            ${wave2026
-              .map(
-                (c) => `
-              <div class="item">
-                <div class="mono" style="font-size:11.5px;">
-                  <span class="tag-fallen">FALLEN #${String(c.canonical_number).padStart(2, '0')} · ${escapeHtml(c.year_fallen)}</span>
-                  <span style="color:#64748B;"> · </span>
-                  <span style="color:#CBD5E1;">${escapeHtml(c.proof_tier.toUpperCase())}</span>
-                </div>
-                <div style="font-weight:600; margin-top:2px; color:#F1F5F9;">${escapeHtml(c.name)}</div>
-                <div style="font-size:12px; color:#9CA5B4; margin-top:2px;">${escapeHtml(c.flagship_agent)}</div>
-              </div>`
-              )
-              .join('')}
+          <div>
+            <div class="mono" style="font-size:12px;font-weight:700;color:#C9421E;">SOUND &amp; FAKES (2)</div>
+            <div style="font-size:12.5px;color:#555047;margin-top:4px;line-height:1.4;">
+              Compressed deepfake video (CharadesDF 53.7% vs 78.4%), weird sound riddles &amp; old photos (YearGuessr)
+            </div>
+          </div>
+          <div>
+            <div class="mono" style="font-size:12px;font-weight:700;color:#C9421E;">CREATIVE &amp; DEBATE (5)</div>
+            <div style="font-size:12.5px;color:#555047;margin-top:4px;line-height:1.4;">
+              Word-capped debate, full-length novels, top-tier comedy, original songwriting, inventing new art styles
+            </div>
           </div>
         </div>
-        <div class="item" style="margin-top:10px; border-color:#264543; background:#111F21;">
-          <div class="mono" style="font-size:11.5px; color:#2DD4BF; font-weight:700;">+13 ADDITIONAL FALLEN CATEGORIES (1994–2026)</div>
-          <div style="font-size:12px; color:#CBD5E1; margin-top:3px; line-height:1.35;">
-            Chess/Go/Checkers · Backgammon · Poker · Bridge Declarer · 17-Hero Dota 2 · GT Sophy &amp; Swift Drones · Atari 57 · Jeopardy!/Trivia · Scrabble/Grid · OpusSolver/OpenTTD · GeoGuessr PIGEON · Clean Stills · ESC-50
-          </div>
+        <div style="background:#EDE8DC;border:1px solid #D8D1C2;padding:9px 12px;margin-top:16px;font-size:12px;color:#555047;line-height:1.4;">
+          <strong style="color:#1A1917;">carve-outs keep it honest:</strong>
+          Ataraxos (Stratego) doesn't cross off 3D detective games. Darmok (Times Cryptics) doesn't cross off MIT Mystery Hunt. The Rogue AI (150-card Cyberpunk) doesn't cross off Magic: The Gathering.
         </div>
       </div>
 
-      <div class="panel">
+      <div style="border-top:1px solid #D8D1C2;padding-top:12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:14px;">
         <div>
-          <div class="panel-hdr">
-            <span class="panel-title" style="color:#60A5FA">Still Human: High-Threat &amp; Key Unsolved Frontiers</span>
-            <span class="mono" style="font-size:12px; color:#9CA5B4;">26 Open Categories</span>
-          </div>
-
-          <div class="list">
-            ${highThreats
-              .map(
-                (c) => `
-              <div class="item-threat">
-                <div class="mono" style="font-size:12px;">
-                  <span class="tag-threat">HIGH THREAT · UNSOLVED #${String(c.canonical_number).padStart(2, '0')}</span>
-                </div>
-                <div style="font-weight:700; margin-top:3px; color:#FFFFFF;">${escapeHtml(c.name)}</div>
-                <div style="font-size:12.5px; color:#E2E8F0; margin-top:3px;">
-                  <strong>Closest:</strong> ${escapeHtml(c.closest_challenger.name)} — ${escapeHtml(c.closest_challenger.why_falls_short)}
-                </div>
-              </div>`
-              )
-              .join('')}
-          </div>
-
-          <div class="sub-grid">
-            <div class="mini">
-              <div class="mono tag-unsolved" style="font-size:12px;">CORE GAMES (19)</div>
-              <div style="font-size:12.5px; color:#CBD5E1; margin-top:4px; line-height:1.35;">
-                Factorio Space Age · DCSS Survival · War in the East 2 · Mystery Hunt · Full-Press Diplomacy · Blood on the Clocktower · Trackmania COTD
-              </div>
-            </div>
-            <div class="mini">
-              <div class="mono tag-unsolved" style="font-size:12px;">PERCEPTUAL (2)</div>
-              <div style="font-size:12.5px; color:#CBD5E1; margin-top:4px; line-height:1.35;">
-                OOD &amp; Degraded Deepfakes (CharadesDF) · Acoustic Reasoning &amp; Archival Forensics (YearGuessr, Odd Echo)
-              </div>
-            </div>
-            <div class="mini">
-              <div class="mono tag-unsolved" style="font-size:12px;">CREATIVE (5)</div>
-              <div style="font-size:12.5px; color:#CBD5E1; margin-top:4px; line-height:1.35;">
-                Word-Capped Formal Debate · Complete Original Novels · Elite Comedy · Original Songwriting · Original Fine Art
-              </div>
-            </div>
-          </div>
+          <div class="mono" style="font-size:11px;color:#176846;font-weight:700;margin-bottom:5px;">FALLEN (18)</div>
+          <div style="display:grid;grid-template-columns:repeat(9,28px);gap:4px;">${fallenTiles}</div>
         </div>
-
-        <div class="item" style="margin-top:12px; border-color:#26364F; background:#141C2A;">
-          <span class="mono" style="color:#60A5FA; font-weight:700;">ANTI-LOOPHOLE RULE:</span>
-          <span style="color:#CBD5E1; font-size:13px;"> Every Unsolved entry explicitly links out-of-scope breakthroughs (e.g. Ataraxos ≠ 3D Detective; Darmok ≠ Mystery Hunt; The Rogue AI ≠ Magic: The Gathering).</span>
+        <div>
+          <div class="mono" style="font-size:11px;color:#C9421E;font-weight:700;margin-bottom:5px;">STILL HUMAN (26)</div>
+          <div style="display:grid;grid-template-columns:repeat(13,28px);gap:4px;">${unsolvedTiles}</div>
         </div>
       </div>
     </div>
+  </div>
 
-    <div class="mono footer">
-      <span>Live Scoreboard: https://speedysebas.github.io/superhuman-frontier/</span>
-      <span>Repo &amp; PRs: https://github.com/SpeedySebas/superhuman-frontier</span>
-      <span style="color:#FFFFFF; font-weight:700;">PROVE US WRONG →</span>
-    </div>
+  <div class="mono footer">
+    <span>scoreboard: https://speedysebas.github.io/superhuman-frontier/</span>
+    <span>repo &amp; prs: https://github.com/SpeedySebas/superhuman-frontier</span>
+    <span style="color:#C9421E;font-weight:700;">prove us wrong -&gt;</span>
   </div>
 </body>
 </html>`;

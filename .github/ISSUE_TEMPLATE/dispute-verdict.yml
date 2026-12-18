@@ -1,5 +1,5 @@
-name: "Dispute a Fallen Verdict or Scope Loophole"
-description: "Challenge an existing Fallen verdict, Tier 3 statistical extrapolation, or Explicit Carve-Out."
+name: "Dispute a Verdict or Carve-Out"
+description: "Push back on a fallen call, a Tier 3 statistical claim, or a carve-out that seems unfair."
 title: "[Dispute] "
 labels: ["dispute", "triage"]
 body:
@@ -13,19 +13,19 @@ body:
   - type: dropdown
     id: dispute_type
     attributes:
-      label: Nature of Dispute
+      label: What's Wrong With It?
       options:
-        - "Tier 3 statistical extrapolation does not exceed world #1"
-        - "Agent relied on unfair APM / memory-reading / rule loophole"
-        - "Category should be split (like Small-Pool vs. Expanding TCGs)"
-        - "Explicit carve-out unfairly excludes a valid flagship"
-        - "Citation or quantitative metric needs correction"
+        - "Tier 3 stats don't actually clear world #1 human play"
+        - "Bot used an unfair speed, click-rate, or memory-reading loophole"
+        - "Category should be split (like Small-Set vs. Expanding TCGs)"
+        - "A carve-out unfairly blocks a real win"
+        - "Link or score number needs a fix"
     validations:
       required: true
   - type: textarea
     id: argument
     attributes:
-      label: Technical Argument & Supporting Sources
-      description: "Provide specific evidence, counterexamples, or statistical gaps showing why the current classification or scope should change."
+      label: Why It Should Change (With Links)
+      description: "Lay out the counterexample, missing data, or scope bug and link any sources."
     validations:
       required: true

@@ -1,42 +1,47 @@
-# Superhuman AI Frontier
+# superhuman ai frontier
 
-> **18 Fallen · 26 Still Human** — An adversarial living scoreboard mapping the exact boundary of superhuman AI as of **December 17, 2026**.
+**18 fallen, 26 still human.** A plain-spoken scoreboard tracking where autonomous AI beats the best human on earth, and where top humans still win (snapshot: Dec 17, 2026).
 
 [![Validate & Build](https://github.com/SpeedySebas/superhuman-frontier/actions/workflows/ci.yml/badge.svg)](https://github.com/SpeedySebas/superhuman-frontier/actions/workflows/ci.yml)
 
-**Live Scoreboard:** [https://speedysebas.github.io/superhuman-frontier/](https://speedysebas.github.io/superhuman-frontier/)
-**Methodology:** [`METHODOLOGY.md`](METHODOLOGY.md) · **Audit Log:** [`CHANGELOG.md`](CHANGELOG.md) · **Prove Us Wrong:** [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- Live scoreboard: [https://speedysebas.github.io/superhuman-frontier/](https://speedysebas.github.io/superhuman-frontier/)
+- How we judge it: [`METHODOLOGY.md`](METHODOLOGY.md)
+- Audit notes: [`CHANGELOG.md`](CHANGELOG.md)
+- Think we got one wrong?: [`CONTRIBUTING.md`](CONTRIBUTING.md)
 
----
+## what this actually is
 
-## What This Is
+Most AI comparisons fall into one of two traps: either someone claims AI beat humans because a model beat average crowdworkers on a demo, or someone refuses to check anything off unless there was a televised world championship match.
 
-Think *Papers With Code* meets *AreWeSuperhumanYet*. Rather than tracking average-human benchmarks or vague capability claims, this repository maintains a single canonical dataset ([`data/categories.yaml`](data/categories.yaml)) tracking:
+This repo keeps one YAML file ([`data/categories.yaml`](data/categories.yaml)) tracking 44 specific categories across games, sound and media forensics, and writing, music, and art:
 
-1. **18 Checked-Off / Fallen Categories:** Domains where an autonomous system reliably equals or exceeds the **best human on Earth**, verified under one of three strict proof tiers (**Direct Head-to-Head Championship**, **Mathematical / Game-Theoretic Proof**, or **>95% Statistical Extrapolation**).
-2. **26 Unsolved Frontiers:** The remaining competitive game, perceptual/forensic, and subjective/creative arenas where no fair autonomous agent has crossed the world-#1 bar—complete with **In-Scope Flagships**, **Explicit Carve-Outs**, **Closest Challengers**, and **Core Bottlenecks**.
+1. **18 fallen categories.** Tasks where an autonomous bot reliably ties or beats the single best human on earth under fair rules, backed up by a championship win, a mathematical solve, or overwhelming ladder/study stats.
+2. **26 still-human categories.** The remaining games, perceptual tasks, and creative arenas where the best humans still come out ahead, along with the exact closest challenger and why narrow wins next door don't count.
 
-## High-Threat Watchlist (Closest Near-Misses)
-- **#12 — Large-Pool, Continuously Expanding, Text-Driven Combinatorial Card Games (1,000+ Cards):** *The Rogue AI* swept Cyberpunk TCG's 150-card launch set (Fallen #6), proving RL dominance on small pools—multi-expansion churn in MTG/Yu-Gi-Oh! remains the final wall.
-- **#14 — Unrestricted Full-Roster PC 5v5 MOBAs (vs. Championship Squads):** *JueWu* won 3–1 in mobile *Honor of Kings* against pickup pros, while *OpenAI Five* conquered 17-hero Dota 2 (Fallen #8). Full-roster PC championship drafts remain undefeated.
+## closest near-misses right now
 
-## Repository Structure
+Two of the 26 still-human categories look close to falling next:
+
+1. **#12 Huge Expanding Card Games (Magic: The Gathering, Yu-Gi-Oh!).** *The Rogue AI* already swept Cyberpunk TCG's 150-card launch set (Fallen #6), which proved self-play RL handles small fixed sets. Handling 1,000+ cards with weird rule-breaking text and constant expansions in MTG or Yu-Gi-Oh! is the last wall.
+2. **#14 Full-Roster PC 5v5 MOBAs (Dota 2, League of Legends).** *JueWu* won 3-1 in mobile *Honor of Kings* against mixed pickup pros, and *OpenAI Five* beat OG in 17-hero Dota 2 (Fallen #8). Full-roster PC championship drafts against practiced pro teams are still unbeaten.
+
+## what's in the repo
 
 ```text
 data/
-  categories.yaml         # Single source of truth (44 categories: 18 fallen + 26 unsolved)
-  schema.json             # JSON Schema (Draft 2020-12)
+  categories.yaml         # all 44 categories (18 fallen, 26 still human)
+  schema.json             # json schema that keeps the yaml clean
 scripts/
-  validate.mjs            # Validates schema, counts, unique IDs/slugs, cross-links & citations
-  generate-graphics.mjs   # Generates og-image.png and launch-kit/scoreboard-graphic.png
-src/                      # Static Astro scoreboard site generated directly from data/categories.yaml
-launch-kit/               # Ready-to-post launch drafts and social scoreboard graphic
+  validate.mjs            # checks schema, counts, unique ids, cross-links, and urls
+  generate-graphics.mjs   # builds public/og-image.png and launch-kit/scoreboard-graphic.png
+src/                      # static astro site generated straight from data/categories.yaml
+launch-kit/               # ready-to-paste drafts and scoreboard graphic (nothing auto-posted)
 .github/
-  ISSUE_TEMPLATE/         # Structured YAML forms for knockouts, challengers, disputes, proposals
-  workflows/              # CI validation + automated GitHub Pages deployment
+  ISSUE_TEMPLATE/         # issue forms for knockouts, closer bots, disputes, and new categories
+  workflows/              # ci check + github pages deploy
 ```
 
-## Run Locally
+## run it locally
 
 ```bash
 npm ci
@@ -45,6 +50,6 @@ npm run build
 npm run preview
 ```
 
-## Prove Us Wrong
+## prove us wrong
 
-Have a verified counterexample, a closer challenger, or a dispute over a Tier 3 extrapolation or carve-out? [Open an Issue](https://github.com/SpeedySebas/superhuman-frontier/issues/new/choose) or read [`CONTRIBUTING.md`](CONTRIBUTING.md).
+If you think an AI already beat the best human in one of the 26 open categories, have a closer bot to log, or want to call foul on one of the 18 fallen ones, [open an issue](https://github.com/SpeedySebas/superhuman-frontier/issues/new/choose) or read [`CONTRIBUTING.md`](CONTRIBUTING.md).

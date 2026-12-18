@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
+  BOTTLENECK_LABELS,
   buildChallengeIssueUrl,
+  GROUP_META,
   loadDataset,
   PROOF_TIER_META,
   REPO_URL,
@@ -20,6 +22,8 @@ const categoryById = new Map<string, Category>(dataset.categories.map((c) => [c.
 const groups = ['Core Games', 'Perceptual & Forensic', 'Subjective & Creative'] as const;
 const groupCounts = groups.map((g) => ({
   name: g,
+  label: GROUP_META[g].label,
+  short: GROUP_META[g].short,
   fallen: fallenList.filter((c) => c.group === g).length,
   unsolved: unsolvedList.filter((c) => c.group === g).length
 }));
@@ -31,37 +35,39 @@ const fallenChrono = [...fallenList].sort(
 const eras = [
   {
     id: 'early',
-    badge: '1994–2014',
-    title: '1994–2014 · Stochastic Rollouts & Foundational Search',
-    subtitle: 'Early rollout equity engines surpassing human grandmasters in Backgammon (1995–2010), alongside early Checkers, Chess, and Jeopardy! breakthroughs.',
+    badge: '1994-2014',
+    title: 'Early rollout engines',
+    subtitle:
+      'Backgammon equity bots (TD-Gammon, GNU Backgammon, eXtreme Gammon) beating human grandmaster error rates. Checkers, Chess, and Jeopardy! started here too before their multi-game categories finished later.',
     items: fallenChrono.filter((c) => c.decisive_year <= 2014)
   },
   {
     id: 'deep-rl',
-    badge: '2015–2020',
-    title: '2015–2020 · Classical Board Completion, Poker, Dota 2 & Atari 57',
-    subtitle: 'AlphaGo/AlphaZero completing classical board games, CFR+ solving Limit/NL Hold’em, OpenAI Five (17-hero Dota 2), and Agent57.',
+    badge: '2015-2020',
+    title: 'Board classics, poker, Atari 57, and 17-hero Dota 2',
+    subtitle:
+      'AlphaGo and AlphaZero finish the classic board games, poker solvers beat top pros, OpenAI Five beats OG with a 17-hero cap, and Agent57 clears Atari 57.',
     items: fallenChrono.filter((c) => c.decisive_year >= 2015 && c.decisive_year <= 2020)
   },
   {
     id: 'multimodal',
-    badge: '2021–2025',
-    title: '2021–2025 · Racing, Drones, Bridge Declarer, Grid Solvers, Trivia & Audio',
-    subtitle: 'GT Sophy & Swift drone racing, NooK declarer play, Scrabble/Morpion Solitaire solvers, LLM trivia distractors, and ESC-50 audio classifiers.',
+    badge: '2021-2025',
+    title: 'Racing, drones, Bridge declarer play, puzzles, and sound',
+    subtitle:
+      'GT Sophy and Swift drone racing, NooK Bridge card play, Scrabble/Morpion Solitaire solvers, LLM trivia distractors, and ESC-50 audio classifiers.',
     items: fallenChrono.filter((c) => c.decisive_year >= 2021 && c.decisive_year <= 2025)
   },
   {
     id: 'wave-2026',
     badge: '2026',
-    title: '2026 Surge · Imperfect-Info, RTS, Cryptics, Small-Pool TCGs & Persuasion',
+    title: 'The 2026 pile-up',
     subtitle:
-      'Eight categories crossing or completing in 2026—led by Stratego (Ataraxos), Generals.io (Average Joe), Cryptic Crosswords (Darmok), Cyberpunk TCG (The Rogue AI), and Unconstrained Persuasion.',
+      'Eight categories hit or finished in 2026: Stratego (Ataraxos), Generals.io (Average Joe), Times Cryptics (Darmok), Cyberpunk TCG (The Rogue AI), OpenTTD/Opus Magnum sprints, GeoGuessr/GTPred, clean AI image detectors, and live chat persuasion.',
     items: fallenChrono.filter((c) => c.decisive_year >= 2026)
   }
 ];
 
-const fallenPct = ((fallenList.length / dataset.summary.total) * 100).toFixed(1);
-const unsolvedPct = ((unsolvedList.length / dataset.summary.total) * 100).toFixed(1);
+const maxEraCount = Math.max(...eras.map((e) => e.items.length), 1);
 
 const base = import.meta.env.BASE_URL;
 const methodologyHref = withBase(base, '/methodology/');
@@ -74,135 +80,200 @@ const bottlenecksList = [
 ] as const;
 
 const tierShortMap: Record<string, string> = {
-  direct_h2h: 'Tier 1 · Direct H2H',
-  mathematical_proof: 'Tier 2 · Mathematical',
-  statistical_extrapolation: 'Tier 3 · Statistical (>95%)'
+  direct_h2h: 'head-to-head',
+  mathematical_proof: 'math solve',
+  statistical_extrapolation: 'stats >95%'
 };
 ---
 
 <BaseLayout activeNav="scoreboard">
-  <!-- Hero Scoreboard Band -->
-  <section class="border-b" style="border-color: var(--border); background-color: var(--surface);">
-    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-        <div class="max-w-3xl">
-          <div class="flex flex-wrap items-center gap-2.5 font-mono-num text-xs">
-            <span
-              class="inline-flex items-center gap-1.5 rounded px-2 py-0.5 font-semibold uppercase"
-              style="background-color: var(--surface-alt); border: 1px solid var(--border); color: var(--text);"
-            >
-              Canonical v{dataset.version}
-            </span>
-            <span style="color: var(--text-muted);">Snapshot: Dec 17, 2026</span>
-            <span style="color: var(--text-subtle);">·</span>
-            <span style="color: var(--text-muted);">44 Total Domains</span>
+  <!-- Editorial Hero & 44-Tile Horizon Map -->
+  <section class="border-b" style="border-color: var(--border);">
+    <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-11">
+      <div class="grid gap-8 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-10">
+        <!-- Left: Voice & Intro -->
+        <div>
+          <div class="font-mono-num text-xs lowercase" style="color: var(--text-subtle);">
+            snapshot: dec 17, 2026 · 44 categories tracked
           </div>
 
-          <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-            <span class="font-mono-num" style="color: var(--fallen);">{fallenList.length} Fallen</span>
-            <span class="mx-2 font-normal" style="color: var(--text-subtle);">·</span>
-            <span class="font-mono-num" style="color: var(--unsolved);">{unsolvedList.length} Still Human</span>
+          <h1 class="font-display mt-3 text-4xl font-semibold leading-[1.06] tracking-tight sm:text-5xl">
+            <span style="color: var(--fallen);">{fallenList.length} fallen.</span>
+            <br />
+            <span style="color: var(--unsolved);">{unsolvedList.length} still human.</span>
           </h1>
 
-          <p class="mt-2.5 text-sm leading-relaxed sm:text-base" style="color: var(--text-muted);">
-            An adversarial living scoreboard mapping the exact boundary of <strong style="color: var(--text);">world-#1 superhuman AI</strong>.
-            No average-human benchmarks, no memory-hooking shortcuts, and explicit anti-loophole carve-outs on every unsolved frontier.
+          <p class="mt-4 max-w-xl text-sm leading-relaxed sm:text-base" style="color: var(--text-muted);">
+            Where autonomous AI actually beats the single best human on earth, and where top humans still win.
+            No average-human benchmarks, no memory-reading cheats, and clear carve-outs wherever a narrow win
+            next door doesn't generalize.
           </p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-4">
+            <a
+              href={`${REPO_URL}/issues/new?template=submit-knockout.yml`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ink-btn inline-flex items-center gap-1.5 rounded-sm px-4 py-2 text-sm font-semibold lowercase no-underline"
+              style="background-color: var(--unsolved); color: #ffffff;"
+            >
+              prove us wrong -&gt;
+            </a>
+            <a
+              href={methodologyHref}
+              class="text-sm font-medium lowercase underline underline-offset-4"
+              style="color: var(--text);"
+            >
+              how we judge it
+            </a>
+            <a
+              href={auditLogHref}
+              class="text-sm font-medium lowercase underline underline-offset-4"
+              style="color: var(--text-muted);"
+            >
+              2026 audit notes
+            </a>
+          </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
-          <a
-            href={`${REPO_URL}/issues/new?template=submit-knockout.yml`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-semibold text-white no-underline shadow-sm transition-opacity hover:opacity-90"
-            style="background-color: var(--unsolved);"
-          >
-            Prove Us Wrong → Submit a PR
-          </a>
-          <a
-            href={methodologyHref}
-            class="inline-flex items-center rounded-lg border px-3.5 py-2.5 text-sm font-medium no-underline transition-colors"
-            style="border-color: var(--border-strong); background-color: var(--surface-alt); color: var(--text);"
-          >
-            Proof Tiers
-          </a>
-          <a
-            href={auditLogHref}
-            class="inline-flex items-center rounded-lg border px-3.5 py-2.5 text-sm font-medium no-underline transition-colors"
-            style="border-color: var(--border); background-color: var(--surface); color: var(--text-muted);"
-          >
-            Audit Log
-          </a>
-        </div>
-      </div>
-
-      <!-- Ratio Progress Bar -->
-      <div class="mt-7">
-        <div class="mb-2 flex items-center justify-between font-mono-num text-xs">
-          <span style="color: var(--fallen);">
-            <strong>{fallenList.length}</strong> Fallen ({fallenPct}%)
-          </span>
-          <span style="color: var(--text-subtle);">
-            <strong style="color: var(--threat);">2 High-Threat Near-Misses</strong> (#12 &amp; #14)
-          </span>
-          <span style="color: var(--unsolved);">
-            <strong>{unsolvedList.length}</strong> Unsolved ({unsolvedPct}%)
-          </span>
-        </div>
+        <!-- Right: The Interactive 44-Tile Scoreboard -->
         <div
-          class="flex h-3 w-full overflow-hidden rounded-full border"
-          style="border-color: var(--border); background-color: var(--surface-alt);"
-          role="img"
-          aria-label={`${fallenList.length} Fallen versus ${unsolvedList.length} Unsolved`}
+          class="rounded-sm p-4 sm:p-5"
+          style="border: 1.5px solid var(--border-strong); background-color: var(--surface);"
         >
-          <div
-            style={`width: ${fallenPct}%; background-color: var(--fallen);`}
-            title={`${fallenList.length} Fallen (${fallenPct}%)`}
-          />
-          <div
-            style={`width: ${unsolvedPct}%; background-color: var(--unsolved);`}
-            title={`${unsolvedList.length} Unsolved (${unsolvedPct}%)`}
-          />
-        </div>
-      </div>
-
-      <!-- Group Breakdown Strip -->
-      <div class="mt-5 grid gap-3 sm:grid-cols-3">
-        {
-          groupCounts.map((g) => (
-            <div class="surface-alt flex items-center justify-between rounded-lg px-3.5 py-2.5 text-xs">
-              <span class="font-semibold" style="color: var(--text);">{g.name}</span>
-              <span class="font-mono-num flex items-center gap-2">
-                <span style="color: var(--fallen);">{g.fallen} Fallen</span>
-                <span style="color: var(--text-subtle);">/</span>
-                <span style="color: var(--unsolved);">{g.unsolved} Unsolved</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3" style="border-bottom: 1px solid var(--border);">
+            <span class="font-mono-num text-xs font-semibold lowercase" style="color: var(--text);">
+              the 44-category map
+            </span>
+            <div class="flex items-center gap-3 font-mono-num text-[11px] lowercase" style="color: var(--text-muted);">
+              <span class="inline-flex items-center gap-1">
+                <span class="inline-block h-2.5 w-2.5 rounded-[1px]" style="background-color: var(--fallen);" />
+                fallen
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <span class="inline-block h-2.5 w-2.5 rounded-[1px]" style="background-color: var(--unsolved);" />
+                still human
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <span class="inline-block h-2.5 w-2.5 rounded-[1px]" style="background-color: var(--threat);" />
+                close call
               </span>
             </div>
-          ))
-        }
+          </div>
+
+          <div class="mt-3.5 grid gap-4 sm:grid-cols-[0.82fr_1.18fr]">
+            <!-- Fallen 18 tiles -->
+            <div>
+              <div class="mb-2 font-mono-num text-[11px] font-semibold lowercase" style="color: var(--fallen);">
+                fallen ({fallenList.length})
+              </div>
+              <div class="grid grid-cols-6 gap-1.5">
+                {fallenList.map((cat) => (
+                  <button
+                    type="button"
+                    data-waffle-tile={cat.id}
+                    data-jump-to={cat.id}
+                    data-jump-tab="fallen"
+                    data-preview-status="fallen"
+                    data-preview-num={`#${String(cat.canonical_number).padStart(2, '0')}`}
+                    data-preview-title={cat.name}
+                    data-preview-meta={`${cat.year_fallen} · ${cat.flagship_agent.split(',')[0]}`}
+                    title={`Fallen #${cat.canonical_number}: ${cat.name}`}
+                    class="waffle-tile font-mono-num flex h-7 cursor-pointer items-center justify-center rounded-[2px] border text-[11px] font-semibold"
+                    style="background-color: var(--fallen-bg); border-color: var(--fallen-border); color: var(--fallen);"
+                  >
+                    {String(cat.canonical_number).padStart(2, '0')}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <!-- Still Human 26 tiles -->
+            <div>
+              <div class="mb-2 font-mono-num text-[11px] font-semibold lowercase" style="color: var(--unsolved);">
+                still human ({unsolvedList.length})
+              </div>
+              <div class="grid grid-cols-7 gap-1.5">
+                {unsolvedList.map((cat) => {
+                  const isHigh = cat.threat_level === 'high';
+                  return (
+                    <button
+                      type="button"
+                      data-waffle-tile={cat.id}
+                      data-jump-to={cat.id}
+                      data-jump-tab="unsolved"
+                      data-preview-status={isHigh ? 'threat' : 'unsolved'}
+                      data-preview-num={`#${String(cat.canonical_number).padStart(2, '0')}`}
+                      data-preview-title={cat.name}
+                      data-preview-meta={`${isHigh ? 'close call · ' : ''}closest: ${cat.closest_challenger.name}`}
+                      title={`Still Human #${cat.canonical_number}: ${cat.name}`}
+                      class="waffle-tile font-mono-num flex h-7 cursor-pointer items-center justify-center rounded-[2px] border text-[11px] font-semibold"
+                      style={
+                        isHigh
+                          ? 'background-color: var(--threat-bg); border-color: var(--threat); color: var(--threat); border-width: 1.5px;'
+                          : 'background-color: var(--unsolved-bg); border-color: var(--unsolved-border); color: var(--unsolved);'
+                      }
+                    >
+                      {String(cat.canonical_number).padStart(2, '0')}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          <!-- Live tile hover readout -->
+          <div
+            id="waffle-preview"
+            class="mt-3.5 flex min-h-[42px] items-center justify-between gap-2 rounded-[2px] px-3 py-2 text-xs"
+            style="background-color: var(--surface-alt); border: 1px solid var(--border);"
+          >
+            <div class="min-w-0">
+              <span id="waffle-preview-title" class="font-medium" style="color: var(--text);">
+                hover or tap any tile to preview, click to open its receipts
+              </span>
+              <span id="waffle-preview-meta" class="ml-2 font-mono-num text-[11px]" style="color: var(--text-muted);" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline Group Tally Strip (No SaaS summary boxes) -->
+      <div
+        class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t pt-4 font-mono-num text-xs"
+        style="border-color: var(--border); color: var(--text-muted);"
+      >
+        {groupCounts.map((g) => (
+          <span class="inline-flex items-center gap-2">
+            <strong class="font-sans text-xs font-semibold lowercase" style="color: var(--text);">
+              {g.label}:
+            </strong>
+            <span>
+              <span style="color: var(--fallen);">{g.fallen} fallen</span>
+              {' / '}
+              <span style="color: var(--unsolved);">{g.unsolved} still human</span>
+            </span>
+          </span>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- Main Scoreboard Workspace -->
-  <section class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-    <!-- Primary View Tabs -->
-    <div
-      class="flex flex-wrap items-center justify-between gap-3 border-b pb-3"
-      style="border-color: var(--border);"
-    >
-      <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Scoreboard views">
+  <!-- Main Ledger Workspace -->
+  <section class="mx-auto max-w-5xl px-4 py-7 sm:px-6 sm:py-9">
+    <!-- Primary Editorial Tabs -->
+    <div class="flex flex-wrap items-end justify-between gap-3 border-b" style="border-color: var(--border);">
+      <div class="flex flex-wrap gap-6" role="tablist" aria-label="Scoreboard views">
         <button
           id="tab-btn-unsolved"
           type="button"
           role="tab"
           aria-selected="true"
           data-tab="unsolved"
-          class="tab-btn cursor-pointer rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm"
-          style="background-color: var(--unsolved); color: #ffffff;"
+          class="tab-btn -mb-px cursor-pointer border-b-2 pb-3 text-sm font-semibold lowercase transition-colors sm:text-base"
+          style="border-color: var(--unsolved); color: var(--text);"
         >
-          Unsolved Frontiers ({unsolvedList.length})
+          still human ({unsolvedList.length})
         </button>
         <button
           id="tab-btn-fallen"
@@ -210,10 +281,10 @@ const tierShortMap: Record<string, string> = {
           role="tab"
           aria-selected="false"
           data-tab="fallen"
-          class="tab-btn cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm"
-          style="border-color: var(--border); background-color: var(--surface); color: var(--text-muted);"
+          class="tab-btn -mb-px cursor-pointer border-b-2 pb-3 text-sm font-medium lowercase transition-colors sm:text-base"
+          style="border-color: transparent; color: var(--text-muted);"
         >
-          Checked-Off / Fallen ({fallenList.length})
+          fallen ({fallenList.length})
         </button>
         <button
           id="tab-btn-timeline"
@@ -221,662 +292,649 @@ const tierShortMap: Record<string, string> = {
           role="tab"
           aria-selected="false"
           data-tab="timeline"
-          class="tab-btn cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm"
-          style="border-color: var(--border); background-color: var(--surface); color: var(--text-muted);"
+          class="tab-btn -mb-px cursor-pointer border-b-2 pb-3 text-sm font-medium lowercase transition-colors sm:text-base"
+          style="border-color: transparent; color: var(--text-muted);"
         >
-          Fallen Timeline (1994–2026)
+          timeline (1994-2026)
         </button>
       </div>
 
       <button
         id="expand-all-btn"
         type="button"
-        class="cursor-pointer rounded-md border px-3 py-1.5 font-mono-num text-xs font-medium"
-        style="border-color: var(--border); background-color: var(--surface); color: var(--text-muted);"
+        class="mb-2.5 cursor-pointer font-mono-num text-xs lowercase underline underline-offset-4"
+        style="color: var(--text-muted);"
       >
-        Expand All Visible
+        expand all
       </button>
     </div>
 
     <!-- =================================================================== -->
-    <!-- PANEL 1: UNSOLVED FRONTIERS (DEFAULT)                               -->
+    <!-- PANEL 1: STILL HUMAN (26, DEFAULT)                                  -->
     <!-- =================================================================== -->
     <div id="panel-unsolved" class="mt-5" role="tabpanel">
-      <!-- Filter Toolbar -->
-      <div class="surface-card rounded-xl p-4">
-        <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <div class="relative flex-1">
-            <input
-              id="unsolved-search"
-              type="search"
-              placeholder="Search unsolved frontiers, flagships (Factorio, MTG, Hanabi...), or challengers..."
-              class="w-full rounded-lg border px-3.5 py-2 text-sm outline-none"
-              style="border-color: var(--border); background-color: var(--bg); color: var(--text);"
-            />
-          </div>
+      <!-- Slim Filter Bar -->
+      <div class="flex flex-col gap-3 pb-4">
+        <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+          <input
+            id="unsolved-search"
+            type="search"
+            placeholder="filter by game, bot, or keyword (factorio, mtg, hanabi, deepfake...)"
+            class="flex-1 rounded-sm border px-3 py-2 text-sm outline-none"
+            style="border-color: var(--border); background-color: var(--surface); color: var(--text);"
+          />
           <button
             id="threat-toggle"
             type="button"
             aria-pressed="false"
-            class="cursor-pointer rounded-lg border px-3.5 py-2 font-mono-num text-xs font-semibold transition-colors"
+            class="cursor-pointer rounded-sm border px-3 py-2 font-mono-num text-xs font-semibold lowercase transition-colors"
             style="border-color: var(--threat-border); background-color: var(--threat-bg); color: var(--threat);"
           >
-            Closest Threats Only (#12 &amp; #14)
+            close calls only (#12, #14)
           </button>
         </div>
 
-        <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="mr-1 font-mono-num text-[11px] uppercase" style="color: var(--text-subtle);">
-              Group:
-            </span>
+        <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex flex-wrap items-center gap-3">
             <button
               type="button"
               data-group="ALL"
-              class="u-group-btn cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold"
-              style="background-color: var(--text); color: var(--bg);"
+              class="u-group-btn cursor-pointer font-medium lowercase underline underline-offset-4"
+              style="color: var(--text); font-weight: 700;"
             >
-              All ({unsolvedList.length})
+              all ({unsolvedList.length})
             </button>
-            {
-              groupCounts.map((g) => (
-                <button
-                  type="button"
-                  data-group={g.name}
-                  class="u-group-btn cursor-pointer rounded-md border px-2.5 py-1 text-xs font-medium"
-                  style="border-color: var(--border); background-color: var(--surface-alt); color: var(--text-muted);"
-                >
-                  {g.name} ({g.unsolved})
-                </button>
-              ))
-            }
+            {groupCounts.map((g) => (
+              <button
+                type="button"
+                data-group={g.name}
+                class="u-group-btn cursor-pointer font-medium lowercase no-underline"
+                style="color: var(--text-muted);"
+              >
+                {g.label.toLowerCase()} ({g.unsolved})
+              </button>
+            ))}
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5">
-            <label for="bottleneck-select" class="font-mono-num text-[11px] uppercase" style="color: var(--text-subtle);">
-              Bottleneck:
-            </label>
+          <div class="flex flex-wrap items-center gap-3">
             <select
               id="bottleneck-select"
-              class="rounded-md border px-2.5 py-1 text-xs"
-              style="border-color: var(--border); background-color: var(--bg); color: var(--text);"
+              aria-label="Filter by bottleneck"
+              class="rounded-sm border px-2 py-1 text-xs lowercase"
+              style="border-color: var(--border); background-color: var(--surface); color: var(--text);"
             >
-              <option value="ALL">All Bottlenecks</option>
-              {bottlenecksList.map((b) => <option value={b}>{b}</option>)}
+              <option value="ALL">all bottlenecks</option>
+              {bottlenecksList.map((b) => (
+                <option value={b}>{BOTTLENECK_LABELS[b].toLowerCase()}</option>
+              ))}
             </select>
+            <span id="unsolved-count-label" class="font-mono-num text-xs" style="color: var(--text-subtle);">
+              {unsolvedList.length} of {unsolvedList.length}
+            </span>
           </div>
-        </div>
-
-        <div id="unsolved-count-label" class="mt-2.5 font-mono-num text-xs" style="color: var(--text-subtle);">
-          Showing {unsolvedList.length} of {unsolvedList.length} Unsolved Frontiers
         </div>
       </div>
 
-      <!-- Unsolved Category Cards -->
-      <div id="unsolved-list" class="mt-4 space-y-3">
-        {
-          unsolvedList.map((cat) => {
-            const searchHaystack = [
-              cat.name,
-              cat.group,
-              cat.scope_definition,
-              ...cat.flagship_examples,
-              cat.closest_challenger.name,
-              cat.closest_challenger.achievement,
-              ...cat.explicit_carve_outs.map((c) => c.text),
-              ...cat.bottlenecks
-            ]
-              .join(' ')
-              .toLowerCase();
+      <!-- Ledger Rows -->
+      <div id="unsolved-list" class="border-t" style="border-color: var(--border-strong);">
+        {unsolvedList.map((cat) => {
+          const searchHaystack = [
+            cat.name,
+            cat.group,
+            GROUP_META[cat.group].label,
+            cat.scope_definition,
+            ...cat.flagship_examples,
+            cat.closest_challenger.name,
+            cat.closest_challenger.achievement,
+            ...cat.explicit_carve_outs.map((c) => c.text),
+            ...cat.bottlenecks
+          ]
+            .join(' ')
+            .toLowerCase();
 
-            const knockoutUrl = buildChallengeIssueUrl('submit-knockout.yml', cat.id, cat.name);
-            const challengerUrl = buildChallengeIssueUrl('submit-challenger.yml', cat.id, cat.name);
+          const knockoutUrl = buildChallengeIssueUrl('submit-knockout.yml', cat.id, cat.name);
+          const challengerUrl = buildChallengeIssueUrl('submit-challenger.yml', cat.id, cat.name);
+          const isHigh = cat.threat_level === 'high';
 
-            return (
-              <article
-                id={cat.id}
-                data-category-card="unsolved"
-                data-group={cat.group}
-                data-threat={cat.threat_level}
-                data-bottlenecks={cat.bottlenecks.join('|')}
-                data-search={searchHaystack}
-                class="surface-card overflow-hidden rounded-xl transition-colors"
-                style={
-                  cat.threat_level === 'high'
-                    ? 'border-color: var(--threat-border);'
-                    : ''
-                }
+          return (
+            <article
+              id={cat.id}
+              data-category-card="unsolved"
+              data-group={cat.group}
+              data-threat={cat.threat_level}
+              data-bottlenecks={cat.bottlenecks.join('|')}
+              data-search={searchHaystack}
+              class="ledger-row border-b"
+              style="border-color: var(--border);"
+            >
+              <button
+                type="button"
+                data-toggle-card={cat.id}
+                aria-expanded="false"
+                class="card-toggle-btn flex w-full cursor-pointer items-start justify-between gap-3 px-2 py-3.5 text-left sm:items-center sm:px-3 sm:py-4"
               >
-                <div class="p-4 sm:p-5">
-                  <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
-                    <div class="min-w-0 flex-1">
-                      <div class="flex flex-wrap items-center gap-2">
-                        <span
-                          class="font-mono-num rounded px-1.5 py-0.5 text-xs font-semibold"
-                          style="background-color: var(--unsolved-bg); color: var(--unsolved); border: 1px solid var(--unsolved-border);"
-                        >
-                          #{String(cat.canonical_number).padStart(2, '0')} · UNSOLVED
-                        </span>
-                        <span
-                          class="rounded px-2 py-0.5 text-xs font-medium"
-                          style="background-color: var(--surface-alt); color: var(--text-muted);"
-                        >
-                          {cat.group}
-                        </span>
-                        {cat.threat_level === 'high' && (
-                          <span
-                            class="font-mono-num rounded px-2 py-0.5 text-xs font-semibold uppercase"
-                            style="background-color: var(--threat-bg); color: var(--threat); border: 1px solid var(--threat-border);"
-                          >
-                            High Threat Near-Miss
-                          </span>
-                        )}
-                      </div>
+                <div class="flex min-w-0 flex-1 items-start gap-3 sm:items-center sm:gap-4">
+                  <span
+                    class="font-mono-num mt-0.5 inline-flex h-6 w-8 shrink-0 items-center justify-center rounded-[2px] text-xs font-semibold sm:mt-0"
+                    style={
+                      isHigh
+                        ? 'background-color: var(--threat-bg); color: var(--threat); border: 1px solid var(--threat);'
+                        : 'background-color: var(--unsolved-bg); color: var(--unsolved); border: 1px solid var(--unsolved-border);'
+                    }
+                  >
+                    {String(cat.canonical_number).padStart(2, '0')}
+                  </span>
 
-                      <h2 class="mt-2 text-base font-semibold leading-snug sm:text-lg" style="color: var(--text);">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                      <h2 class="text-sm font-semibold leading-snug sm:text-base" style="color: var(--text);">
                         {cat.name}
                       </h2>
+                      {isHigh && (
+                        <span
+                          class="font-mono-num text-[11px] font-semibold uppercase"
+                          style="color: var(--threat);"
+                        >
+                          [close call]
+                        </span>
+                      )}
+                    </div>
+                    <div class="mt-0.5 truncate text-xs" style="color: var(--text-muted);">
+                      closest: {cat.closest_challenger.name}
+                      <span class="hidden sm:inline" style="color: var(--text-subtle);">
+                        {' · '}
+                        {GROUP_META[cat.group].short.toLowerCase()}
+                      </span>
+                    </div>
+                  </div>
+                </div>
 
-                      <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs" style="color: var(--text-muted);">
-                        <span>
-                          <strong style="color: var(--text);">Flagships:</strong>{' '}
-                          {cat.flagship_examples.slice(0, 3).join(', ')}
-                          {cat.flagship_examples.length > 3 ? ` (+${cat.flagship_examples.length - 3})` : ''}
-                        </span>
-                        <span>
-                          <strong style="color: var(--text);">Closest:</strong> {cat.closest_challenger.name}
-                        </span>
+                <span
+                  data-toggle-symbol={cat.id}
+                  class="font-mono-num shrink-0 pt-0.5 text-sm font-medium sm:pt-0"
+                  style="color: var(--text-subtle);"
+                >
+                  +
+                </span>
+              </button>
+
+              <!-- Expanded Receipts Drawer -->
+              <div
+                data-card-body={cat.id}
+                class="hidden border-t px-3 py-4 sm:px-5 sm:py-5"
+                style={`border-color: var(--border); border-left: 3px solid ${isHigh ? 'var(--threat)' : 'var(--unsolved)'}; background-color: var(--surface);`}
+              >
+                <div class="grid gap-6 md:grid-cols-2">
+                  <div class="space-y-4">
+                    <div>
+                      <div class="font-mono-num text-[11px] font-semibold lowercase" style="color: var(--text-subtle);">
+                        what counts
                       </div>
+                      <p class="mt-1 text-sm leading-relaxed" style="color: var(--text);">
+                        {cat.scope_definition}
+                      </p>
                     </div>
 
-                    <button
-                      type="button"
-                      data-toggle-card={cat.id}
-                      aria-expanded="false"
-                      class="card-toggle-btn shrink-0 cursor-pointer self-start rounded-lg border px-3 py-1.5 font-mono-num text-xs font-medium transition-colors"
-                      style="border-color: var(--border); background-color: var(--surface-alt); color: var(--text);"
-                    >
-                      Inspect Details +
-                    </button>
+                    <div>
+                      <div class="font-mono-num text-[11px] font-semibold lowercase" style="color: var(--text-subtle);">
+                        in-scope games &amp; benchmarks
+                      </div>
+                      <p class="mt-1 text-xs leading-relaxed sm:text-sm" style="color: var(--text-muted);">
+                        {cat.flagship_examples.join(' · ')}
+                      </p>
+                    </div>
+
+                    <div>
+                      <div class="font-mono-num text-[11px] font-semibold lowercase" style="color: var(--text-subtle);">
+                        why bots stall here
+                      </div>
+                      <p class="mt-1 text-xs sm:text-sm" style="color: var(--text-muted);">
+                        {cat.bottlenecks.map((b) => BOTTLENECK_LABELS[b]).join(' · ')}
+                      </p>
+                    </div>
                   </div>
 
-                  <!-- Expandable Drawer -->
-                  <div data-card-body={cat.id} class="mt-4 hidden border-t pt-4" style="border-color: var(--border);">
-                    <div class="grid gap-4 lg:grid-cols-2">
-                      <div class="space-y-3">
-                        <div>
-                          <div class="font-mono-num text-[11px] font-semibold uppercase" style="color: var(--text-subtle);">
-                            Strict Scope Definition
-                          </div>
-                          <p class="mt-1 text-xs leading-relaxed sm:text-sm" style="color: var(--text-muted);">
-                            {cat.scope_definition}
-                          </p>
-                        </div>
-
-                        <div>
-                          <div class="font-mono-num text-[11px] font-semibold uppercase" style="color: var(--text-subtle);">
-                            In-Scope Flagships
-                          </div>
-                          <div class="mt-1.5 flex flex-wrap gap-1.5">
-                            {cat.flagship_examples.map((ex) => (
-                              <span
-                                class="rounded-md border px-2 py-0.5 text-xs"
-                                style="border-color: var(--border); background-color: var(--bg); color: var(--text);"
-                              >
-                                {ex}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-
-                        <div>
-                          <div class="font-mono-num text-[11px] font-semibold uppercase" style="color: var(--text-subtle);">
-                            Primary Bottlenecks
-                          </div>
-                          <div class="mt-1.5 flex flex-wrap gap-1.5">
-                            {cat.bottlenecks.map((b) => (
-                              <span
-                                class="font-mono-num rounded px-2 py-0.5 text-[11px] font-medium"
-                                style="background-color: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border);"
-                              >
-                                {b}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
+                  <div class="space-y-4">
+                    <div>
+                      <div class="font-mono-num text-[11px] font-semibold lowercase" style="color: var(--text-subtle);">
+                        closest challenger: <span style="color: var(--text);">{cat.closest_challenger.name}</span>
                       </div>
-
-                      <div class="space-y-3">
-                        <div class="surface-alt rounded-lg p-3.5">
-                          <div class="font-mono-num text-[11px] font-semibold uppercase" style="color: var(--text-subtle);">
-                            Explicit Carve-Outs (Anti-Loophole Rule)
-                          </div>
-                          <ul class="mt-1.5 space-y-2 text-xs" style="color: var(--text-muted);">
-                            {cat.explicit_carve_outs.map((co) => {
-                              const linkedFallen = co.fallen_id ? categoryById.get(co.fallen_id) : undefined;
-                              return (
-                                <li class="flex flex-wrap items-start justify-between gap-2">
-                                  <span class="flex-1 leading-relaxed">• {co.text}</span>
-                                  {linkedFallen && (
-                                    <button
-                                      type="button"
-                                      data-jump-to={linkedFallen.id}
-                                      data-jump-tab="fallen"
-                                      class="shrink-0 cursor-pointer rounded px-2 py-0.5 font-mono-num text-[11px] font-semibold transition-opacity hover:opacity-85"
-                                      style="background-color: var(--fallen-bg); color: var(--fallen); border: 1px solid var(--fallen-border);"
-                                    >
-                                      → Fallen #{String(linkedFallen.canonical_number).padStart(2, '0')}
-                                    </button>
-                                  )}
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        </div>
-
-                        <div class="surface-alt rounded-lg p-3.5">
-                          <div class="font-mono-num text-[11px] font-semibold uppercase" style="color: var(--text-subtle);">
-                            Closest Challenger: <span style="color: var(--text);">{cat.closest_challenger.name}</span>
-                          </div>
-                          <p class="mt-1 text-xs leading-relaxed" style="color: var(--text);">
-                            <strong>Achievement:</strong> {cat.closest_challenger.achievement}
-                          </p>
-                          <p class="mt-1 text-xs leading-relaxed" style="color: var(--text-muted);">
-                            <strong>Why it falls short:</strong> {cat.closest_challenger.why_falls_short}
-                          </p>
-                        </div>
-                      </div>
+                      <p class="mt-1 text-xs leading-relaxed sm:text-sm" style="color: var(--text);">
+                        {cat.closest_challenger.achievement}
+                      </p>
+                      <p class="mt-1 text-xs leading-relaxed sm:text-sm" style="color: var(--text-muted);">
+                        {cat.closest_challenger.why_falls_short}
+                      </p>
                     </div>
 
-                    {cat.citations && cat.citations.length > 0 && (
-                      <div class="mt-4 flex flex-wrap items-center gap-2 border-t pt-3" style="border-color: var(--border);">
-                        <span class="font-mono-num text-[11px] font-semibold uppercase" style="color: var(--text-subtle);">
-                          Verified Sources:
+                    <div>
+                      <div class="font-mono-num text-[11px] font-semibold lowercase" style="color: var(--text-subtle);">
+                        what doesn't count (carve-outs)
+                      </div>
+                      <ul class="mt-1.5 space-y-1.5 text-xs sm:text-sm" style="color: var(--text-muted);">
+                        {cat.explicit_carve_outs.map((co) => {
+                          const linkedFallen = co.fallen_id ? categoryById.get(co.fallen_id) : undefined;
+                          return (
+                            <li class="flex flex-wrap items-baseline justify-between gap-2">
+                              <span class="flex-1 leading-relaxed">- {co.text}</span>
+                              {linkedFallen && (
+                                <button
+                                  type="button"
+                                  data-jump-to={linkedFallen.id}
+                                  data-jump-tab="fallen"
+                                  class="shrink-0 cursor-pointer font-mono-num text-[11px] font-semibold lowercase underline underline-offset-2"
+                                  style="color: var(--fallen);"
+                                >
+                                  see fallen #{String(linkedFallen.canonical_number).padStart(2, '0')} -&gt;
+                                </button>
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t pt-3 text-xs"
+                  style="border-color: var(--border);"
+                >
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    {cat.citations && cat.citations.length > 0 ? (
+                      <>
+                        <span class="font-mono-num text-[11px] lowercase" style="color: var(--text-subtle);">
+                          sources:
                         </span>
                         {cat.citations.map((cite) => (
                           <a
                             href={cite.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="rounded border px-2 py-0.5 text-xs no-underline hover:underline"
-                            style="border-color: var(--border); background-color: var(--bg); color: var(--unsolved);"
+                            class="underline underline-offset-2"
+                            style="color: var(--text-muted);"
                           >
                             {cite.label} ↗
                           </a>
                         ))}
-                      </div>
+                      </>
+                    ) : (
+                      <span class="font-mono-num text-[11px] lowercase" style="color: var(--text-subtle);">
+                        category #{String(cat.canonical_number).padStart(2, '0')}
+                      </span>
                     )}
+                  </div>
 
-                    <div class="mt-4 flex flex-wrap items-center justify-end gap-2 border-t pt-3" style="border-color: var(--border);">
-                      <a
-                        href={challengerUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="rounded-md border px-3 py-1.5 text-xs font-medium no-underline"
-                        style="border-color: var(--border); background-color: var(--surface); color: var(--text);"
-                      >
-                        Submit Closer Challenger
-                      </a>
-                      <a
-                        href={knockoutUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="rounded-md px-3 py-1.5 text-xs font-semibold text-white no-underline"
-                        style="background-color: var(--unsolved);"
-                      >
-                        Challenge This Verdict (Claim Knockout) →
-                      </a>
-                    </div>
+                  <div class="flex flex-wrap items-center gap-4 lowercase">
+                    <a
+                      href={challengerUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="underline underline-offset-2"
+                      style="color: var(--text-muted);"
+                    >
+                      log closer bot
+                    </a>
+                    <a
+                      href={knockoutUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-semibold underline underline-offset-2"
+                      style="color: var(--unsolved);"
+                    >
+                      claim knockout -&gt;
+                    </a>
                   </div>
                 </div>
-              </article>
-            );
-          })
-        }
+              </div>
+            </article>
+          );
+        })}
       </div>
 
-      <div id="unsolved-empty" class="surface-card mt-4 hidden rounded-xl p-8 text-center text-sm" style="color: var(--text-muted);">
-        No unsolved categories match your active filters.
+      <div id="unsolved-empty" class="hidden py-10 text-center text-sm lowercase" style="color: var(--text-muted);">
+        nothing matches those filters.
       </div>
     </div>
 
     <!-- =================================================================== -->
-    <!-- PANEL 2: CHECKED-OFF / FALLEN (18)                                  -->
+    <!-- PANEL 2: FALLEN (18)                                                -->
     <!-- =================================================================== -->
     <div id="panel-fallen" class="mt-5 hidden" role="tabpanel">
-      <div class="surface-card rounded-xl p-4">
-        <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <input
-            id="fallen-search"
-            type="search"
-            placeholder="Search fallen domains, agents (Ataraxos, Average Joe, Darmok, The Rogue AI...), or evidence..."
-            class="w-full rounded-lg border px-3.5 py-2 text-sm outline-none"
-            style="border-color: var(--border); background-color: var(--bg); color: var(--text);"
-          />
-        </div>
+      <div class="flex flex-col gap-3 pb-4">
+        <input
+          id="fallen-search"
+          type="search"
+          placeholder="filter by game, agent, or year (ataraxos, average joe, darmok, the rogue ai...)"
+          class="w-full rounded-sm border px-3 py-2 text-sm outline-none"
+          style="border-color: var(--border); background-color: var(--surface); color: var(--text);"
+        />
 
-        <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="mr-1 font-mono-num text-[11px] uppercase" style="color: var(--text-subtle);">
-              Proof Tier:
-            </span>
+        <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex flex-wrap items-center gap-3">
             <button
               type="button"
               data-tier="ALL"
-              class="f-tier-btn cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold"
-              style="background-color: var(--text); color: var(--bg);"
+              class="f-tier-btn cursor-pointer font-medium lowercase underline underline-offset-4"
+              style="color: var(--text); font-weight: 700;"
             >
-              All ({fallenList.length})
+              all ({fallenList.length})
             </button>
             <button
               type="button"
               data-tier="direct_h2h"
-              class="f-tier-btn cursor-pointer rounded-md border px-2.5 py-1 text-xs font-medium"
-              style="border-color: var(--border); background-color: var(--surface-alt); color: var(--text-muted);"
+              class="f-tier-btn cursor-pointer font-medium lowercase no-underline"
+              style="color: var(--text-muted);"
             >
-              Tier 1 · Direct H2H
+              head-to-head
             </button>
             <button
               type="button"
               data-tier="mathematical_proof"
-              class="f-tier-btn cursor-pointer rounded-md border px-2.5 py-1 text-xs font-medium"
-              style="border-color: var(--border); background-color: var(--surface-alt); color: var(--text-muted);"
+              class="f-tier-btn cursor-pointer font-medium lowercase no-underline"
+              style="color: var(--text-muted);"
             >
-              Tier 2 · Mathematical Proof
+              math solve
             </button>
             <button
               type="button"
               data-tier="statistical_extrapolation"
-              class="f-tier-btn cursor-pointer rounded-md border px-2.5 py-1 text-xs font-medium"
-              style="border-color: var(--border); background-color: var(--surface-alt); color: var(--text-muted);"
+              class="f-tier-btn cursor-pointer font-medium lowercase no-underline"
+              style="color: var(--text-muted);"
             >
-              Tier 3 · Statistical (&gt;95%)
+              stats (&gt;95%)
             </button>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5">
-            <label for="fallen-group-select" class="font-mono-num text-[11px] uppercase" style="color: var(--text-subtle);">
-              Group:
-            </label>
+          <div class="flex flex-wrap items-center gap-3">
             <select
               id="fallen-group-select"
-              class="rounded-md border px-2.5 py-1 text-xs"
-              style="border-color: var(--border); background-color: var(--bg); color: var(--text);"
+              aria-label="Filter fallen categories by group"
+              class="rounded-sm border px-2 py-1 text-xs lowercase"
+              style="border-color: var(--border); background-color: var(--surface); color: var(--text);"
             >
-              <option value="ALL">All Groups</option>
-              {groups.map((g) => <option value={g}>{g}</option>)}
+              <option value="ALL">all groups</option>
+              {groups.map((g) => (
+                <option value={g}>{GROUP_META[g].label.toLowerCase()}</option>
+              ))}
             </select>
+            <span id="fallen-count-label" class="font-mono-num text-xs" style="color: var(--text-subtle);">
+              {fallenList.length} of {fallenList.length}
+            </span>
           </div>
-        </div>
-
-        <div id="fallen-count-label" class="mt-2.5 font-mono-num text-xs" style="color: var(--text-subtle);">
-          Showing {fallenList.length} of {fallenList.length} Fallen Categories
         </div>
       </div>
 
-      <div id="fallen-list" class="mt-4 space-y-3">
-        {
-          fallenList.map((cat) => {
-            const adjacentUnsolved = categoryById.get(cat.adjacent_unsolved_id);
-            const disputeUrl = buildChallengeIssueUrl('dispute-verdict.yml', cat.id, cat.name);
-            const searchHaystack = [
-              cat.name,
-              cat.group,
-              cat.year_fallen,
-              cat.flagship_agent,
-              cat.evidence_summary,
-              cat.scope_definition,
-              ...cat.flagship_examples
-            ]
-              .join(' ')
-              .toLowerCase();
+      <div id="fallen-list" class="border-t" style="border-color: var(--border-strong);">
+        {fallenList.map((cat) => {
+          const adjacentUnsolved = categoryById.get(cat.adjacent_unsolved_id);
+          const disputeUrl = buildChallengeIssueUrl('dispute-verdict.yml', cat.id, cat.name);
+          const searchHaystack = [
+            cat.name,
+            cat.group,
+            GROUP_META[cat.group].label,
+            cat.year_fallen,
+            cat.flagship_agent,
+            cat.evidence_summary,
+            cat.scope_definition,
+            ...cat.flagship_examples
+          ]
+            .join(' ')
+            .toLowerCase();
 
-            return (
-              <article
-                id={cat.id}
-                data-category-card="fallen"
-                data-group={cat.group}
-                data-tiers={cat.proof_tiers.join('|')}
-                data-search={searchHaystack}
-                class="surface-card overflow-hidden rounded-xl"
+          return (
+            <article
+              id={cat.id}
+              data-category-card="fallen"
+              data-group={cat.group}
+              data-tiers={cat.proof_tiers.join('|')}
+              data-search={searchHaystack}
+              class="ledger-row border-b"
+              style="border-color: var(--border);"
+            >
+              <button
+                type="button"
+                data-toggle-card={cat.id}
+                aria-expanded="false"
+                class="card-toggle-btn flex w-full cursor-pointer items-start justify-between gap-3 px-2 py-3.5 text-left sm:items-center sm:px-3 sm:py-4"
               >
-                <div class="p-4 sm:p-5">
-                  <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
-                    <div class="min-w-0 flex-1">
-                      <div class="flex flex-wrap items-center gap-2">
-                        <span
-                          class="font-mono-num rounded px-1.5 py-0.5 text-xs font-semibold"
-                          style="background-color: var(--fallen-bg); color: var(--fallen); border: 1px solid var(--fallen-border);"
-                        >
-                          ✓ FALLEN #{String(cat.canonical_number).padStart(2, '0')} · {cat.year_fallen}
-                        </span>
-                        <span
-                          class="rounded px-2 py-0.5 text-xs font-medium"
-                          style="background-color: var(--surface-alt); color: var(--text-muted);"
-                        >
-                          {cat.group}
-                        </span>
-                        {cat.proof_tiers.map((tier) => {
-                          const styleStr =
-                            tier === 'direct_h2h'
-                              ? 'background-color: var(--fallen-bg); color: var(--fallen); border: 1px solid var(--fallen-border);'
-                              : tier === 'mathematical_proof'
-                                ? 'background-color: var(--tier2-bg); color: var(--tier2); border: 1px solid var(--tier2-border);'
-                                : 'background-color: var(--tier3-bg); color: var(--tier3); border: 1px solid var(--tier3-border);';
-                          return (
-                            <span class="font-mono-num rounded px-2 py-0.5 text-[11px] font-semibold" style={styleStr}>
-                              {tierShortMap[tier]}
-                            </span>
-                          );
-                        })}
-                      </div>
+                <div class="flex min-w-0 flex-1 items-start gap-3 sm:items-center sm:gap-4">
+                  <span
+                    class="font-mono-num mt-0.5 inline-flex h-6 w-8 shrink-0 items-center justify-center rounded-[2px] text-xs font-semibold sm:mt-0"
+                    style="background-color: var(--fallen-bg); color: var(--fallen); border: 1px solid var(--fallen-border);"
+                  >
+                    {String(cat.canonical_number).padStart(2, '0')}
+                  </span>
 
-                      <h2 class="mt-2 text-base font-semibold leading-snug sm:text-lg" style="color: var(--text);">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                      <h2 class="text-sm font-semibold leading-snug sm:text-base" style="color: var(--text);">
                         {cat.name}
                       </h2>
+                      <span class="font-mono-num text-[11px]" style="color: var(--fallen);">
+                        {cat.year_fallen}
+                      </span>
+                    </div>
+                    <div class="mt-0.5 truncate text-xs" style="color: var(--text-muted);">
+                      {cat.flagship_agent}
+                      <span class="hidden sm:inline" style="color: var(--text-subtle);">
+                        {' · '}
+                        {tierShortMap[cat.proof_tier]}
+                      </span>
+                    </div>
+                  </div>
+                </div>
 
-                      <p class="mt-1.5 text-xs leading-relaxed sm:text-sm" style="color: var(--text-muted);">
-                        <strong style="color: var(--text);">Flagship Agent(s):</strong> {cat.flagship_agent}
-                      </p>
-                      <p class="mt-1 text-xs leading-relaxed" style="color: var(--text-muted);">
+                <span
+                  data-toggle-symbol={cat.id}
+                  class="font-mono-num shrink-0 pt-0.5 text-sm font-medium sm:pt-0"
+                  style="color: var(--text-subtle);"
+                >
+                  +
+                </span>
+              </button>
+
+              <div
+                data-card-body={cat.id}
+                class="hidden border-t px-3 py-4 sm:px-5 sm:py-5"
+                style="border-color: var(--border); border-left: 3px solid var(--fallen); background-color: var(--surface);"
+              >
+                <div class="grid gap-6 md:grid-cols-2">
+                  <div class="space-y-4">
+                    <div>
+                      <div class="font-mono-num text-[11px] font-semibold lowercase" style="color: var(--text-subtle);">
+                        the receipts
+                      </div>
+                      <p class="mt-1 text-sm leading-relaxed" style="color: var(--text);">
                         {cat.evidence_summary}
                       </p>
-
-                      {adjacentUnsolved && (
-                        <div class="mt-2.5 flex flex-wrap items-center gap-2">
-                          <span class="font-mono-num text-[11px]" style="color: var(--text-subtle);">
-                            Left standing:
-                          </span>
-                          <button
-                            type="button"
-                            data-jump-to={adjacentUnsolved.id}
-                            data-jump-tab="unsolved"
-                            class="cursor-pointer rounded px-2 py-0.5 font-mono-num text-xs font-medium transition-opacity hover:opacity-85"
-                            style="background-color: var(--unsolved-bg); color: var(--unsolved); border: 1px solid var(--unsolved-border);"
-                          >
-                            → Unsolved #{String(adjacentUnsolved.canonical_number).padStart(2, '0')}: {adjacentUnsolved.name}
-                          </button>
-                        </div>
-                      )}
                     </div>
 
-                    <button
-                      type="button"
-                      data-toggle-card={cat.id}
-                      aria-expanded="false"
-                      class="card-toggle-btn shrink-0 cursor-pointer self-start rounded-lg border px-3 py-1.5 font-mono-num text-xs font-medium"
-                      style="border-color: var(--border); background-color: var(--surface-alt); color: var(--text);"
-                    >
-                      Inspect Details +
-                    </button>
+                    <div>
+                      <div class="font-mono-num text-[11px] font-semibold lowercase" style="color: var(--text-subtle);">
+                        what fell
+                      </div>
+                      <p class="mt-1 text-xs leading-relaxed sm:text-sm" style="color: var(--text-muted);">
+                        {cat.scope_definition}
+                      </p>
+                    </div>
                   </div>
 
-                  <div data-card-body={cat.id} class="mt-4 hidden border-t pt-4" style="border-color: var(--border);">
-                    <div class="grid gap-4 lg:grid-cols-2">
-                      <div class="space-y-3">
-                        <div>
-                          <div class="font-mono-num text-[11px] font-semibold uppercase" style="color: var(--text-subtle);">
-                            Verified Scope Boundary
-                          </div>
-                          <p class="mt-1 text-xs leading-relaxed sm:text-sm" style="color: var(--text-muted);">
-                            {cat.scope_definition}
-                          </p>
-                        </div>
-                        <div>
-                          <div class="font-mono-num text-[11px] font-semibold uppercase" style="color: var(--text-subtle);">
-                            Verified Proof Tiers
-                          </div>
-                          <ul class="mt-1 space-y-1 text-xs" style="color: var(--text-muted);">
-                            {cat.proof_tiers.map((tier) => (
-                              <li>
-                                <strong style="color: var(--text);">{PROOF_TIER_META[tier].label}:</strong>{' '}
-                                {PROOF_TIER_META[tier].description}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+                  <div class="space-y-4">
+                    <div>
+                      <div class="font-mono-num text-[11px] font-semibold lowercase" style="color: var(--text-subtle);">
+                        how it was proved
                       </div>
-
-                      <div class="space-y-3">
-                        <div class="surface-alt rounded-lg p-3.5">
-                          <div class="font-mono-num text-[11px] font-semibold uppercase" style="color: var(--text-subtle);">
-                            Adjacent Unsolved Frontier (Not Crossed Off)
-                          </div>
-                          <p class="mt-1 text-xs leading-relaxed" style="color: var(--text-muted);">
-                            {cat.adjacent_unsolved_note}
-                          </p>
-                          {adjacentUnsolved && (
-                            <button
-                              type="button"
-                              data-jump-to={adjacentUnsolved.id}
-                              data-jump-tab="unsolved"
-                              class="mt-2.5 cursor-pointer rounded px-2.5 py-1 font-mono-num text-xs font-semibold"
-                              style="background-color: var(--unsolved-bg); color: var(--unsolved); border: 1px solid var(--unsolved-border);"
-                            >
-                              View Unsolved #{String(adjacentUnsolved.canonical_number).padStart(2, '0')} →
-                            </button>
-                          )}
-                        </div>
-                      </div>
+                      <ul class="mt-1 space-y-1 text-xs sm:text-sm" style="color: var(--text-muted);">
+                        {cat.proof_tiers.map((tier) => (
+                          <li>
+                            <strong style="color: var(--text);">{PROOF_TIER_META[tier].label}:</strong>{' '}
+                            {PROOF_TIER_META[tier].description}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
 
-                    {cat.citations && cat.citations.length > 0 && (
-                      <div class="mt-4 flex flex-wrap items-center gap-2 border-t pt-3" style="border-color: var(--border);">
-                        <span class="font-mono-num text-[11px] font-semibold uppercase" style="color: var(--text-subtle);">
-                          Verified Sources:
+                    <div>
+                      <div class="font-mono-num text-[11px] font-semibold lowercase" style="color: var(--text-subtle);">
+                        what's still human next door
+                      </div>
+                      <p class="mt-1 text-xs leading-relaxed sm:text-sm" style="color: var(--text-muted);">
+                        {cat.adjacent_unsolved_note}
+                      </p>
+                      {adjacentUnsolved && (
+                        <button
+                          type="button"
+                          data-jump-to={adjacentUnsolved.id}
+                          data-jump-tab="unsolved"
+                          class="mt-1.5 cursor-pointer font-mono-num text-xs font-semibold lowercase underline underline-offset-2"
+                          style="color: var(--unsolved);"
+                        >
+                          see still human #{String(adjacentUnsolved.canonical_number).padStart(2, '0')}: {adjacentUnsolved.name} -&gt;
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t pt-3 text-xs"
+                  style="border-color: var(--border);"
+                >
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    {cat.citations && cat.citations.length > 0 ? (
+                      <>
+                        <span class="font-mono-num text-[11px] lowercase" style="color: var(--text-subtle);">
+                          sources:
                         </span>
                         {cat.citations.map((cite) => (
                           <a
                             href={cite.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="rounded border px-2 py-0.5 text-xs no-underline hover:underline"
-                            style="border-color: var(--border); background-color: var(--bg); color: var(--unsolved);"
+                            class="underline underline-offset-2"
+                            style="color: var(--text-muted);"
                           >
                             {cite.label} ↗
                           </a>
                         ))}
-                      </div>
+                      </>
+                    ) : (
+                      <span class="font-mono-num text-[11px] lowercase" style="color: var(--text-subtle);">
+                        fallen #{String(cat.canonical_number).padStart(2, '0')}
+                      </span>
                     )}
-
-                    <div class="mt-4 flex justify-end border-t pt-3" style="border-color: var(--border);">
-                      <a
-                        href={disputeUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="rounded-md border px-3 py-1.5 text-xs font-medium no-underline"
-                        style="border-color: var(--border); background-color: var(--surface); color: var(--text);"
-                      >
-                        Dispute This Verdict →
-                      </a>
-                    </div>
                   </div>
+
+                  <a
+                    href={disputeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="lowercase underline underline-offset-2"
+                    style="color: var(--text-muted);"
+                  >
+                    dispute this call -&gt;
+                  </a>
                 </div>
-              </article>
-            );
-          })
-        }
+              </div>
+            </article>
+          );
+        })}
       </div>
 
-      <div id="fallen-empty" class="surface-card mt-4 hidden rounded-xl p-8 text-center text-sm" style="color: var(--text-muted);">
-        No fallen categories match your active filters.
+      <div id="fallen-empty" class="hidden py-10 text-center text-sm lowercase" style="color: var(--text-muted);">
+        nothing matches those filters.
       </div>
     </div>
 
     <!-- =================================================================== -->
-    <!-- PANEL 3: FALLEN TIMELINE (1994–2026)                                -->
+    <!-- PANEL 3: TIMELINE (1994-2026)                                       -->
     <!-- =================================================================== -->
-    <div id="panel-timeline" class="mt-5 hidden" role="tabpanel">
-      <div class="surface-card rounded-xl p-5 sm:p-6">
-        <div class="flex flex-col justify-between gap-4 border-b pb-5 sm:flex-row sm:items-center" style="border-color: var(--border);">
+    <div id="panel-timeline" class="mt-6 hidden" role="tabpanel">
+      <div class="border-b pb-6" style="border-color: var(--border);">
+        <h2 class="font-display text-2xl font-semibold tracking-tight lowercase">
+          thirty-two years of falling dominoes
+        </h2>
+        <p class="mt-1.5 max-w-2xl text-sm" style="color: var(--text-muted);">
+          Only Backgammon finished completely before 2015. Then came deep RL (4 categories), then 2021-2025 (5 categories),
+          and then eight categories landed or wrapped up in 2026 alone.
+        </p>
+
+        <!-- Visual era pace bars (Pudding.cool style inline bar chart) -->
+        <div class="mt-5 space-y-2.5 max-w-xl">
+          {eras.map((era) => {
+            const pct = Math.round((era.items.length / maxEraCount) * 100);
+            return (
+              <div class="grid grid-cols-[5.5rem_1fr_2.5rem] items-center gap-3 font-mono-num text-xs">
+                <span style="color: var(--text-muted);">{era.badge}</span>
+                <div class="h-3 overflow-hidden rounded-[2px]" style="background-color: var(--surface-alt);">
+                  <div
+                    class="h-full"
+                    style={`width: ${pct}%; background-color: ${era.id === 'wave-2026' ? 'var(--fallen)' : 'var(--border-strong)'};`}
+                  />
+                </div>
+                <span class="text-right font-semibold" style="color: var(--text);">
+                  {era.items.length}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div class="mt-8 space-y-10">
+        {eras.map((era) => (
           <div>
-            <div class="font-mono-num text-xs font-semibold uppercase" style="color: var(--fallen);">
-              CHRONOLOGY · 1994–2026
-            </div>
-            <h2 class="mt-1 text-xl font-bold tracking-tight">Acceleration of Fallen Strongholds</h2>
-            <p class="mt-1 text-xs sm:text-sm" style="color: var(--text-muted);">
-              How superhuman milestones moved from isolated perfect-information board games to a rapid 2026 wave across hidden information, RTS, cryptic crosswords, small-pool TCGs, and dialogue.
-            </p>
-          </div>
-          <div class="flex shrink-0 gap-2 font-mono-num text-xs">
-            {eras.map((era) => (
-              <div class="surface-alt rounded-lg px-2.5 py-1.5 text-center">
-                <div class="text-base font-bold" style="color: var(--fallen);">{era.items.length}</div>
-                <div class="text-[10px] uppercase" style="color: var(--text-subtle);">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div class="flex flex-wrap items-baseline gap-2.5">
+                <span class="font-mono-num text-xs font-semibold" style="color: var(--fallen);">
                   {era.badge}
-                </div>
+                </span>
+                <h3 class="font-display text-lg font-semibold lowercase" style="color: var(--text);">
+                  {era.title}
+                </h3>
               </div>
-            ))}
-          </div>
-        </div>
+              <span class="font-mono-num text-xs" style="color: var(--text-subtle);">
+                {era.items.length} {era.items.length === 1 ? 'category' : 'categories'}
+              </span>
+            </div>
+            <p class="mt-1 text-xs sm:text-sm" style="color: var(--text-muted);">
+              {era.subtitle}
+            </p>
 
-        <div class="mt-6 space-y-8">
-          {
-            eras.map((era) => (
-              <div
-                class:list={['rounded-xl border p-4 sm:p-5']}
-                style={
-                  era.id === 'wave-2026'
-                    ? 'border-color: var(--fallen-border); background-color: var(--fallen-bg);'
-                    : 'border-color: var(--border); background-color: var(--bg);'
-                }
-              >
-                <div class="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 class="text-base font-bold" style="color: var(--text);">{era.title}</h3>
-                  <span class="font-mono-num text-xs font-semibold" style="color: var(--fallen);">
-                    {era.items.length} {era.items.length === 1 ? 'category' : 'categories'}
-                  </span>
-                </div>
-                <p class="mt-1 text-xs" style="color: var(--text-muted);">{era.subtitle}</p>
-
-                <div class="mt-4 space-y-2.5 border-l-2 pl-4" style="border-color: var(--fallen-border);">
-                  {era.items.map((cat) => (
-                    <div class="surface-card flex flex-col justify-between gap-2 rounded-lg p-3.5 sm:flex-row sm:items-center">
-                      <div class="min-w-0">
-                        <div class="flex flex-wrap items-center gap-2 font-mono-num text-xs">
-                          <span class="font-bold" style="color: var(--fallen);">{cat.year_fallen}</span>
-                          <span style="color: var(--text-subtle);">·</span>
-                          <span style="color: var(--text-muted);">{tierShortMap[cat.proof_tier]}</span>
-                        </div>
-                        <div class="mt-1 text-sm font-semibold" style="color: var(--text);">{cat.name}</div>
-                        <div class="mt-0.5 text-xs" style="color: var(--text-muted);">{cat.flagship_agent}</div>
-                      </div>
-                      <button
-                        type="button"
-                        data-jump-to={cat.id}
-                        data-jump-tab="fallen"
-                        class="shrink-0 cursor-pointer self-start rounded-md border px-2.5 py-1 font-mono-num text-xs font-medium sm:self-center"
-                        style="border-color: var(--border); background-color: var(--surface-alt); color: var(--text);"
-                      >
-                        Inspect #{String(cat.canonical_number).padStart(2, '0')} →
-                      </button>
+            <div class="mt-4 border-l-2 pl-4 sm:pl-5" style="border-color: var(--fallen-border);">
+              {era.items.map((cat) => (
+                <div
+                  class="flex flex-col justify-between gap-2 border-b py-3 sm:flex-row sm:items-center"
+                  style="border-color: var(--border);"
+                >
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2 font-mono-num text-[11px]">
+                      <span class="font-semibold" style="color: var(--fallen);">{cat.year_fallen}</span>
+                      <span style="color: var(--text-subtle);">·</span>
+                      <span style="color: var(--text-muted);">{tierShortMap[cat.proof_tier]}</span>
                     </div>
-                  ))}
+                    <div class="mt-0.5 text-sm font-semibold sm:text-base" style="color: var(--text);">
+                      {cat.name}
+                    </div>
+                    <div class="mt-0.5 text-xs" style="color: var(--text-muted);">
+                      {cat.flagship_agent}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    data-jump-to={cat.id}
+                    data-jump-tab="fallen"
+                    class="shrink-0 cursor-pointer self-start font-mono-num text-xs font-semibold lowercase underline underline-offset-4 sm:self-center"
+                    style="color: var(--fallen);"
+                  >
+                    receipts #{String(cat.canonical_number).padStart(2, '0')} -&gt;
+                  </button>
                 </div>
-              </div>
-            ))
-          }
-        </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -904,13 +962,14 @@ const tierShortMap: Record<string, string> = {
           const isCurrent = btn.dataset.tab === tab;
           btn.setAttribute('aria-selected', String(isCurrent));
           if (isCurrent) {
-            btn.style.backgroundColor = tab === 'fallen' ? 'var(--fallen)' : 'var(--unsolved)';
-            btn.style.color = '#ffffff';
-            btn.style.borderColor = 'transparent';
+            btn.style.borderColor =
+              tab === 'fallen' ? 'var(--fallen)' : tab === 'timeline' ? 'var(--text)' : 'var(--unsolved)';
+            btn.style.color = 'var(--text)';
+            btn.style.fontWeight = '600';
           } else {
-            btn.style.backgroundColor = 'var(--surface)';
+            btn.style.borderColor = 'transparent';
             btn.style.color = 'var(--text-muted)';
-            btn.style.borderColor = 'var(--border)';
+            btn.style.fontWeight = '500';
           }
         });
 
@@ -931,14 +990,38 @@ const tierShortMap: Record<string, string> = {
         });
       });
 
-      // Card Expand / Collapse
+      // Waffle tile hover preview
+      const previewTitle = document.getElementById('waffle-preview-title');
+      const previewMeta = document.getElementById('waffle-preview-meta');
+      document.querySelectorAll<HTMLButtonElement>('[data-waffle-tile]').forEach((tile) => {
+        const showPreview = () => {
+          if (!previewTitle || !previewMeta) return;
+          const num = tile.dataset.previewNum || '';
+          const title = tile.dataset.previewTitle || '';
+          const meta = tile.dataset.previewMeta || '';
+          const status = tile.dataset.previewStatus || 'unsolved';
+          previewTitle.textContent = `${num} ${title}`;
+          previewTitle.style.color =
+            status === 'fallen'
+              ? 'var(--fallen)'
+              : status === 'threat'
+                ? 'var(--threat)'
+                : 'var(--unsolved)';
+          previewMeta.textContent = meta ? `(${meta})` : '';
+        };
+        tile.addEventListener('mouseenter', showPreview);
+        tile.addEventListener('focus', showPreview);
+      });
+
+      // Row Expand / Collapse
       function setCardExpanded(cardId: string, expanded: boolean) {
         const body = document.querySelector<HTMLElement>(`[data-card-body="${cardId}"]`);
         const btn = document.querySelector<HTMLButtonElement>(`[data-toggle-card="${cardId}"]`);
+        const symbol = document.querySelector<HTMLElement>(`[data-toggle-symbol="${cardId}"]`);
         if (!body || !btn) return;
         body.classList.toggle('hidden', !expanded);
         btn.setAttribute('aria-expanded', String(expanded));
-        btn.textContent = expanded ? 'Hide Details −' : 'Inspect Details +';
+        if (symbol) symbol.textContent = expanded ? '-' : '+';
       }
 
       document.querySelectorAll<HTMLButtonElement>('[data-toggle-card]').forEach((btn) => {
@@ -966,7 +1049,7 @@ const tierShortMap: Record<string, string> = {
               setCardExpanded(card.id, allExpanded);
             }
           });
-          expandAllBtn.textContent = allExpanded ? 'Collapse All Visible' : 'Expand All Visible';
+          expandAllBtn.textContent = allExpanded ? 'collapse all' : 'expand all';
         });
       }
 
@@ -998,7 +1081,7 @@ const tierShortMap: Record<string, string> = {
         });
 
         if (uCountLabel) {
-          uCountLabel.textContent = `Showing ${visible} of ${uCards.length} Unsolved Frontiers`;
+          uCountLabel.textContent = `${visible} of ${uCards.length}`;
         }
         if (uEmpty) {
           uEmpty.classList.toggle('hidden', visible > 0);
@@ -1016,9 +1099,10 @@ const tierShortMap: Record<string, string> = {
           unsolvedGroup = btn.dataset.group || 'ALL';
           uGroupBtns.forEach((b) => {
             const active = (b.dataset.group || 'ALL') === unsolvedGroup;
-            b.style.backgroundColor = active ? 'var(--text)' : 'var(--surface-alt)';
-            b.style.color = active ? 'var(--bg)' : 'var(--text-muted)';
-            b.style.fontWeight = active ? '600' : '500';
+            b.style.color = active ? 'var(--text)' : 'var(--text-muted)';
+            b.style.fontWeight = active ? '700' : '500';
+            b.classList.toggle('underline', active);
+            b.classList.toggle('underline-offset-4', active);
           });
           applyUnsolvedFilters();
         });
@@ -1068,7 +1152,7 @@ const tierShortMap: Record<string, string> = {
         });
 
         if (fCountLabel) {
-          fCountLabel.textContent = `Showing ${visible} of ${fCards.length} Fallen Categories`;
+          fCountLabel.textContent = `${visible} of ${fCards.length}`;
         }
         if (fEmpty) {
           fEmpty.classList.toggle('hidden', visible > 0);
@@ -1086,9 +1170,10 @@ const tierShortMap: Record<string, string> = {
           fallenTier = btn.dataset.tier || 'ALL';
           fTierBtns.forEach((b) => {
             const active = (b.dataset.tier || 'ALL') === fallenTier;
-            b.style.backgroundColor = active ? 'var(--text)' : 'var(--surface-alt)';
-            b.style.color = active ? 'var(--bg)' : 'var(--text-muted)';
-            b.style.fontWeight = active ? '600' : '500';
+            b.style.color = active ? 'var(--text)' : 'var(--text-muted)';
+            b.style.fontWeight = active ? '700' : '500';
+            b.classList.toggle('underline', active);
+            b.classList.toggle('underline-offset-4', active);
           });
           applyFallenFilters();
         });
@@ -1112,8 +1197,10 @@ const tierShortMap: Record<string, string> = {
           if (b) b.value = 'ALL';
           uGroupBtns.forEach((btn) => {
             const active = btn.dataset.group === 'ALL';
-            btn.style.backgroundColor = active ? 'var(--text)' : 'var(--surface-alt)';
-            btn.style.color = active ? 'var(--bg)' : 'var(--text-muted)';
+            btn.style.color = active ? 'var(--text)' : 'var(--text-muted)';
+            btn.style.fontWeight = active ? '700' : '500';
+            btn.classList.toggle('underline', active);
+            btn.classList.toggle('underline-offset-4', active);
           });
           if (threatBtn) {
             threatBtn.setAttribute('aria-pressed', 'false');
@@ -1131,8 +1218,10 @@ const tierShortMap: Record<string, string> = {
           if (g) g.value = 'ALL';
           fTierBtns.forEach((btn) => {
             const active = btn.dataset.tier === 'ALL';
-            btn.style.backgroundColor = active ? 'var(--text)' : 'var(--surface-alt)';
-            btn.style.color = active ? 'var(--bg)' : 'var(--text-muted)';
+            btn.style.color = active ? 'var(--text)' : 'var(--text-muted)';
+            btn.style.fontWeight = active ? '700' : '500';
+            btn.classList.toggle('underline', active);
+            btn.classList.toggle('underline-offset-4', active);
           });
           applyFallenFilters();
         }

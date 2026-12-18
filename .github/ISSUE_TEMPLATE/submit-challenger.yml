@@ -1,5 +1,5 @@
-name: "Submit a New Closest Challenger"
-description: "Report a new state-of-the-art agent or near-miss benchmark score for an Unsolved category."
+name: "Submit a Closer Challenger"
+description: "Report a new strongest bot or near-miss score on one of the 26 still-human categories."
 title: "[Challenger] "
 labels: ["challenger", "triage"]
 body:
@@ -13,21 +13,21 @@ body:
   - type: input
     id: challenger_name
     attributes:
-      label: Agent / System Name
+      label: Bot / System Name
       placeholder: "e.g., FactorioAgent v2"
     validations:
       required: true
   - type: textarea
     id: achievement
     attributes:
-      label: Verified Achievement
-      description: "What did the system achieve, on which flagship benchmark or ladder, and what is the primary link?"
+      label: What It Did
+      description: "What score, win rate, or rank did it hit, on which game or benchmark, and what's the link?"
     validations:
       required: true
   - type: textarea
     id: shortfall
     attributes:
-      label: Why It Still Falls Short of World-#1 Superhuman
-      description: "Explain the remaining gap (win rate, speed, OOD failure, or scope restriction)."
+      label: Why It Still Falls Short
+      description: "What is still missing compared to the best humans (win rate, speed, weird unseen maps, or narrow rules)?"
     validations:
       required: true

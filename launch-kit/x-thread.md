@@ -1,70 +1,75 @@
 # X / Twitter Launch Thread Draft
 
-**Attach to Post 1:** `launch-kit/scoreboard-graphic.png`
-**Live Site:** https://speedysebas.github.io/superhuman-frontier/
-**Repo:** https://github.com/SpeedySebas/superhuman-frontier
+Attach to Post 1: `launch-kit/scoreboard-graphic.png`
+Live site: https://speedysebas.github.io/superhuman-frontier/
+Repo: https://github.com/SpeedySebas/superhuman-frontier
 
-> **Note before posting:** Any handle marked `[VERIFY HANDLE]` was intentionally NOT guessed. Verify or remove the `@` tag before publishing.
+Note before posting: any handle marked `[VERIFY HANDLE]` was intentionally left unguessed. Look it up or drop the `@` tag before posting.
 
 ---
 
 ## Post 1/5 (Hook + Graphic)
-We mapped the exact boundary of superhuman AI as of Dec 17, 2026:
 
-18 Fallen · 26 Still Human.
+We mapped where autonomous AI actually beats the best human on earth as of Dec 17, 2026:
 
-No average-human benchmarks. No memory-hooking shortcuts. Only domains where autonomous agents reliably beat the best human on Earth.
+18 fallen. 26 still human.
 
-Live scoreboard + "Prove Us Wrong" PR tracker:
-https://speedysebas.github.io/superhuman-frontier/
+No average-human benchmarks. No reading game memory cheats. Just 44 specific categories and the receipts.
+
+Live scoreboard: https://speedysebas.github.io/superhuman-frontier/
 
 *[Attach: launch-kit/scoreboard-graphic.png]*
 
 ---
 
-## Post 2/5 (The 2026 Fallen Wave)
-2026 quietly produced a massive wave of knockouts across hidden information, real-time strategy, card games, and wordplay:
+## Post 2/5 (The 2026 Wave)
 
-• Stratego — Ataraxos beat 4x world champ Pim Niemeijer 15–4–1
-• Generals.io — Average Joe hit #1 (81.5% across 1,000 ladder games)
-• Cyberpunk TCG (150-card set) — The Rogue AI went 307–31 vs. top 2 humans
-• Times Cryptic Crosswords — Darmok solved the 2026 final faster than Mark Goodliffe with 0 errors
-• Unconstrained text dialogue — AI out-persuaded elite debaters (+4.1 pp)
+For twenty years only a handful of board games fell. Then 2026 knocked out or wrapped up eight categories at once:
 
----
-
-## Post 3/5 (Our Anti-Loophole Rule & High-Threat Targets)
-Every Unsolved frontier has Explicit Carve-Outs so narrow wins don't steal credit:
-• Ataraxos ≠ 3D detective investigation (Shadows of Doubt / PuzzleMixEscape)
-• Darmok ≠ uninstructed puzzlehunts (MIT Mystery Hunt / PuzzleWorld)
-• Average Joe ≠ blind human OOD maps (Trackmania COTD)
-
-Two High-Threat targets look closest to falling next:
-#12 Expanding 1,000+ card TCGs (MTG / Yu-Gi-Oh!)
-#14 Full-roster PC 5v5 MOBAs vs. championship squads
+- Stratego: Ataraxos beat 4x champ Pim Niemeijer 15-4-1
+- Generals.io: Average Joe hit #1 (81.5% across 1,000 ladder games)
+- Cyberpunk TCG (150-card set): The Rogue AI went 307-31 vs. top 2 players
+- Times Cryptic Crosswords: Darmok beat Mark Goodliffe with 0 errors
+- Live chat persuasion: LLMs beat coached debaters (+4.1 pp)
 
 ---
 
-## Post 4/5 (3 Valid Proof Tiers — Including Statistical Extrapolation)
-You don't need a televised match against a world champion to cross off a frontier. We accept 3 Proof Tiers:
-1. Direct H2H Championship Proof
-2. Mathematical / Game-Theoretic Proof
-3. >95% Statistical Extrapolation (sustained #1 public ladder dominance or controlled benchmarks under fair observation/APM rules)
+## Post 3/5 (Carve-Outs & Close Calls)
 
-Read the full epistemic standard:
-https://speedysebas.github.io/superhuman-frontier/methodology/
+Every open category lists carve-outs so narrow wins next door don't steal credit:
+
+- Ataraxos (Stratego) != 3D detective games (Shadows of Doubt)
+- Darmok (Times Cryptics) != MIT Mystery Hunt or PuzzleWorld
+- Average Joe (Generals.io) != Trackmania Cup of the Day blind tracks
+
+Two close calls look closest to falling next:
+#12 Huge Expanding TCGs (MTG, Yu-Gi-Oh!)
+#14 Full-Roster PC 5v5 MOBAs vs. pro squads
 
 ---
 
-## Post 5/5 (Call to Action + Optional Creator Credits)
-Think we missed a verified knockout, or built an indie RL/LLM agent ready to claim a world-first on Shapez 2, DCSS survival, Trackmania COTD, or MTG?
+## Post 4/5 (What Counts as Proof)
 
-Challenge any verdict in one click or submit a PR:
+You don't need a televised world championship match to cross off a category. Any of three proof tiers counts:
+
+1. Direct head-to-head match win against #1 humans
+2. Formal math or game-theoretic solve
+3. Overwhelming stats (>95% odds from sustained #1 ranked ladder dominance or controlled studies under fair rules)
+
+Full rules: https://speedysebas.github.io/superhuman-frontier/methodology/
+
+---
+
+## Post 5/5 (Prove Us Wrong + Credits)
+
+Think we missed a bot, overrated a claim, or want to try cracking Shapez 2, DCSS survival, Trackmania COTD, or MTG?
+
+Challenge any verdict in one click or send a PR:
 https://github.com/SpeedySebas/superhuman-frontier
 
-Optional credits for 2026 breakthroughs (verify handles before tagging):
-• Ataraxos team (CMU / MIT / Stanford / NYU) `[VERIFY HANDLE]`
-• Average Joe / Generals.io (Matej Straka, Martin Schmid, Viliam Lisý) `[VERIFY HANDLE]`
-• Darmok / UT Austin (Siddhartha Chatterjee) `[VERIFY HANDLE]`
-• The Rogue AI / ChoomBattler `[VERIFY HANDLE]`
-• OpusSolver (`github.com/gtw123/OpusSolver`) `[VERIFY HANDLE]`
+2026 credits (verify handles before tagging):
+- Ataraxos team (CMU / MIT / Stanford / NYU) `[VERIFY HANDLE]`
+- Average Joe / Generals.io (Matej Straka, Martin Schmid, Viliam Lisy) `[VERIFY HANDLE]`
+- Darmok / UT Austin (Siddhartha Chatterjee) `[VERIFY HANDLE]`
+- The Rogue AI / ChoomBattler `[VERIFY HANDLE]`
+- OpusSolver (`github.com/gtw123/OpusSolver`) `[VERIFY HANDLE]`

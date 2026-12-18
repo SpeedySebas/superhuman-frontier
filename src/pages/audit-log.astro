@@ -3,7 +3,7 @@ import { marked } from 'marked';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { readRootMarkdown, REPO_URL, withBase } from '../lib/dataset';
 
-const rawChangelog = readRootMarkdown('CHANGELOG.md');
+const rawChangelog = readRootMarkdown('CHANGELOG.md').replace(/^#\s+.*\r?\n+/, '');
 const renderedChangelog = await marked.parse(rawChangelog);
 const base = import.meta.env.BASE_URL;
 const homeHref = withBase(base, '/');
@@ -12,123 +12,106 @@ const stressTests = [
   {
     agent: 'Ataraxos',
     domain: 'Stratego (Nature, Sept/Oct 2026)',
-    verdict: 'Moved Closed-Grid Imperfect-Info 2P Board Games to Fallen #3',
+    verdict: 'Moved Hidden-Piece Grid Games to Fallen #03',
     fallenTarget: '#fallen-03',
-    preserved: 'Open-Ended 3D Detective Investigation (#8)',
+    preserved: '3D Detective Games & Escape Rooms (#08)',
     unsolvedTarget: '#unsolved-08',
     lesson:
-      'Defeating 4x world champion Pim Niemeijer (15–4–1) proved self-play RL + test-time belief search conquers massive closed-grid hidden information, without transferring to open-ended 3D spatial investigation.'
+      'Beating 4-time world champion Pim Niemeijer 15-4-1 showed self-play RL + belief search handles big hidden-piece grids, without transferring to walking around 3D rooms collecting clues.'
   },
   {
     agent: 'Average Joe',
-    domain: 'Generals.io (ICML 2026 Workshop)',
-    verdict: 'Moved 2D Fixed-Mechanic Procedural RTS to Fallen #7',
+    domain: 'Generals.io (ICML 2026 workshop)',
+    verdict: 'Moved 2D Grid Real-Time Strategy to Fallen #07',
     fallenTarget: '#fallen-07',
-    preserved: 'Few-Shot Real-Time Adaptation to Human OOD Levels (#13)',
+    preserved: 'Adapting Fast to Unseen Human Levels (#13)',
     unsolvedTarget: '#unsolved-13',
     lesson:
-      'Winning 81.5% across 1,000 public ladder games (and 27–12 vs. #1 human) met Tier 3 statistical extrapolation, forcing us to split in-distribution procedural grids from blind human-designed OOD maps like Trackmania COTD.'
+      'Winning 81.5% across 1,000 public ladder games (and 27-12 vs. #1 human) cleared Tier 3 stats, forcing us to split procedural grid maps from blind human-built levels like Trackmania COTD.'
   },
   {
     agent: 'The Rogue AI',
     domain: 'Cyberpunk TCG Launch Set (Dec 2026)',
-    verdict: 'Moved Small-Pool Fixed-Set Commercial TCGs (<200 Cards) to Fallen #6',
+    verdict: 'Moved Small-Set Trading Card Games (<200 Cards) to Fallen #06',
     fallenTarget: '#fallen-06',
-    preserved: 'Large-Pool Expanding Combinatorial Card Games (#12 — HIGH THREAT)',
+    preserved: 'Huge Expanding Card Games (#12, close call)',
     unsolvedTarget: '#unsolved-12',
     lesson:
-      'Going 307–31 against the top two ChoomBattler players via standard API proved RL solves small launch sets—and immediately elevated 1,000+ card expanding TCGs (MTG / Yu-Gi-Oh!) to High Threat.'
+      'Going 307-31 against the top two ChoomBattler players via the normal API proved RL beats small launch sets, and immediately put 1,000+ card games like MTG and Yu-Gi-Oh! on high watch.'
   },
   {
     agent: 'Darmok',
     domain: 'Times Cryptic Championship (Nov 2026)',
-    verdict: 'Moved Standard & Rule-Bound Cryptic Crosswords to Fallen #12',
+    verdict: 'Moved Standard & Cryptic Crosswords to Fallen #12',
     fallenTarget: '#fallen-12',
-    preserved: 'Uninstructed Lateral Puzzlehunts & Multimodal Wordplay (#5)',
+    preserved: 'Uninstructed Puzzlehunts (#05)',
     unsolvedTarget: '#unsolved-05',
     lesson:
-      'Solving the 2026 Times final error-free faster than 14-time champion Mark Goodliffe conquered rule-bound cryptic crosswords, while PuzzleWorld (18% AI vs. 44.4% human) confirmed open-ended puzzlehunts remain unbroken.'
+      'Finishing the 2026 Times final error-free faster than 14-time champ Mark Goodliffe settled rule-bound cryptics, while PuzzleWorld (18% AI vs. 44.4% human) showed open puzzlehunts stay unbeaten.'
   }
 ];
 ---
 
 <BaseLayout
-  title="Adversarial Audit Log — Superhuman AI Frontier"
-  description="How two adversarial audit rounds and 2026 breakthroughs (Ataraxos, Average Joe, The Rogue AI, Darmok) stress-tested and refined the 44-category scoreboard."
+  title="audit log: superhuman ai frontier"
+  description="How two audit rounds and 2026 breakthroughs (Ataraxos, Average Joe, The Rogue AI, Darmok) split narrow wins from the 26 still-human categories."
   activeNav="audit-log"
 >
-  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-    <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b pb-6" style="border-color: var(--border);">
+  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-12">
+    <div class="flex flex-wrap items-end justify-between gap-4 border-b pb-6" style="border-color: var(--border);">
       <div>
-        <div class="font-mono-num text-xs font-semibold tracking-wider uppercase" style="color: var(--fallen);">
-          AUDIT LOG · TWO ADVERSARIAL ROUNDS
+        <div class="font-mono-num text-xs lowercase" style="color: var(--fallen);">
+          audit notes · two rounds before v1.0
         </div>
-        <h1 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
-          How 2026 Breakthroughs Stress-Tested the Frontier
+        <h1 class="font-display mt-1 text-3xl font-semibold tracking-tight lowercase sm:text-4xl">
+          how 2026 wins stress-tested the list
         </h1>
-        <p class="mt-1.5 text-sm" style="color: var(--text-muted);">
-          Why narrow victories split adjacent sub-domains into the Fallen column instead of prematurely crossing off broader human frontiers.
+        <p class="mt-2 text-sm" style="color: var(--text-muted);">
+          Every time a new bot beat a narrow version of a domain, we split out the exact solved slice instead of
+          hand-waving the whole thing away.
         </p>
       </div>
-      <div class="flex flex-wrap gap-2">
-        <a
-          href={homeHref}
-          class="rounded-md border px-3 py-1.5 text-xs font-medium no-underline"
-          style="border-color: var(--border); background-color: var(--surface); color: var(--text);"
-        >
-          ← Back to Scoreboard
+      <div class="flex flex-wrap items-center gap-4 text-xs lowercase">
+        <a href={homeHref} class="underline underline-offset-4" style="color: var(--text-muted);">
+          &lt;- back to scoreboard
         </a>
         <a
           href={`${REPO_URL}/issues/new?template=dispute-verdict.yml`}
           target="_blank"
           rel="noopener noreferrer"
-          class="rounded-md border px-3 py-1.5 text-xs font-semibold no-underline"
-          style="border-color: var(--border); background-color: var(--surface-alt); color: var(--text);"
+          class="ink-btn rounded-sm px-3 py-1.5 font-semibold no-underline"
+          style="background-color: var(--surface); color: var(--text);"
         >
-          Dispute a Verdict →
+          dispute a verdict -&gt;
         </a>
       </div>
     </div>
 
-    <section class="mb-10 grid gap-4 sm:grid-cols-2">
-      {
-        stressTests.map((item) => (
-          <article class="surface-card flex flex-col justify-between rounded-xl p-5">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono-num text-xs font-semibold uppercase" style="color: var(--fallen);">
-                  {item.agent}
-                </span>
-                <span class="font-mono-num text-[11px]" style="color: var(--text-subtle);">
-                  {item.domain}
-                </span>
-              </div>
-              <h2 class="mt-2 text-base font-semibold leading-snug">{item.verdict}</h2>
-              <p class="mt-2 text-xs leading-relaxed" style="color: var(--text-muted);">
-                {item.lesson}
-              </p>
-            </div>
-            <div class="mt-4 flex flex-wrap gap-2 border-t pt-3 text-xs" style="border-color: var(--border);">
-              <a
-                href={`${homeHref}${item.fallenTarget}`}
-                class="rounded px-2 py-1 font-mono-num font-medium no-underline"
-                style="background-color: var(--fallen-bg); color: var(--fallen); border: 1px solid var(--fallen-border);"
-              >
-                Inspect Fallen
-              </a>
-              <a
-                href={`${homeHref}${item.unsolvedTarget}`}
-                class="rounded px-2 py-1 font-mono-num font-medium no-underline"
-                style="background-color: var(--unsolved-bg); color: var(--unsolved); border: 1px solid var(--unsolved-border);"
-              >
-                Carve-Out: {item.preserved}
-              </a>
-            </div>
-          </article>
-        ))
-      }
+    <section class="mt-8 grid gap-x-8 gap-y-6 border-b pb-9 sm:grid-cols-2" style="border-color: var(--border);">
+      {stressTests.map((item) => (
+        <article class="border-t pt-4" style="border-color: var(--border-strong);">
+          <div class="flex items-baseline justify-between gap-2 font-mono-num text-[11px]">
+            <span class="font-semibold" style="color: var(--fallen);">{item.agent}</span>
+            <span style="color: var(--text-subtle);">{item.domain}</span>
+          </div>
+          <h2 class="mt-1.5 text-base font-semibold leading-snug" style="color: var(--text);">
+            {item.verdict}
+          </h2>
+          <p class="mt-1.5 text-xs leading-relaxed sm:text-sm" style="color: var(--text-muted);">
+            {item.lesson}
+          </p>
+          <div class="mt-3 flex flex-wrap gap-4 font-mono-num text-[11px] lowercase">
+            <a href={`${homeHref}${item.fallenTarget}`} class="underline underline-offset-2" style="color: var(--fallen);">
+              see fallen &rarr;
+            </a>
+            <a href={`${homeHref}${item.unsolvedTarget}`} class="underline underline-offset-2" style="color: var(--unsolved);">
+              left open: {item.preserved} &rarr;
+            </a>
+          </div>
+        </article>
+      ))}
     </section>
 
-    <section id="v1.0" class="surface-card editorial-prose rounded-xl p-6 sm:p-8" set:html={renderedChangelog} />
+    <section id="v1.0" class="editorial-prose mt-9" set:html={renderedChangelog} />
   </div>
 </BaseLayout>

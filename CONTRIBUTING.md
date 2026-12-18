@@ -1,52 +1,40 @@
-# Contributing — "Prove Us Wrong"
+# prove us wrong
 
-This repository is a living, adversarial scoreboard of the **Superhuman AI Frontier**. Every entry in [`data/categories.yaml`](data/categories.yaml) is meant to be stress-tested.
+Everything on the scoreboard lives in [`data/categories.yaml`](data/categories.yaml), and the whole point of putting it in a repo is so people can poke holes in it. If we missed a bot, overrated a statistical claim, or drew a sloppy boundary between two categories, open an issue or send a PR.
 
-If you believe a category is misclassified, a new agent just crossed a threshold, or a slice was missed, open an Issue or submit a Pull Request.
+## four ways to jump in
 
----
+### 1. claim a knockout (move something to fallen)
 
-## Ways to Contribute
+Before opening an issue or PR, check [`METHODOLOGY.md`](METHODOLOGY.md) for the four basics:
 
-### 1. Claim a Knockout (Move an Unsolved Category to Fallen)
-Before submitting, verify your candidate against [`METHODOLOGY.md`](METHODOLOGY.md):
-1. **World-#1 Bar:** Does the agent reliably equal or beat the *best human on Earth* (not average humans or a single lucky game)?
-2. **Fair Rules:** Does it obey human observation/action-rate constraints (no memory hooking, packet sniffing, or superhuman APM loopholes)?
-3. **Proof Tier:** Does it satisfy **Tier 1** (Direct Head-to-Head Championship), **Tier 2** (Mathematical / Game-Theoretic Proof), or **Tier 3** (High-Probability >95% Statistical Extrapolation)?
-4. **In-Scope Check:** Does it match the category's **In-Scope Flagships** rather than falling into one of its **Explicit Carve-Outs**?
+1. Did the bot reliably tie or beat the single best human on earth, rather than average players or one lucky upset?
+2. Did it play under fair human observation and input rules (no RAM reading, packet sniffing, or insane click-rate loops)?
+3. Does the proof meet Tier 1 (head-to-head match), Tier 2 (math solve), or Tier 3 (>95% statistical ladder/study evidence)?
+4. Does it actually match the category's real scope instead of falling into one of the carve-outs?
 
-If it passes all four checks:
-- Either open a **"Claim a Knockout"** issue using our GitHub Issue template, or
-- Fork the repo, update `data/categories.yaml` (moving/updating the entry and adding a verified `citations` URL), update `CHANGELOG.md`, and run:
+If yes, either use the **Claim a Knockout** issue form, or fork the repo, update `data/categories.yaml` (with real source URLs in `citations`), log it in `CHANGELOG.md`, and run `npm ci && npm run validate && npm run build`.
 
-```bash
-npm ci
-npm run validate
-npm run build
-```
+### 2. log a closer challenger
 
-### 2. Submit a New Closest Challenger
-Did a new system just score a strong near-miss on an Unsolved category (e.g., reaching 60% on PuzzleWorld or defeating a regional MTG champion on a restricted format)?
-- Use the **"Submit a New Closest Challenger"** issue template or submit a PR updating `closest_challenger` in `data/categories.yaml`.
+Did a new bot just put up a big near-miss on an open category (say, jumping on PuzzleWorld or beating top players in an adjacent mode)? Use the **Submit a New Closest Challenger** issue form or send a PR updating `closest_challenger` in `data/categories.yaml`.
 
-### 3. Dispute a Verdict or Carve-Out Loophole
-Do you think a **Fallen** entry relied on an unfair loophole, overclaimed its scope, or failed Tier 3 statistical rigor? Or do you think an **Explicit Carve-Out** unfairly protects an Unsolved category?
-- Open a **"Dispute a Verdict"** issue or PR proposing a `contested` flag or category split (similar to how *Small-Pool Fixed-Set TCGs* was split out from *Large-Pool Expanding TCGs*).
+### 3. dispute a verdict or carve-out
 
-### 4. Propose a Missing Frontier Category
-Notice a distinct domain of human competitive intelligence missing from the 44 canonical categories?
-- Open a **"Propose a Missing Frontier Category"** issue specifying its scope, in-scope flagships, non-triviality against existing categories, and why current AI fails.
+Think one of the 18 **fallen** calls relied on a loophole, cherry-picked its stats, or overclaimed its scope? Or think a carve-out is unfairly protecting one of the 26 open categories? Open a **Dispute a Verdict** issue or propose splitting the category, like we did between small launch-set TCGs and 1,000+ card expanding TCGs.
 
----
+### 4. pitch a missing category
 
-## Local Development & Validation
+Notice a genuine arena of human skill that isn't covered by any of the 44 categories yet? Open a **Propose a Missing Category** issue with what counts, how top humans are measured, why it's different from what's already on the board, and where bots currently fail.
+
+## running checks locally
 
 ```bash
 npm ci
-npm run validate          # Validates JSON schema, 18/26 counts, and all cross-links
-npm run validate:links    # Also checks HTTP 200 status on all citation URLs
-npm run build             # Builds the Astro static site into dist/
-npm run preview           # Previews the built site locally
+npm run validate          # checks json schema, 18/26 counts, and cross-links
+npm run validate:links    # also fetches every citation url to confirm http 200
+npm run build             # builds the static astro site into dist/
+npm run preview           # previews the built site locally
 ```
 
-Pull requests automatically run `.github/workflows/ci.yml`, which executes `scripts/validate.mjs` and builds the static site.
+Every pull request automatically runs `.github/workflows/ci.yml`, which runs `scripts/validate.mjs` and builds the site.

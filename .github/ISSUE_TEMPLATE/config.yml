@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Read Methodology & Proof Tiers
+  - name: How We Judge It
     url: https://github.com/SpeedySebas/superhuman-frontier/blob/main/METHODOLOGY.md
-    about: Check the world-#1 bar, 3 accepted proof tiers, and anti-loophole rules before submitting.
-  - name: View Canonical Dataset
+    about: Check the world-#1 bar, the 3 proof tiers, and how carve-outs work before opening an issue.
+  - name: Read the Raw Dataset
     url: https://github.com/SpeedySebas/superhuman-frontier/blob/main/data/categories.yaml
-    about: Inspect all 44 canonical entries (18 Fallen + 26 Unsolved) and existing carve-outs.
+    about: Inspect all 44 categories (18 fallen, 26 still human) and every carve-out in one file.

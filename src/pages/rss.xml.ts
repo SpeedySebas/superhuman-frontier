@@ -54,10 +54,10 @@ export const GET: APIRoute = () => {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Superhuman AI Frontier — Living Scoreboard &amp; Audit Log</title>
+    <title>Superhuman AI Frontier: Scoreboard &amp; Audit Log</title>
     <link>${SITE_URL}/</link>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Adversarial living scoreboard tracking the boundary of superhuman AI (${dataset.summary.fallen} Fallen, ${dataset.summary.unsolved} Unsolved as of ${dataset.as_of}).</description>
+    <description>Plain-spoken tracker mapping where AI beats the best human on earth (${dataset.summary.fallen} fallen, ${dataset.summary.unsolved} still human as of ${dataset.as_of}).</description>
     <language>en-us</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
 ${itemsXml}
