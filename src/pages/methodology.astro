@@ -1,0 +1,80 @@
+---
+import { marked } from 'marked';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { readRootMarkdown, REPO_URL, withBase } from '../lib/dataset';
+
+const rawMarkdown = readRootMarkdown('METHODOLOGY.md');
+const renderedHtml = await marked.parse(rawMarkdown);
+const base = import.meta.env.BASE_URL;
+const homeHref = withBase(base, '/');
+---
+
+<BaseLayout
+  title="Methodology & Proof Tiers — Superhuman AI Frontier"
+  description="Strict world-#1 superhuman definition, the 3 accepted proof tiers (Direct H2H, Mathematical Proof, Statistical Extrapolation), and anti-loophole rules."
+  activeNav="methodology"
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b pb-6" style="border-color: var(--border);">
+      <div>
+        <div class="font-mono-num text-xs font-semibold tracking-wider uppercase" style="color: var(--unsolved);">
+          EPISTEMIC STANDARD · v1.0
+        </div>
+        <p class="mt-1 text-sm" style="color: var(--text-muted);">
+          Generated directly from <code>METHODOLOGY.md</code> in the repository.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a
+          href={homeHref}
+          class="rounded-md border px-3 py-1.5 text-xs font-medium no-underline"
+          style="border-color: var(--border); background-color: var(--surface); color: var(--text);"
+        >
+          ← Back to Scoreboard
+        </a>
+        <a
+          href={`${REPO_URL}/issues/new?template=submit-knockout.yml`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-md px-3 py-1.5 text-xs font-semibold text-white no-underline"
+          style="background-color: var(--unsolved);"
+        >
+          Claim a Knockout →
+        </a>
+      </div>
+    </div>
+
+    <!-- 3 Proof Tiers Summary Cards -->
+    <div class="mb-10 grid gap-4 sm:grid-cols-3">
+      <div class="surface-card rounded-lg p-4">
+        <div class="font-mono-num text-xs font-semibold uppercase" style="color: var(--fallen);">
+          Tier 1 · Direct H2H
+        </div>
+        <div class="mt-1 text-sm font-semibold">Championship Proof</div>
+        <p class="mt-1.5 text-xs leading-relaxed" style="color: var(--text-muted);">
+          Defeated the reigning world #1 or world championship finalist field under fair, regulated match rules (AlphaGo, Ataraxos, Darmok, NooK).
+        </p>
+      </div>
+      <div class="surface-card rounded-lg p-4">
+        <div class="font-mono-num text-xs font-semibold uppercase" style="color: var(--tier2);">
+          Tier 2 · Mathematical
+        </div>
+        <div class="mt-1 text-sm font-semibold">Game-Theoretic Proof</div>
+        <p class="mt-1.5 text-xs leading-relaxed" style="color: var(--text-muted);">
+          Formally solved or proven near-Nash optimal with exploitability bounded strictly below human error (Chinook, Cepheus, exact grid solvers).
+        </p>
+      </div>
+      <div class="surface-card rounded-lg p-4">
+        <div class="font-mono-num text-xs font-semibold uppercase" style="color: var(--tier3);">
+          Tier 3 · Statistical
+        </div>
+        <div class="mt-1 text-sm font-semibold">&gt;95% Extrapolation</div>
+        <p class="mt-1.5 text-xs leading-relaxed" style="color: var(--text-muted);">
+          Sustained Elo/ladder dominance or large-sample trials statistically proving &gt;95% probability of matching world #1 (Average Joe, The Rogue AI).
+        </p>
+      </div>
+    </div>
+
+    <article class="surface-card editorial-prose rounded-xl p-6 sm:p-8" set:html={renderedHtml} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read Methodology & Proof Tiers
+    url: https://github.com/SpeedySebas/superhuman-frontier/blob/main/METHODOLOGY.md
+    about: Check the world-#1 bar, 3 accepted proof tiers, and anti-loophole rules before submitting.
+  - name: View Canonical Dataset
+    url: https://github.com/SpeedySebas/superhuman-frontier/blob/main/data/categories.yaml
+    about: Inspect all 44 canonical entries (18 Fallen + 26 Unsolved) and existing carve-outs.

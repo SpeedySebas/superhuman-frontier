@@ -1,0 +1,58 @@
+name: "Claim a Knockout (Move Category to Fallen)"
+description: "Prove us wrong: submit verified evidence that an autonomous agent beat the world-#1 bar in an Unsolved frontier."
+title: "[Knockout] "
+labels: ["knockout", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a counterexample moving an **Unsolved** category to **Fallen**.
+        Please verify against [METHODOLOGY.md](https://github.com/SpeedySebas/superhuman-frontier/blob/main/METHODOLOGY.md) first.
+  - type: input
+    id: category_id
+    attributes:
+      label: Category ID & Name
+      description: "e.g., unsolved-12 — Large-Pool, Continuously Expanding, Text-Driven Combinatorial Card Games"
+      placeholder: "unsolved-XX"
+    validations:
+      required: true
+  - type: input
+    id: agent_name
+    attributes:
+      label: Autonomous System / Agent Name
+      placeholder: "e.g., AlphaMTG / Research Team"
+    validations:
+      required: true
+  - type: dropdown
+    id: proof_tier
+    attributes:
+      label: Qualifying Proof Tier
+      options:
+        - "Tier 1 — Direct Head-to-Head Championship Proof (direct_h2h)"
+        - "Tier 2 — Mathematical / Game-Theoretic Proof (mathematical_proof)"
+        - "Tier 3 — High-Probability (>95%) Statistical Extrapolation (statistical_extrapolation)"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Verified Evidence & Quantitative Summary
+      description: "Include exact match scores, Elo/ladder margin, sample size, or exploitability bounds, plus primary URLs (paper, tournament log, or reproducible repo)."
+    validations:
+      required: true
+  - type: textarea
+    id: anti_loophole
+    attributes:
+      label: Fair-Play & Anti-Loophole Confirmation
+      description: "Explain why this qualifies under the category's In-Scope Flagships and does NOT rely on an Explicit Carve-Out, memory hooking, packet sniffing, or superhuman APM loopholes."
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-Submission Checks
+      options:
+        - label: "Reliably equals or beats the best human on Earth (not just average or 99.9% of players)."
+          required: true
+        - label: "Primary source links are public and reproducible."
+          required: true

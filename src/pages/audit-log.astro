@@ -1,0 +1,134 @@
+---
+import { marked } from 'marked';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { readRootMarkdown, REPO_URL, withBase } from '../lib/dataset';
+
+const rawChangelog = readRootMarkdown('CHANGELOG.md');
+const renderedChangelog = await marked.parse(rawChangelog);
+const base = import.meta.env.BASE_URL;
+const homeHref = withBase(base, '/');
+
+const stressTests = [
+  {
+    agent: 'Ataraxos',
+    domain: 'Stratego (Nature, Sept/Oct 2026)',
+    verdict: 'Moved Closed-Grid Imperfect-Info 2P Board Games to Fallen #3',
+    fallenTarget: '#fallen-03',
+    preserved: 'Open-Ended 3D Detective Investigation (#8)',
+    unsolvedTarget: '#unsolved-08',
+    lesson:
+      'Defeating 4x world champion Pim Niemeijer (15–4–1) proved self-play RL + test-time belief search conquers massive closed-grid hidden information, without transferring to open-ended 3D spatial investigation.'
+  },
+  {
+    agent: 'Average Joe',
+    domain: 'Generals.io (ICML 2026 Workshop)',
+    verdict: 'Moved 2D Fixed-Mechanic Procedural RTS to Fallen #7',
+    fallenTarget: '#fallen-07',
+    preserved: 'Few-Shot Real-Time Adaptation to Human OOD Levels (#13)',
+    unsolvedTarget: '#unsolved-13',
+    lesson:
+      'Winning 81.5% across 1,000 public ladder games (and 27–12 vs. #1 human) met Tier 3 statistical extrapolation, forcing us to split in-distribution procedural grids from blind human-designed OOD maps like Trackmania COTD.'
+  },
+  {
+    agent: 'The Rogue AI',
+    domain: 'Cyberpunk TCG Launch Set (Dec 2026)',
+    verdict: 'Moved Small-Pool Fixed-Set Commercial TCGs (<200 Cards) to Fallen #6',
+    fallenTarget: '#fallen-06',
+    preserved: 'Large-Pool Expanding Combinatorial Card Games (#12 — HIGH THREAT)',
+    unsolvedTarget: '#unsolved-12',
+    lesson:
+      'Going 307–31 against the top two ChoomBattler players via standard API proved RL solves small launch sets—and immediately elevated 1,000+ card expanding TCGs (MTG / Yu-Gi-Oh!) to High Threat.'
+  },
+  {
+    agent: 'Darmok',
+    domain: 'Times Cryptic Championship (Nov 2026)',
+    verdict: 'Moved Standard & Rule-Bound Cryptic Crosswords to Fallen #12',
+    fallenTarget: '#fallen-12',
+    preserved: 'Uninstructed Lateral Puzzlehunts & Multimodal Wordplay (#5)',
+    unsolvedTarget: '#unsolved-05',
+    lesson:
+      'Solving the 2026 Times final error-free faster than 14-time champion Mark Goodliffe conquered rule-bound cryptic crosswords, while PuzzleWorld (18% AI vs. 44.4% human) confirmed open-ended puzzlehunts remain unbroken.'
+  }
+];
+---
+
+<BaseLayout
+  title="Adversarial Audit Log — Superhuman AI Frontier"
+  description="How two adversarial audit rounds and 2026 breakthroughs (Ataraxos, Average Joe, The Rogue AI, Darmok) stress-tested and refined the 44-category scoreboard."
+  activeNav="audit-log"
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b pb-6" style="border-color: var(--border);">
+      <div>
+        <div class="font-mono-num text-xs font-semibold tracking-wider uppercase" style="color: var(--fallen);">
+          AUDIT LOG · TWO ADVERSARIAL ROUNDS
+        </div>
+        <h1 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
+          How 2026 Breakthroughs Stress-Tested the Frontier
+        </h1>
+        <p class="mt-1.5 text-sm" style="color: var(--text-muted);">
+          Why narrow victories split adjacent sub-domains into the Fallen column instead of prematurely crossing off broader human frontiers.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a
+          href={homeHref}
+          class="rounded-md border px-3 py-1.5 text-xs font-medium no-underline"
+          style="border-color: var(--border); background-color: var(--surface); color: var(--text);"
+        >
+          ← Back to Scoreboard
+        </a>
+        <a
+          href={`${REPO_URL}/issues/new?template=dispute-verdict.yml`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-md border px-3 py-1.5 text-xs font-semibold no-underline"
+          style="border-color: var(--border); background-color: var(--surface-alt); color: var(--text);"
+        >
+          Dispute a Verdict →
+        </a>
+      </div>
+    </div>
+
+    <section class="mb-10 grid gap-4 sm:grid-cols-2">
+      {
+        stressTests.map((item) => (
+          <article class="surface-card flex flex-col justify-between rounded-xl p-5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono-num text-xs font-semibold uppercase" style="color: var(--fallen);">
+                  {item.agent}
+                </span>
+                <span class="font-mono-num text-[11px]" style="color: var(--text-subtle);">
+                  {item.domain}
+                </span>
+              </div>
+              <h2 class="mt-2 text-base font-semibold leading-snug">{item.verdict}</h2>
+              <p class="mt-2 text-xs leading-relaxed" style="color: var(--text-muted);">
+                {item.lesson}
+              </p>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2 border-t pt-3 text-xs" style="border-color: var(--border);">
+              <a
+                href={`${homeHref}${item.fallenTarget}`}
+                class="rounded px-2 py-1 font-mono-num font-medium no-underline"
+                style="background-color: var(--fallen-bg); color: var(--fallen); border: 1px solid var(--fallen-border);"
+              >
+                Inspect Fallen
+              </a>
+              <a
+                href={`${homeHref}${item.unsolvedTarget}`}
+                class="rounded px-2 py-1 font-mono-num font-medium no-underline"
+                style="background-color: var(--unsolved-bg); color: var(--unsolved); border: 1px solid var(--unsolved-border);"
+              >
+                Carve-Out: {item.preserved}
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </section>
+
+    <section id="v1.0" class="surface-card editorial-prose rounded-xl p-6 sm:p-8" set:html={renderedChangelog} />
+  </div>
+</BaseLayout>

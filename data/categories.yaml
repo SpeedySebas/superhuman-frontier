@@ -1,0 +1,1264 @@
+version: "1.0"
+as_of: "2026-12-17"
+summary:
+  total: 44
+  fallen: 18
+  unsolved: 26
+  contested: 0
+
+categories:
+  # ==========================================================================
+  # PART I: CHECKED-OFF / FALLEN CATEGORIES (18)
+  # ==========================================================================
+
+  - id: fallen-01
+    canonical_number: 1
+    slug: perfect-information-classical-board-games
+    name: Perfect-Information Classical Board Games
+    group: Core Games
+    status: fallen
+    year_fallen: "1994–2017"
+    decisive_year: 2016
+    flagship_agent: "Chinook (Checkers, 1994), Deep Blue / Stockfish (Chess, 1997+), Logistello / Edax (Othello, 1997), AlphaGo (Go, 2016), Elmo / AlphaZero (Shogi, 2017)"
+    proof_tier: direct_h2h
+    proof_tiers:
+      - direct_h2h
+      - mathematical_proof
+    scope_definition: >-
+      Deterministic, zero-hidden-information, two-player alternating-move classical
+      board games with fixed, known rulesets and discrete legal action spaces.
+    flagship_examples:
+      - Checkers (Chinook, weakly solved 2007)
+      - Chess (Deep Blue, Stockfish)
+      - Othello (Logistello, Edax)
+      - Go (AlphaGo)
+      - Shogi (Elmo, AlphaZero)
+    evidence_summary: >-
+      Direct world-champion match wins across Chess, Go, Othello, and Shogi;
+      Checkers weakly solved in 2007 by Chinook.
+    adjacent_unsolved_id: unsolved-04
+    adjacent_unsolved_note: >-
+      Does not cross off Few-Shot Adversarial Rule Mastery (blind Ludii tournaments
+      and novel unseen board games where offline self-play over fixed rules is disallowed).
+
+  - id: fallen-02
+    canonical_number: 2
+    slug: stochastic-perfect-information-board-games
+    name: Stochastic Perfect-Information Board Games
+    group: Core Games
+    status: fallen
+    year_fallen: "1995–2010"
+    decisive_year: 2010
+    flagship_agent: "TD-Gammon, GNU Backgammon, eXtreme Gammon (Backgammon)"
+    proof_tier: statistical_extrapolation
+    proof_tiers:
+      - statistical_extrapolation
+      - direct_h2h
+    scope_definition: >-
+      Fully observable two-player board games with explicit public dice randomness
+      (no hidden opponent cards or fog of war) and fixed turn-based rules.
+    flagship_examples:
+      - Backgammon (TD-Gammon, GNU Backgammon, eXtreme Gammon)
+    evidence_summary: >-
+      Multi-decade rollout and equity-error analysis proves top engines achieve
+      far lower Performance Rating (PR) error than the best human grandmasters.
+    adjacent_unsolved_id: unsolved-03
+    adjacent_unsolved_note: >-
+      Does not cross off Slow-Simulation Grand Strategy & Monster Wargames, which add
+      thousands of simultaneous units, hidden fog of war, and slow unvectorizable engines.
+
+  - id: fallen-03
+    canonical_number: 3
+    slug: closed-grid-imperfect-information-2p-board-games
+    name: Closed-Grid Imperfect-Information 2-Player Board Games
+    group: Core Games
+    status: fallen
+    year_fallen: "2026"
+    decisive_year: 2026
+    flagship_agent: "Ataraxos (Stratego, Nature, Sept/Oct 2026)"
+    proof_tier: direct_h2h
+    proof_tiers:
+      - direct_h2h
+    scope_definition: >-
+      Closed-grid two-player board games with hidden piece identities and structured
+      imperfect information under fixed board rules.
+    flagship_examples:
+      - Stratego (Ataraxos)
+    evidence_summary: >-
+      Defeated four-time Stratego world champion Pim Niemeijer (600+ weeks ranked
+      world #1) with 15 wins, 4 draws, and 1 loss across a 20-game match.
+    adjacent_unsolved_id: unsolved-08
+    adjacent_unsolved_note: >-
+      Does not cross off Open-Ended 3D Detective Investigation Under Partial Observability.
+    citations:
+      - label: "Ataraxos: Scalable Decision Making for Games of Imperfect Information (arXiv:2511.07312)"
+        url: https://arxiv.org/abs/2511.07312
+      - label: "DeepNash: Mastering the Game of Stratego (arXiv:2206.15378)"
+        url: https://arxiv.org/abs/2206.15378
+
+  - id: fallen-04
+    canonical_number: 4
+    slug: no-limit-poker-fixed-rules-betting
+    name: No-Limit Poker & Fixed-Rules Imperfect-Information Betting
+    group: Core Games
+    status: fallen
+    year_fallen: "2015–2019"
+    decisive_year: 2019
+    flagship_agent: "Cepheus (Heads-Up Limit Hold'em, 2015), Libratus / DeepStack (Heads-Up NLHE, 2017), Pluribus (6-Player NLHE, 2019)"
+    proof_tier: mathematical_proof
+    proof_tiers:
+      - mathematical_proof
+      - direct_h2h
+    scope_definition: >-
+      Fixed-action-abstraction imperfect-information card betting games with
+      standard chip/bet sizing and zero free-form linguistic negotiation or table talk.
+    flagship_examples:
+      - Heads-Up Limit Texas Hold'em (Cepheus)
+      - Heads-Up No-Limit Hold'em (Libratus, DeepStack)
+      - 6-Player No-Limit Hold'em (Pluribus)
+    evidence_summary: >-
+      Cepheus essentially weakly solved HU Limit; Libratus and Pluribus defeated
+      elite world-class poker pros over statistically significant hand samples.
+    adjacent_unsolved_id: unsolved-09
+    adjacent_unsolved_note: >-
+      Does not cross off Multiplayer Coalition & Negotiation (3+ players with
+      unconstrained natural-language diplomacy and binding/non-binding alliance betrayal).
+    citations:
+      - label: "DeepStack: Expert-Level AI in No-Limit Poker (arXiv:1701.01724)"
+        url: https://arxiv.org/abs/1701.01724
+      - label: "Libratus: Safe and Nested Subgame Solving (arXiv:1705.02955)"
+        url: https://arxiv.org/abs/1705.02955
+
+  - id: fallen-05
+    canonical_number: 5
+    slug: fixed-bidding-trick-taking-card-play
+    name: Fixed-Bidding Trick-Taking Card Play (No Partnership Bidding)
+    group: Core Games
+    status: fallen
+    year_fallen: "2022"
+    decisive_year: 2022
+    flagship_agent: "NooK (Contract Bridge declarer play, 2022)"
+    proof_tier: direct_h2h
+    proof_tiers:
+      - direct_h2h
+    scope_definition: >-
+      Trick-taking card execution after a fixed contract is established, without
+      adaptive natural or coded partnership bidding under opponent eavesdropping.
+    flagship_examples:
+      - Contract Bridge Declarer Play (NooK)
+    evidence_summary: >-
+      Defeated eight Bridge world champions in declarer play under fixed bidding
+      sequences and computer defenders.
+    adjacent_unsolved_id: unsolved-11
+    adjacent_unsolved_note: >-
+      Does not cross off Imperfect-Information Team Signaling Under Eavesdropping
+      (full Contract Bridge bidding + play, or Decrypto).
+    citations:
+      - label: "The NukkAI Challenge (NooK)"
+        url: https://challenge.nukk.ai
+
+  - id: fallen-06
+    canonical_number: 6
+    slug: small-pool-fixed-set-commercial-tcgs
+    name: Small-Pool, Fixed-Set Commercial TCGs (<200 Cards)
+    group: Core Games
+    status: fallen
+    year_fallen: "2026"
+    decisive_year: 2026
+    flagship_agent: "The Rogue AI (Cyberpunk TCG 150-card launch set, Dec 2026)"
+    proof_tier: statistical_extrapolation
+    proof_tiers:
+      - statistical_extrapolation
+    scope_definition: >-
+      Commercial trading card games restricted to a static, small launch card pool
+      (<200 cards) without continuous multi-expansion combinatorial churn, played
+      fairly via standard API without hidden-hand access.
+    flagship_examples:
+      - Cyberpunk TCG 150-card launch set on ChoomBattler (The Rogue AI)
+    evidence_summary: >-
+      Self-play RL agent playing via standard API without hidden-hand access; reached
+      #1 on ChoomBattler (92–5 ladder, >97% overall boss record) and went 307–31
+      (90.8%) against the top two Bo3 and Bo1 leaderboard players.
+    adjacent_unsolved_id: unsolved-12
+    adjacent_unsolved_note: >-
+      Does not cross off Large-Pool, Continuously Expanding, Text-Driven Combinatorial
+      Card Games (1,000+ cards / multi-expansion).
+    citations:
+      - label: "ChoomBattler Cyberpunk TCG Simulator"
+        url: https://choombattler.com
+
+  - id: fallen-07
+    canonical_number: 7
+    slug: 2d-fixed-mechanic-procedural-rts
+    name: 2D Fixed-Mechanic Procedural Real-Time Strategy
+    group: Core Games
+    status: fallen
+    year_fallen: "2026"
+    decisive_year: 2026
+    flagship_agent: "Average Joe (Generals.io, ICML 2026 workshop)"
+    proof_tier: statistical_extrapolation
+    proof_tiers:
+      - statistical_extrapolation
+    scope_definition: >-
+      2D grid-based real-time strategy with fixed mechanics and in-distribution
+      procedural map generation, operating under human observation and action-rate limits.
+    flagship_examples:
+      - Generals.io 1v1 public ladder (Average Joe)
+    evidence_summary: >-
+      Trained via self-play PPO on a JAX simulator; won 81.5% across 1,000 public
+      1v1 ladder games to finish world #1, defeating the top-ranked human 27–12
+      and #2 human 172–58 under human observation and action-rate constraints.
+    adjacent_unsolved_id: unsolved-13
+    adjacent_unsolved_note: >-
+      Does not cross off Few-Shot Real-Time Adaptation to Human-Designed OOD Levels.
+    citations:
+      - label: "Superhuman AI for Generals.io Using Self-Play RL (arXiv:2606.23348)"
+        url: https://arxiv.org/abs/2606.23348
+
+  - id: fallen-08
+    canonical_number: 8
+    slug: restricted-roster-5v5-mobas
+    name: Restricted-Roster 5v5 MOBAs
+    group: Core Games
+    status: fallen
+    year_fallen: "2019"
+    decisive_year: 2019
+    flagship_agent: "OpenAI Five (Dota 2, 17-hero pool, 2019)"
+    proof_tier: direct_h2h
+    proof_tiers:
+      - direct_h2h
+    scope_definition: >-
+      5v5 PC MOBA matches played under a tightly capped hero/champion pool and
+      modified ruleset restrictions (eliminating full-roster draft combinatorics).
+    flagship_examples:
+      - Dota 2 17-hero pool (OpenAI Five)
+    evidence_summary: >-
+      Defeated reigning Dota 2 World Champions OG 2–0 under a restricted 17-hero
+      pool and modified ruleset.
+    adjacent_unsolved_id: unsolved-14
+    adjacent_unsolved_note: >-
+      Does not cross off Unrestricted Full-Roster PC 5v5 MOBAs (vs. championship squads).
+    citations:
+      - label: "Dota 2 with Large Scale Deep RL (arXiv:1912.06680)"
+        url: https://arxiv.org/abs/1912.06680
+
+  - id: fallen-09
+    canonical_number: 9
+    slug: simulated-track-and-fpv-drone-racing
+    name: Simulated Track Racing & Autonomous FPV Drone Racing
+    group: Core Games
+    status: fallen
+    year_fallen: "2022–2023"
+    decisive_year: 2023
+    flagship_agent: "Sony GT Sophy (Gran Turismo Sport, Nature 2022), Swift (Physical FPV Drone Racing, Nature 2023)"
+    proof_tier: direct_h2h
+    proof_tiers:
+      - direct_h2h
+    scope_definition: >-
+      Fixed-circuit high-speed racing in simulated motorsport or pre-mapped physical
+      FPV drone tracks against elite human pilots.
+    flagship_examples:
+      - Gran Turismo Sport (Sony GT Sophy)
+      - Physical FPV Drone Racing (Swift)
+    evidence_summary: >-
+      GT Sophy outraced top Gran Turismo world champions; Swift defeated three
+      world-champion human drone pilots in 15 of 25 real-world races.
+    adjacent_unsolved_id: unsolved-13
+    adjacent_unsolved_note: >-
+      Does not cross off Few-Shot Real-Time Adaptation to Human-Designed OOD Levels
+      (such as Trackmania Cup of the Day unseen daily tracks without per-map offline RL).
+
+  - id: fallen-10
+    canonical_number: 10
+    slug: classic-2d-arcade-and-fixed-engine-reflex-games
+    name: Classic 2D Arcade & Fixed-Engine Reflex Games
+    group: Core Games
+    status: fallen
+    year_fallen: "2020"
+    decisive_year: 2020
+    flagship_agent: "Agent57 / MuZero (Atari 57), specialized deterministic reflex/timing controllers"
+    proof_tier: statistical_extrapolation
+    proof_tiers:
+      - statistical_extrapolation
+    scope_definition: >-
+      Closed 2D arcade engines and deterministic timing/reflex benchmarks with
+      fixed sprites and well-defined score maximization.
+    flagship_examples:
+      - Atari 2600 57-game suite (Agent57, MuZero)
+      - Classic deterministic reflex/timing controllers
+    evidence_summary: >-
+      Agent57 surpassed the human benchmark across all 57 Atari 2600 games;
+      specialized controllers statistically exceed human reflex/timing ceilings
+      on closed 2D arcade engines.
+    adjacent_unsolved_id: unsolved-02
+    adjacent_unsolved_note: >-
+      Does not cross off Spatial Procedural Permadeath Exploration (Win-Rate / Survival),
+      where deep tactical survival across hundreds of procedural dungeon floors beats
+      short-horizon reflex play.
+    citations:
+      - label: "Agent57: Outperforming the Atari Human Benchmark (arXiv:2003.13350)"
+        url: https://arxiv.org/abs/2003.13350
+
+  - id: fallen-11
+    canonical_number: 11
+    slug: encyclopedic-trivia-and-short-form-written-bluffing
+    name: Encyclopedic Trivia & Short-Form Written Bluffing
+    group: Core Games
+    status: fallen
+    year_fallen: "2011–2025"
+    decisive_year: 2025
+    flagship_agent: "IBM Watson (Jeopardy!, 2011), frontier LLMs (trivia, rare-answer quizzes, Fibbage/Balderdash distractors)"
+    proof_tier: direct_h2h
+    proof_tiers:
+      - direct_h2h
+      - statistical_extrapolation
+    scope_definition: >-
+      Closed-question encyclopedic trivia retrieval and short-form plausible-falsehood
+      distractor generation where factual recall and lexical plausibility dominate.
+    flagship_examples:
+      - Jeopardy! (IBM Watson)
+      - Rare-answer trivia quizzes & Fibbage / Balderdash distractors (frontier LLMs)
+    evidence_summary: >-
+      Watson defeated all-time Jeopardy! champions Ken Jennings and Brad Rutter;
+      frontier LLMs match or exceed domain-expert distractor quality and
+      encyclopedic recall across obscure trivia.
+    adjacent_unsolved_id: unsolved-24
+    adjacent_unsolved_note: >-
+      Does not cross off Elite Comedy & Satire (stand-up, The New Yorker caption
+      finalists, or top comedic wit in Quiplash / That THAT Game).
+
+  - id: fallen-12
+    canonical_number: 12
+    slug: standard-and-rule-bound-cryptic-crosswords
+    name: Standard & Rule-Bound Cryptic Crosswords
+    group: Core Games
+    status: fallen
+    year_fallen: "2021–2026"
+    decisive_year: 2026
+    flagship_agent: "Dr.Fill (American Crossword Puzzle Tournament, 2021), Darmok (UT Austin, Nov 2026 — Times Cryptic Crossword Championship)"
+    proof_tier: direct_h2h
+    proof_tiers:
+      - direct_h2h
+    scope_definition: >-
+      Grid-constrained American crosswords and British cryptic crosswords governed by
+      conventional wordplay grammar, enumerations, and interlocking letter crossings.
+    flagship_examples:
+      - American Crossword Puzzle Tournament (Dr.Fill)
+      - The Times Cryptic Crossword Championship (Darmok)
+    evidence_summary: >-
+      Dr.Fill outscored all human competitors at the 2021 ACPT; Darmok solved the
+      2026 Times Cryptic Championship final nearly three minutes faster than
+      14-time champion Mark Goodliffe with zero errors.
+    adjacent_unsolved_id: unsolved-05
+    adjacent_unsolved_note: >-
+      Does not cross off Uninstructed Lateral Puzzlehunts & Multimodal Wordplay.
+    citations:
+      - label: "Darmok: Championship Cryptic Crossword Solving (arXiv:2611.13557)"
+        url: https://arxiv.org/abs/2611.13557
+      - label: "A Reasoning-Based Approach to Cryptic Crossword Clue Solving (arXiv:2506.04824)"
+        url: https://arxiv.org/abs/2506.04824
+
+  - id: fallen-13
+    canonical_number: 13
+    slug: lexical-tile-and-deterministic-grid-logic-puzzles
+    name: Lexical Tile & Deterministic Word / Grid-Logic Puzzles
+    group: Core Games
+    status: fallen
+    year_fallen: "2002–2024"
+    decisive_year: 2024
+    flagship_agent: "Maven / Quackle (Scrabble), optimal solvers for Wordle, Sudoku, Minesweeper, Nonograms, 2D Packing, and Morpion Solitaire (Rosin's MCTS: 178 moves vs. 170 human record)"
+    proof_tier: mathematical_proof
+    proof_tiers:
+      - mathematical_proof
+      - statistical_extrapolation
+    scope_definition: >-
+      Fixed-dictionary lexical tile games and deterministic mathematical/grid-logic
+      puzzles amenable to exact search, constraint propagation, or MCTS optimization.
+    flagship_examples:
+      - Scrabble (Maven, Quackle)
+      - Wordle, Sudoku, Minesweeper, Nonograms, 2D Packing
+      - Morpion Solitaire (Rosin's MCTS)
+    evidence_summary: >-
+      Exact/near-exact information-theoretic and search solvers mathematically or
+      statistically dominate human grandmasters across fixed-dictionary word games
+      and deterministic grid puzzles.
+    adjacent_unsolved_id: unsolved-05
+    adjacent_unsolved_note: >-
+      Does not cross off Uninstructed Lateral Puzzlehunts & Multimodal Wordplay, nor
+      text-driven multi-expansion combinatorial TCGs (Unsolved #12).
+
+  - id: fallen-14
+    canonical_number: 14
+    slug: closed-grid-factory-sprints-and-transport-tycoons
+    name: Closed-Grid Factory Sprints & Pure Transport-Network Tycoons
+    group: Core Games
+    status: fallen
+    year_fallen: "2024–2026"
+    decisive_year: 2026
+    flagship_agent: "OpusSolver (Opus Magnum 24h 1,000-puzzle sprint), AAAHogEx & operations-research routing bots (OpenTTD unpaused transport routing)"
+    proof_tier: statistical_extrapolation
+    proof_tiers:
+      - statistical_extrapolation
+      - direct_h2h
+    scope_definition: >-
+      Small closed-grid alchemy/assembly puzzles and pure point-to-point transport
+      routing tycoons lacking recursive open-world megabase expansion.
+    flagship_examples:
+      - Opus Magnum 24h 1,000-puzzle sprint (OpusSolver)
+      - OpenTTD unpaused transport routing (AAAHogEx, OR routing bots)
+    evidence_summary: >-
+      OpusSolver swept all three optimization categories in a 1,000-puzzle sprint
+      against a coordinated human team; LP/routing scripts and bots like AAAHogEx
+      statistically exceed manual GUI multitasking in pure transport networks.
+    adjacent_unsolved_id: unsolved-01
+    adjacent_unsolved_note: >-
+      Does not cross off Open-World Macro Production & Logistics Games (recursive
+      factory synthesis like Factorio Space Age, Satisfactory, Shapez 2).
+    citations:
+      - label: "OpusSolver Repository (GitHub)"
+        url: https://github.com/gtw123/OpusSolver
+
+  - id: fallen-15
+    canonical_number: 15
+    slug: street-view-geolocation-and-landmark-photo-dating
+    name: Street-View Geolocation & Landmark-Heavy Photo Dating
+    group: Perceptual & Forensic
+    status: fallen
+    year_fallen: "2023–2026"
+    decisive_year: 2026
+    flagship_agent: "PIGEON (Stanford, 2023 — GeoGuessr), frontier VLMs on landmark geo-dating (GTPred, 2026)"
+    proof_tier: direct_h2h
+    proof_tiers:
+      - direct_h2h
+      - statistical_extrapolation
+    scope_definition: >-
+      Panoramas from street-view coverage and landmark-rich photo geo-temporal
+      benchmarks where signage, road infrastructure, and recognizable geography anchor dating.
+    flagship_examples:
+      - GeoGuessr (PIGEON)
+      - Landmark geo-dating (GTPred)
+    evidence_summary: >-
+      PIGEON ranked in the top 0.01% of GeoGuessr's Champion Division across 458
+      blind matches and swept pro Trevor Rainbolt 6–0.
+    adjacent_unsolved_id: unsolved-21
+    adjacent_unsolved_note: >-
+      Does not cross off Unscripted Acoustic Reasoning & Sparse Cultural-Artifact
+      Forensics (unmemorized archival dating like YearGuessr).
+    citations:
+      - label: "PIGEON: Predicting Image Geolocations (arXiv:2307.05845)"
+        url: https://arxiv.org/abs/2307.05845
+      - label: "GTPred: Geo-localization and Time-of-capture Benchmark (arXiv:2601.13207)"
+        url: https://arxiv.org/abs/2601.13207
+
+  - id: fallen-16
+    canonical_number: 16
+    slug: clean-in-distribution-synthetic-media-detection-stills
+    name: Clean, In-Distribution Synthetic-Media Detection (Static Images)
+    group: Perceptual & Forensic
+    status: fallen
+    year_fallen: "2025–2026"
+    decisive_year: 2026
+    flagship_agent: "MIRAGE-R1, AIFo, specialized forensic vision ensembles"
+    proof_tier: statistical_extrapolation
+    proof_tiers:
+      - statistical_extrapolation
+    scope_definition: >-
+      Clean, uncompressed or lightly processed static images sampled from known or
+      in-distribution AI image generators without heavy adversarial degradation.
+    flagship_examples:
+      - Real or AI? / SoReal clean static stills (MIRAGE-R1, AIFo)
+    evidence_summary: >-
+      Large-sample comparative studies show ordinary humans near chance (54%–62%)
+      on modern AI stills while specialized detectors exceed 95% (and catch 50% of
+      fakes specifically filtered to have fooled human annotators).
+    adjacent_unsolved_id: unsolved-20
+    adjacent_unsolved_note: >-
+      Does not cross off OOD & Degraded Synthetic-Media Forensics (unseen generators,
+      re-compression, real-world video).
+    citations:
+      - label: "MIRAGE: AI-Generated Image Detection in the Wild (arXiv:2508.13223)"
+        url: https://arxiv.org/abs/2508.13223
+      - label: "AIFo: Agent-Based Forensic Framework (arXiv:2511.00181)"
+        url: https://arxiv.org/abs/2511.00181
+
+  - id: fallen-17
+    canonical_number: 17
+    slug: closed-set-environmental-sound-classification
+    name: Closed-Set Environmental Sound Classification
+    group: Perceptual & Forensic
+    status: fallen
+    year_fallen: "2021–2024"
+    decisive_year: 2024
+    flagship_agent: "Specialized audio transformers / CNNs on ESC-50"
+    proof_tier: statistical_extrapolation
+    proof_tiers:
+      - statistical_extrapolation
+    scope_definition: >-
+      Fixed-taxonomy environmental sound clip classification over closed label sets
+      without ambiguous cross-modal physical causal riddles.
+    flagship_examples:
+      - ESC-50 50-class environmental audio benchmark
+    evidence_summary: >-
+      Specialized models achieve 93%–98.5% accuracy on ESC-50 vs. 81.3% human accuracy.
+    adjacent_unsolved_id: unsolved-21
+    adjacent_unsolved_note: >-
+      Does not cross off Unscripted Acoustic Reasoning & Sparse Cultural-Artifact Forensics.
+    citations:
+      - label: "ESC-50 Dataset Repository (GitHub)"
+        url: https://github.com/karolpiczak/ESC-50
+
+  - id: fallen-18
+    canonical_number: 18
+    slug: unconstrained-interactive-text-persuasion
+    name: Unconstrained Interactive Text Persuasion
+    group: Subjective & Creative
+    status: fallen
+    year_fallen: "2026"
+    decisive_year: 2026
+    flagship_agent: "Frontier LLMs in unconstrained text dialogue (June 2026 persuasion study, arXiv:2606.16475)"
+    proof_tier: direct_h2h
+    proof_tiers:
+      - direct_h2h
+      - statistical_extrapolation
+    scope_definition: >-
+      Live, unconstrained multi-turn text persuasion dialogues without strict word
+      caps or artificially throttled typing throughput.
+    flagship_examples:
+      - Unconstrained interactive text persuasion debates & canvassing trials
+    evidence_summary: >-
+      Frontier AI out-persuaded coached elite debaters by +4.1 percentage points and
+      professional canvassers by +10.8 percentage points in unconstrained interactive
+      text conversations.
+    adjacent_unsolved_id: unsolved-22
+    adjacent_unsolved_note: >-
+      Does not cross off Static, Word-Capped Formal Debate & Rhetoric (where AI fell
+      back to parity once throughput was equalized).
+    citations:
+      - label: "AI out-persuades expert humans in text-based dialogue (arXiv:2606.16475)"
+        url: https://arxiv.org/abs/2606.16475
+
+  # ==========================================================================
+  # PART II: UNSOLVED FRONTIERS (26 CATEGORIES — STATUS: UNSOLVED AS OF DEC 17, 2026)
+  # ==========================================================================
+
+  # ---- Group A: Core Unsolved Game Categories (1–19) ----
+
+  - id: unsolved-01
+    canonical_number: 1
+    slug: open-world-macro-production-logistics-games
+    name: Open-World Macro Production & Logistics Games
+    group: Core Games
+    status: unsolved
+    threat_level: medium
+    scope_definition: >-
+      Open-ended spatial factory synthesis, multi-planet or multi-tier resource
+      throughput planning, belt/train/bot routing, and dynamic bottleneck resolution
+      over multi-hour horizons without pre-built blueprints.
+    flagship_examples:
+      - Factorio (Space Age / megabase / Any%)
+      - Satisfactory
+      - Shapez 2
+    explicit_carve_outs:
+      - text: "Small closed-grid Zachtronics puzzles (Opus Magnum / OpusSolver)"
+        fallen_id: fallen-14
+      - text: "Pure point-to-point transport tycoons without recursive factory construction (OpenTTD / AAAHogEx)"
+        fallen_id: fallen-14
+    closest_challenger:
+      name: "OpusSolver & 9-agent Factorio Space Age run"
+      achievement: "OpusSolver swept closed-grid Opus Magnum sprints; a 9-agent harness completed Factorio Space Age in ~242 hours."
+      why_falls_short: "OpusSolver is out-of-scope closed-grid; the 242h Factorio completion lags the 6h 39m human record by ~36x."
+    bottlenecks:
+      - Compute Budget
+      - Inference Latency
+      - Verification Ceiling
+    citations:
+      - label: "OpusSolver Repository (GitHub)"
+        url: https://github.com/gtw123/OpusSolver
+
+  - id: unsolved-02
+    canonical_number: 2
+    slug: spatial-procedural-permadeath-exploration
+    name: Spatial Procedural Permadeath Exploration (Win-Rate / Survival, Non-Speedrun)
+    group: Core Games
+    status: unsolved
+    threat_level: medium
+    scope_definition: >-
+      Deep procedural dungeon crawlers and roguelikes evaluated on consistent
+      high-challenge survival win-rate and streak consistency rather than realtime
+      APM speedruns.
+    flagship_examples:
+      - Shattered Pixel Dungeon (9-challenge)
+      - NetHack
+      - Dungeon Crawl Stone Soup (DCSS) streak / win-rate
+    explicit_carve_outs:
+      - text: "Real-time APM speedrunning (DCSS qw 10:50 realtime run, which has only ~15% win rate vs. human 110-win streaks)"
+      - text: "Closed 2D arcade reflex & Atari 57 benchmarks (Agent57)"
+        fallen_id: fallen-10
+    closest_challenger:
+      name: "DCSS qw"
+      achievement: "Achieved a 10:50 real-time speedrun completion in Dungeon Crawl Stone Soup."
+      why_falls_short: "Relies on speedrunning with ~15% survival win rate, nowhere near top human 110-win consistency streaks."
+    bottlenecks:
+      - Verification Ceiling
+      - Compute Budget
+
+  - id: unsolved-03
+    canonical_number: 3
+    slug: slow-simulation-grand-strategy-monster-wargames
+    name: Slow-Simulation Grand Strategy & Monster Wargames
+    group: Core Games
+    status: unsolved
+    threat_level: medium
+    scope_definition: >-
+      Long-horizon 4X, grand strategy, and operational hex wargames with huge
+      combinatorial force postures, supply logistics, diplomacy, and slow game
+      engines evaluated directly against elite human tournament/multiplayer players.
+    flagship_examples:
+      - War in the East 2
+      - Hearts of Iron IV
+      - Civilization (vs. elite humans)
+      - Dominions 6
+    explicit_carve_outs:
+      - text: "Beating scripted AI opponents only (Civ V Vox Deorum)"
+      - text: "Stochastic 2-player perfect-information board games (Backgammon)"
+        fallen_id: fallen-02
+    closest_challenger:
+      name: "Vox Deorum (Civ V)"
+      achievement: "Hybrid LLM architecture competing on Civ V using the Vox Populi framework against enhanced scripted AI."
+      why_falls_short: "Evaluated only against enhanced AI opponents with zero proof against elite human Civilization players."
+    bottlenecks:
+      - Compute Budget
+      - Inference Latency
+    citations:
+      - label: "Vox Deorum: Hybrid LLM Architecture for 4X Grand Strategy (arXiv:2512.18564)"
+        url: https://arxiv.org/abs/2512.18564
+
+  - id: unsolved-04
+    canonical_number: 4
+    slug: few-shot-adversarial-rule-mastery
+    name: Few-Shot Adversarial Rule Mastery
+    group: Core Games
+    status: unsolved
+    threat_level: medium
+    scope_definition: >-
+      Mastering novel or hidden-rule strategic games in just a handful of live
+      episodes against adaptive human experts, without massive offline self-play.
+    flagship_examples:
+      - Blind Ludii tournaments
+      - ZendoWorld
+      - Novel unseen board games
+    explicit_carve_outs:
+      - text: "Massive offline self-play over fixed classical rulesets (AlphaZero / Stockfish / AlphaGo)"
+        fallen_id: fallen-01
+    closest_challenger:
+      name: "ZendoWorld evaluated agents"
+      achievement: "Demonstrated partial active visual concept induction in controlled ZendoWorld hypothesis tests."
+      why_falls_short: "Evaluated agents remain substantially below human inductive efficiency and rule-discovery accuracy."
+    bottlenecks:
+      - Compute Budget
+      - Verification Ceiling
+    citations:
+      - label: "Playing ZendoWorld: Active Visual Concept Induction (arXiv:2607.08233)"
+        url: https://arxiv.org/abs/2607.08233
+
+  - id: unsolved-05
+    canonical_number: 5
+    slug: uninstructed-lateral-puzzlehunts-multimodal-wordplay
+    name: Uninstructed Lateral Puzzlehunts & Multimodal Wordplay
+    group: Core Games
+    status: unsolved
+    threat_level: medium
+    scope_definition: >-
+      Open-ended puzzlehunt rounds where solvers must infer unstated extraction
+      mechanics, visual/audio/structural hidden layers, and multi-stage lateral leaps
+      without explicit clue formatting.
+    flagship_examples:
+      - MIT Mystery Hunt
+      - Puzzled Pint
+      - PUZZDLE
+      - PuzzleWorld
+      - EnigmaEval
+    explicit_carve_outs:
+      - text: "Rule-bound cryptic crosswords with fixed grammar and grids (UT Austin's Darmok beating the 2026 Times Cryptic Championship)"
+        fallen_id: fallen-12
+      - text: "Deterministic dictionary word & grid-logic puzzles (Scrabble, Wordle, Sudoku)"
+        fallen_id: fallen-13
+    closest_challenger:
+      name: "Darmok / EnigmaEval & PuzzleWorld SOTA models"
+      achievement: "Darmok conquered Times cryptic crosswords; top published AI hits ~39.3% on EnigmaEval and 18% on ICLR 2026 PuzzleWorld."
+      why_falls_short: "Darmok only solves rule-bound cryptic crosswords; frontier AI scores 18% vs. 44.4% human performance on PuzzleWorld."
+    bottlenecks:
+      - Modality Gaps
+      - Verification Ceiling
+    citations:
+      - label: "PuzzleWorld: Multimodal Reasoning in Puzzlehunts (arXiv:2506.06211)"
+        url: https://arxiv.org/abs/2506.06211
+      - label: "EnigmaEval: Long Multimodal Reasoning Challenges (arXiv:2502.08859)"
+        url: https://arxiv.org/abs/2502.08859
+      - label: "Darmok: Championship Cryptic Crossword Solving (arXiv:2611.13557)"
+        url: https://arxiv.org/abs/2611.13557
+
+  - id: unsolved-06
+    canonical_number: 6
+    slug: cultural-schelling-point-crowd-consensus-games
+    name: Cultural Schelling-Point & Crowd-Consensus Games
+    group: Core Games
+    status: unsolved
+    threat_level: low
+    scope_definition: >-
+      Social coordination and taste-prediction games requiring dynamic mental modeling
+      of shifting contemporary human cultural focal points and shared group priors.
+    flagship_examples:
+      - Wavelength
+      - Just One
+      - Read the Room
+      - scrandle
+      - TierDrop
+    explicit_carve_outs:
+      - text: "Static word-embedding games solvable via frozen semantic graphs (basic Codenames)"
+        fallen_id: fallen-13
+    closest_challenger:
+      name: "Frontier LLMs"
+      achievement: "Beat average humans on simple lexical focal points and standard word associations."
+      why_falls_short: "Still lag behind top human crowd-readers on shifting cultural taste, live room dynamics, and nuanced Schelling signals."
+    bottlenecks:
+      - Verification Ceiling
+      - Modality Gaps
+
+  - id: unsolved-07
+    canonical_number: 7
+    slug: free-communication-hidden-role-social-deduction
+    name: Free-Communication Hidden-Role Social Deduction
+    group: Core Games
+    status: unsolved
+    threat_level: medium
+    scope_definition: >-
+      Unrestricted natural-language social deduction involving deceptive worldbuilding,
+      long-memory accusation tracking, tone reading, and multi-day coalition shifts.
+    flagship_examples:
+      - Blood on the Clocktower
+      - Unrestricted Werewolf / Mafia
+    explicit_carve_outs:
+      - text: "Restricted-vocabulary or action-only social deduction without open-ended persuasion"
+    closest_challenger:
+      name: "Deep Wolf"
+      achievement: "Achieved performance comparable to average humans in two simplified Werewolf roles."
+      why_falls_short: "Inferior in two other roles and nowhere near elite human Blood on the Clocktower or tournament Mafia play."
+    bottlenecks:
+      - Verification Ceiling
+      - Modality Gaps
+
+  - id: unsolved-08
+    canonical_number: 8
+    slug: open-ended-3d-detective-investigation
+    name: Open-Ended 3D Detective Investigation Under Partial Observability
+    group: Core Games
+    status: unsolved
+    threat_level: medium
+    scope_definition: >-
+      Autonomous physical navigation, spatial evidence gathering, clue synthesis, and
+      hypothesis testing inside rich 3D environments from fair sensory observations only.
+    flagship_examples:
+      - Shadows of Doubt
+      - 3D multi-room escape rooms (PuzzleMixEscape)
+    explicit_carve_outs:
+      - text: "Closed-grid hidden-info board games (Stratego / Ataraxos)"
+        fallen_id: fallen-03
+      - text: "Memory-hooking static dioramas (reading Unity memory in Return of the Obra Dinn)"
+    closest_challenger:
+      name: "Ataraxos & Frontier VLMs on PuzzleMixEscape"
+      achievement: "Ataraxos solved closed-grid Stratego; frontier VLMs reached 9.1% on hard PuzzleMixEscape rooms."
+      why_falls_short: "Ataraxos operates only on closed 2D grids; frontier VLMs score 9.1% vs. 100% human completion on hard 3D rooms."
+    bottlenecks:
+      - Modality Gaps
+      - Inference Latency
+    citations:
+      - label: "PuzzleMixEscape: 3D Escape Room Benchmark (arXiv:2612.00725)"
+        url: https://arxiv.org/abs/2612.00725
+      - label: "Ataraxos: Scalable Decision Making (arXiv:2511.07312)"
+        url: https://arxiv.org/abs/2511.07312
+
+  - id: unsolved-09
+    canonical_number: 9
+    slug: multiplayer-coalition-and-negotiation
+    name: Multiplayer Coalition & Negotiation (3+ Players)
+    group: Core Games
+    status: unsolved
+    threat_level: medium
+    scope_definition: >-
+      3+ player zero/general-sum strategic negotiation combining full-press
+      natural-language persuasion, alliance formation, deception, and simultaneous
+      tactical adjudication against elite humans.
+    flagship_examples:
+      - Full-Press Diplomacy
+      - OpenFront.io
+    explicit_carve_outs:
+      - text: "No-Press Diplomacy (no natural-language negotiation)"
+      - text: "Fixed-rules 6-player imperfect-info betting without linguistic coalition talk (Pluribus)"
+        fallen_id: fallen-04
+    closest_challenger:
+      name: "Meta CICERO"
+      achievement: "Ranked in the top 10% of repeat human players on webDiplomacy across 40 games."
+      why_falls_short: "Reached top 10% of repeat players rather than reliably exceeding world #1 elite human diplomats."
+    bottlenecks:
+      - Verification Ceiling
+      - Compute Budget
+    citations:
+      - label: "Human-level play in Diplomacy / CICERO baseline (arXiv:2210.05492)"
+        url: https://arxiv.org/abs/2210.05492
+
+  - id: unsolved-10
+    canonical_number: 10
+    slug: non-verbal-ad-hoc-human-cooperation
+    name: Non-Verbal Ad-Hoc Human Cooperation
+    group: Core Games
+    status: unsolved
+    threat_level: medium
+    scope_definition: >-
+      Zero-shot coordination with unfamiliar human experts under strict communication
+      constraints, requiring real-time theory-of-mind inference over idiosyncratic human conventions.
+    flagship_examples:
+      - Hanabi paired with unfamiliar human experts
+      - Ad-hoc Overcooked!
+    explicit_carve_outs:
+      - text: "Self-play AI-AI partnerships with pre-agreed conventions"
+    closest_challenger:
+      name: "Hanabi piKL3"
+      achievement: "Beat random human testers overall via human-regularized search."
+      why_falls_short: "Lost to human-human teams when paired with expert players (19.29 vs. 23.14 average score)."
+    bottlenecks:
+      - Verification Ceiling
+      - Inference Latency
+    citations:
+      - label: "Human-AI Coordination via Human-Regularized Search (arXiv:2210.05125)"
+        url: https://arxiv.org/abs/2210.05125
+
+  - id: unsolved-11
+    canonical_number: 11
+    slug: imperfect-information-team-signaling-under-eavesdropping
+    name: Imperfect-Information Team Signaling Under Eavesdropping
+    group: Core Games
+    status: unsolved
+    threat_level: medium
+    scope_definition: >-
+      Cooperative team bidding or coded signaling where partners must convey hidden
+      information under simultaneous adversarial eavesdropping and counter-inference.
+    flagship_examples:
+      - Full-Bidding Contract Bridge (bidding + play)
+      - Decrypto
+    explicit_carve_outs:
+      - text: "Fixed-bidding declarer play only (NooK defeating 8 world champions with fixed bidding and computer defenders)"
+        fallen_id: fallen-05
+    closest_challenger:
+      name: "NooK"
+      achievement: "Defeated eight Contract Bridge world champions in fixed-bidding declarer play."
+      why_falls_short: "Does not solve the full-game partnership bidding auction + defense against world-champion human pairs."
+    bottlenecks:
+      - Compute Budget
+      - Verification Ceiling
+    citations:
+      - label: "The NukkAI Challenge (NooK)"
+        url: https://challenge.nukk.ai
+
+  - id: unsolved-12
+    canonical_number: 12
+    slug: large-pool-expanding-text-driven-combinatorial-card-games
+    name: Large-Pool, Continuously Expanding, Text-Driven Combinatorial Card Games (1,000+ Cards / Multi-Expansion)
+    group: Core Games
+    status: unsolved
+    threat_level: high
+    scope_definition: >-
+      Deep, continuously evolving trading/collectible card games with 1,000+ unique
+      cards, arbitrary natural-language rule overrides, stack interactions, and rapid
+      multi-expansion metagame shifts under hidden-information play.
+    flagship_examples:
+      - "Full-Format Magic: The Gathering"
+      - Yu-Gi-Oh!
+      - Wild Hearthstone
+    explicit_carve_outs:
+      - text: "Fixed-rule deterministic grid puzzles (Morpion Solitaire)"
+        fallen_id: fallen-13
+      - text: "Small fixed-pool launch-set TCGs (Cyberpunk TCG's The Rogue AI on the 150-card launch set)"
+        fallen_id: fallen-06
+      - text: "Human-assisted hybrid bots (Shadowverse: Worlds Beyond)"
+    closest_challenger:
+      name: "The Rogue AI (Cyberpunk TCG)"
+      achievement: "Strongest near-miss on the entire board: #1 on ChoomBattler (>97% boss record, 307–31 vs. top 2 players)."
+      why_falls_short: "Limited to a static 150-card launch set with no multi-expansion combinatorial explosion or prose-driven rule churn."
+    bottlenecks:
+      - Compute Budget
+      - Verification Ceiling
+    citations:
+      - label: "ChoomBattler Cyberpunk TCG Simulator"
+        url: https://choombattler.com
+
+  - id: unsolved-13
+    canonical_number: 13
+    slug: few-shot-real-time-adaptation-human-ood-levels
+    name: Few-Shot Real-Time Adaptation to Human-Designed OOD Levels
+    group: Core Games
+    status: unsolved
+    threat_level: medium
+    scope_definition: >-
+      Immediate real-time adaptation to novel, adversarial, or idiosyncratic
+      human-built levels within a tight live discovery window (e.g., 15 minutes
+      blind) without prior per-level RL training.
+    flagship_examples:
+      - Trackmania Cup of the Day (COTD)
+      - Super Mario Maker 2 unseen human levels
+    explicit_carve_outs:
+      - text: "In-distribution procedural map generators trained over millions of fixed-mechanic seeds (Generals.io Average Joe)"
+        fallen_id: fallen-07
+      - text: "Map-specific offline RL (Trackmania Linesight) or fixed tracks (GT Sophy)"
+        fallen_id: fallen-09
+      - text: "Pausable puzzle games (Portal 2)"
+    closest_challenger:
+      name: "Average Joe & Trackmania Linesight"
+      achievement: "Average Joe dominated procedural Generals.io grids; Linesight reached world-class times via per-track offline RL."
+      why_falls_short: "Neither generalizes zero/few-shot within a live 15-minute Trackmania COTD qualifier or blind Mario Maker troll/kaizo level."
+    bottlenecks:
+      - Inference Latency
+      - Compute Budget
+    citations:
+      - label: "Superhuman AI for Generals.io Using Self-Play RL (arXiv:2606.23348)"
+        url: https://arxiv.org/abs/2606.23348
+
+  - id: unsolved-14
+    canonical_number: 14
+    slug: unrestricted-full-roster-pc-5v5-mobas
+    name: Unrestricted Full-Roster PC 5v5 MOBAs (vs. Championship Squads)
+    group: Core Games
+    status: unsolved
+    threat_level: high
+    scope_definition: >-
+      Full-pool, unrestricted PC 5v5 MOBA competition including full captain's draft
+      ban/pick phase, 128+ heroes/champions, patch adaptation, and five-player
+      coordinated macro against practiced championship squads.
+    flagship_examples:
+      - Full-roster Dota 2 (128+ heroes)
+      - League of Legends (vs. practiced championship rosters)
+    explicit_carve_outs:
+      - text: "Restricted hero pools (OpenAI Five's 17 heroes)"
+        fallen_id: fallen-08
+      - text: "Streamlined mobile MOBAs vs. pickup squads (Honor of Kings JueWu 3–1 vs. mixed-club pros)"
+    closest_challenger:
+      name: "JueWu (Honor of Kings)"
+      achievement: "Second strongest near-miss on the board: won 3–1 in a mobile MOBA 100+ hero pickup match."
+      why_falls_short: "Achieved on a streamlined mobile MOBA against mixed-club pickup pros rather than full PC Dota 2/LoL championship rosters."
+    bottlenecks:
+      - Compute Budget
+      - Inference Latency
+    citations:
+      - label: "OpenAI Five Restricted-Pool Dota 2 Baseline (arXiv:1912.06680)"
+        url: https://arxiv.org/abs/1912.06680
+
+  - id: unsolved-15
+    canonical_number: 15
+    slug: real-time-3d-adversarial-construction
+    name: Real-Time 3D Adversarial Construction
+    group: Core Games
+    status: unsolved
+    threat_level: low
+    scope_definition: >-
+      High-tempo 3D spatial building, piece-control, and dynamic editing under direct
+      adversarial fire, evaluated on fair pixel/control budgets without API shortcuts.
+    flagship_examples:
+      - Fortnite Build Mode (latency-capped, pixels/fair controls)
+    explicit_carve_outs:
+      - text: "Clean deterministic voxel APIs without complex edit-coursing (Minecraft Bridge/Block UHC via Mineflayer)"
+    closest_challenger:
+      name: "MCJev"
+      achievement: "Reached ~70% win rate in public Minecraft Block UHC using structured voxel controls."
+      why_falls_short: "Falls short of top Minecraft pros and cannot handle pixel-level real-time edit-coursing in Fortnite Build Mode."
+    bottlenecks:
+      - Inference Latency
+      - Modality Gaps
+
+  - id: unsolved-16
+    canonical_number: 16
+    slug: live-reactive-18dof-physics-adversarial-vr-games
+    name: Live, Reactive 18-DoF Physics & Adversarial VR Games
+    group: Core Games
+    status: unsolved
+    threat_level: low
+    scope_definition: >-
+      Continuous 6-DoF head + dual-hand (18-DoF) spatial VR athletics and physics
+      combat controlled purely from visual/audio observations without opponent bone memory hooks.
+    flagship_examples:
+      - Echo VR
+      - Gorilla Tag
+      - Live PCVR physics combat (pixels-only, no opponent bone memory-hooking)
+    explicit_carve_outs:
+      - text: "Pre-computed open-loop rhythm scripts (Beat Saber CyberMonday)"
+    closest_challenger:
+      name: "CyberMonday, Gorilla Tag coaching bots & Blaston bots"
+      achievement: "CyberMonday solved open-loop Beat Saber charts; coaching bots assist mid-tier VR lobbies."
+      why_falls_short: "Simulated open-loop charts avoid live physics; reactive Gorilla Tag and Blaston bots remain sub-elite."
+    bottlenecks:
+      - Inference Latency
+      - Modality Gaps
+      - Compute Budget
+
+  - id: unsolved-17
+    canonical_number: 17
+    slug: persistent-world-real-time-general-sum-survival-macro
+    name: Persistent-World, Real-Time General-Sum Survival Macro
+    group: Core Games
+    status: unsolved
+    threat_level: low
+    scope_definition: >-
+      Multi-day or wipe-long real-time multiplayer survival combining base
+      fortification, roaming, raid defense, resource hoarding, and trust-or-betray
+      encounters against coordinated human clans.
+    flagship_examples:
+      - Wipe-long Rust
+      - Escape from Tarkov
+    explicit_carve_outs:
+      - text: "Turn-based auto-battlers (Hearthstone Battlegrounds TavernAgent)"
+    closest_challenger:
+      name: "Autonomous Rust server base-building bots & TavernAgent"
+      achievement: "Automate basic wipe farming/building loops; TavernAgent competes in turn-based Battlegrounds."
+      why_falls_short: "Non-elite in real-time human raid/PvP macro; TavernAgent operates in an out-of-scope turn-based auto-battler."
+    bottlenecks:
+      - Compute Budget
+      - Inference Latency
+      - Verification Ceiling
+
+  - id: unsolved-18
+    canonical_number: 18
+    slug: persistent-human-economies-political-sandboxes
+    name: Persistent Human Economies & Political Sandboxes
+    group: Core Games
+    status: unsolved
+    threat_level: low
+    scope_definition: >-
+      Live persistent MMO markets and geopolitical alliance sandboxes shaped by
+      thousands of adaptive human traders, spies, and coalition leaders over months.
+    flagship_examples:
+      - EVE Online (live player economy + alliance politics)
+    explicit_carve_outs:
+      - text: "Static historical market-order simulators without reactive human players (Anthropic Project EVE offline replay)"
+    closest_challenger:
+      name: "Project EVE & EVE Frontier agent"
+      achievement: "Project EVE ran offline historical market replays; an EVE Frontier agent progressed ~halfway toward a warship goal."
+      why_falls_short: "Offline replay lacks reactive adversarial humans and live alliance politics."
+    bottlenecks:
+      - Verification Ceiling
+      - Compute Budget
+
+  - id: unsolved-19
+    canonical_number: 19
+    slug: untethered-interactive-adversarial-humanoid-sports
+    name: Untethered, Interactive Adversarial Humanoid Sports
+    group: Core Games
+    status: unsolved
+    threat_level: low
+    scope_definition: >-
+      Full-body bipedal untethered humanoid robots competing in live reactive
+      adversarial sports against elite human athletes under standard physical rules.
+    flagship_examples:
+      - Untethered humanoid tennis
+      - Humanoid soccer
+      - Humanoid table tennis
+      - Humanoid combat sports
+    explicit_carve_outs:
+      - text: "Fixed-mount or specialized non-humanoid sports robots (Sony Ace table tennis)"
+      - text: "Pre-mapped FPV drone racing (Swift)"
+        fallen_id: fallen-09
+    closest_challenger:
+      name: "Sony Ace"
+      achievement: "Specialized non-humanoid robotic arm defeated the #26 ranked human table tennis player."
+      why_falls_short: "Uses a fixed specialized gantry/arm rather than an untethered bipedal humanoid body, and still trails world #1."
+    bottlenecks:
+      - Modality Gaps
+      - Inference Latency
+      - Compute Budget
+
+  # ---- Group B: Scoped Perceptual & Forensic Categories (20–21) ----
+
+  - id: unsolved-20
+    canonical_number: 20
+    slug: ood-and-degraded-synthetic-media-forensics
+    name: OOD & Degraded Synthetic-Media Forensics
+    group: Perceptual & Forensic
+    status: unsolved
+    threat_level: medium
+    scope_definition: >-
+      Detecting synthetic images, audio, and video under unseen generator
+      architectures, heavy social-media re-compression, cropping, and real-world
+      mobile recording artifacts.
+    flagship_examples:
+      - Unseen generator architectures
+      - Social-media re-compressed media
+      - Real-world deepfake video (CharadesDF, Deepfake-Eval-2024, Shamshot)
+    explicit_carve_outs:
+      - text: "Clean, in-distribution static image quizzes (standard Real or AI? / SoReal), where detectors already beat humans"
+        fallen_id: fallen-16
+    closest_challenger:
+      name: "MIRAGE-R1 / AIFo & SOTA video detectors"
+      achievement: "Exceed 95% on clean in-distribution static AI stills."
+      why_falls_short: "SOTA video detectors still lose badly to humans on degraded mobile video like CharadesDF (53.7% vs. 78.4%)."
+    bottlenecks:
+      - Modality Gaps
+      - Verification Ceiling
+    citations:
+      - label: "CharadesDF: Human-AI Ensembles in Low-Quality Video (arXiv:2603.14658)"
+        url: https://arxiv.org/abs/2603.14658
+      - label: "Deepfake-Eval-2024 In-the-Wild Benchmark (arXiv:2503.02857)"
+        url: https://arxiv.org/abs/2503.02857
+      - label: "MIRAGE-R1 Clean Still Baseline (arXiv:2508.13223)"
+        url: https://arxiv.org/abs/2508.13223
+
+  - id: unsolved-21
+    canonical_number: 21
+    slug: unscripted-acoustic-reasoning-sparse-cultural-artifact-forensics
+    name: Unscripted Acoustic Reasoning & Sparse Cultural-Artifact Forensics
+    group: Perceptual & Forensic
+    status: unsolved
+    threat_level: medium
+    scope_definition: >-
+      Deduction from sparse, unmemorized real-world sensory artifacts: ambiguous Foley
+      causal riddles, culturally specific acoustic cues, unmemorized archival photo
+      dating without landmarks, and rare object/fine-art appraisal.
+    flagship_examples:
+      - Ambiguous one-off Foley riddles (The Sound, Odd Echo)
+      - Culturally distinctive sound ID (TAU, AUDITA)
+      - Unmemorized archival photo dating (YearGuessr)
+      - One-off oddity / fine-art appraisal (Auctimate)
+    explicit_carve_outs:
+      - text: "Closed-set environmental sound classification (ESC-50)"
+        fallen_id: fallen-17
+      - text: "Landmark-heavy photo geolocation (GeoGuessr / PIGEON, standard TimeGuessr / GTPred)"
+        fallen_id: fallen-15
+    closest_challenger:
+      name: "Qwen3.8 Omni Flash"
+      achievement: "Scores ~81.8% vs. 82% average humans on the MMAU audio understanding benchmark."
+      why_falls_short: "Matches average humans on MMAU rather than world experts, with major deficits remaining on TAU, AUDITA, and sparse archival dating."
+    bottlenecks:
+      - Modality Gaps
+      - Verification Ceiling
+    citations:
+      - label: "GTPred Landmark Geo-Temporal Baseline (arXiv:2601.13207)"
+        url: https://arxiv.org/abs/2601.13207
+      - label: "ESC-50 Closed-Set Audio Baseline (GitHub)"
+        url: https://github.com/karolpiczak/ESC-50
+
+  # ---- Group C: Subjective & Creative Domains (22–26) ----
+
+  - id: unsolved-22
+    canonical_number: 22
+    slug: static-word-capped-formal-debate-rhetoric
+    name: Static, Word-Capped Formal Debate & Rhetoric
+    group: Subjective & Creative
+    status: unsolved
+    threat_level: low
+    scope_definition: >-
+      Equalized-throughput, strict word-capped formal argumentation and debate against
+      coached world-championship debaters where raw typing volume cannot overpower
+      rhetorical craft.
+    flagship_examples:
+      - Word-capped formal debate rounds vs. world championship debaters
+      - Equalized-speed written persuasion trials
+    explicit_carve_outs:
+      - text: "Unconstrained interactive text persuasion (where AI already beats coached experts on throughput)"
+        fallen_id: fallen-18
+    closest_challenger:
+      name: "Frontier LLMs (June 2026 persuasion study)"
+      achievement: "Surpassed elite debaters by +4.1 pp when unconstrained in live chat."
+      why_falls_short: "Fell back to parity with coached human experts once message length and response speed were capped."
+    bottlenecks:
+      - Verification Ceiling
+    citations:
+      - label: "AI out-persuades expert humans in text-based dialogue (arXiv:2606.16475)"
+        url: https://arxiv.org/abs/2606.16475
+
+  - id: unsolved-23
+    canonical_number: 23
+    slug: long-form-original-fiction-and-novels
+    name: Long-Form Original Fiction & Novels
+    group: Subjective & Creative
+    status: unsolved
+    threat_level: low
+    scope_definition: >-
+      Complete, novel-length original works sustaining thematic depth, character arcs,
+      voice, and structural payoff judged blind against top human novelists.
+    flagship_examples:
+      - Full-length literary & genre novels judged blind against top authors
+    explicit_carve_outs:
+      - text: "Short literary excerpts (where fine-tuned models occasionally win short-form preference tests)"
+    closest_challenger:
+      name: "Fine-tuned literary excerpt studies"
+      achievement: "Reached ~62% reader preference on isolated short literary excerpts."
+      why_falls_short: "Complete original novels remain unproven against top human novelists over full 60k+ word arcs."
+    bottlenecks:
+      - Verification Ceiling
+      - Compute Budget
+
+  - id: unsolved-24
+    canonical_number: 24
+    slug: elite-comedy-and-satire
+    name: Elite Comedy & Satire
+    group: Subjective & Creative
+    status: unsolved
+    threat_level: low
+    scope_definition: >-
+      Original humor, biting satire, timing, and subtext judged blind against
+      professional comedy writers and stand-up performers.
+    flagship_examples:
+      - Stand-up comedy sets
+      - The New Yorker caption contest
+      - Quiplash / That THAT Game vs. top comedy writers
+    explicit_carve_outs:
+      - text: "Short-form factual bluff distractors (Fibbage / Balderdash)"
+        fallen_id: fallen-11
+    closest_challenger:
+      name: "Frontier LLM satire generators"
+      achievement: "Generate satire competitive with average Onion-style headlines."
+      why_falls_short: "Still lag behind top New Yorker caption finalists and elite live comedy writers on surprise and subtext."
+    bottlenecks:
+      - Verification Ceiling
+
+  - id: unsolved-25
+    canonical_number: 25
+    slug: original-music-composition-and-songwriting
+    name: Original Music Composition & Songwriting
+    group: Subjective & Creative
+    status: unsolved
+    threat_level: low
+    scope_definition: >-
+      End-to-end original songwriting and composition judged blind on musicality,
+      originality, emotional arc, and craft against elite human composers and songwriters.
+    flagship_examples:
+      - Full original works judged blind against elite composers / songwriters
+    explicit_carve_outs:
+      - text: "Closed-form stylistic pastiche or background accompaniment loops"
+    closest_challenger:
+      name: "Udio / Suno"
+      achievement: "Produce studio-sounding tracks across genres from text prompts."
+      why_falls_short: "Controlled evaluations (CMU Feb 2026 study) still show human composers leading significantly on originality and creativity."
+    bottlenecks:
+      - Verification Ceiling
+      - Modality Gaps
+
+  - id: unsolved-26
+    canonical_number: 26
+    slug: original-fine-art-and-visual-style-creation
+    name: Original Fine Art & Visual Style Creation
+    group: Subjective & Creative
+    status: unsolved
+    threat_level: low
+    scope_definition: >-
+      Originating genuinely novel visual languages, fine-art movements, and coherent
+      conceptual aesthetics judged blind against leading human visual artists.
+    flagship_examples:
+      - Inventing original fine art movements / visual styles
+      - Squigdle
+    explicit_carve_outs:
+      - text: "Photorealistic rendering or remixing existing training-set visual styles"
+    closest_challenger:
+      name: "Diffusion / generative visual systems"
+      achievement: "Achieve high technical polish and rapid style synthesis across existing aesthetics."
+      why_falls_short: "Controlled visual-creativity studies consistently rank professional human artists highest on true originality."
+    bottlenecks:
+      - Verification Ceiling
+      - Modality Gaps

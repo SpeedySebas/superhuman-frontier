@@ -1,0 +1,31 @@
+name: "Dispute a Fallen Verdict or Scope Loophole"
+description: "Challenge an existing Fallen verdict, Tier 3 statistical extrapolation, or Explicit Carve-Out."
+title: "[Dispute] "
+labels: ["dispute", "triage"]
+body:
+  - type: input
+    id: category_id
+    attributes:
+      label: Category ID Being Disputed
+      placeholder: "fallen-XX or unsolved-XX"
+    validations:
+      required: true
+  - type: dropdown
+    id: dispute_type
+    attributes:
+      label: Nature of Dispute
+      options:
+        - "Tier 3 statistical extrapolation does not exceed world #1"
+        - "Agent relied on unfair APM / memory-reading / rule loophole"
+        - "Category should be split (like Small-Pool vs. Expanding TCGs)"
+        - "Explicit carve-out unfairly excludes a valid flagship"
+        - "Citation or quantitative metric needs correction"
+    validations:
+      required: true
+  - type: textarea
+    id: argument
+    attributes:
+      label: Technical Argument & Supporting Sources
+      description: "Provide specific evidence, counterexamples, or statistical gaps showing why the current classification or scope should change."
+    validations:
+      required: true

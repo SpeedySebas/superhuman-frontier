@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://speedysebas.github.io/superhuman-frontier/data/schema.json",
+  "title": "Superhuman AI Frontier Canonical Dataset",
+  "description": "Schema for the 44 canonical AI frontier categories (18 Fallen + 26 Unsolved as of December 17, 2026).",
+  "type": "object",
+  "required": ["version", "as_of", "summary", "categories"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "summary": {
+      "type": "object",
+      "required": ["total", "fallen", "unsolved", "contested"],
+      "additionalProperties": false,
+      "properties": {
+        "total": { "type": "integer", "minimum": 1 },
+        "fallen": { "type": "integer", "minimum": 0 },
+        "unsolved": { "type": "integer", "minimum": 0 },
+        "contested": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "canonical_number",
+          "slug",
+          "name",
+          "group",
+          "status",
+          "scope_definition",
+          "flagship_examples"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(fallen|unsolved)-\\d{2}$"
+          },
+          "canonical_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 3
+          },
+          "group": {
+            "type": "string",
+            "enum": ["Core Games", "Perceptual & Forensic", "Subjective & Creative"]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["fallen", "contested", "unsolved"]
+          },
+          "scope_definition": {
+            "type": "string",
+            "minLength": 15
+          },
+          "flagship_examples": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 2 }
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "url"],
+              "additionalProperties": false,
+              "properties": {
+                "label": { "type": "string", "minLength": 2 },
+                "url": { "type": "string", "pattern": "^https://" }
+              }
+            }
+          },
+          "year_fallen": {
+            "type": "string",
+            "minLength": 4
+          },
+          "decisive_year": {
+            "type": "integer",
+            "minimum": 1990,
+            "maximum": 2030
+          },
+          "flagship_agent": {
+            "type": "string",
+            "minLength": 2
+          },
+          "proof_tier": {
+            "type": "string",
+            "enum": ["direct_h2h", "mathematical_proof", "statistical_extrapolation"]
+          },
+          "proof_tiers": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": ["direct_h2h", "mathematical_proof", "statistical_extrapolation"]
+            }
+          },
+          "evidence_summary": {
+            "type": "string",
+            "minLength": 15
+          },
+          "adjacent_unsolved_id": {
+            "type": "string",
+            "pattern": "^unsolved-\\d{2}$"
+          },
+          "adjacent_unsolved_note": {
+            "type": "string",
+            "minLength": 5
+          },
+          "explicit_carve_outs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["text"],
+              "additionalProperties": false,
+              "properties": {
+                "text": { "type": "string", "minLength": 5 },
+                "fallen_id": {
+                  "type": ["string", "null"],
+                  "pattern": "^fallen-\\d{2}$"
+                }
+              }
+            }
+          },
+          "closest_challenger": {
+            "type": "object",
+            "required": ["name", "achievement", "why_falls_short"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "minLength": 2 },
+              "achievement": { "type": "string", "minLength": 5 },
+              "why_falls_short": { "type": "string", "minLength": 5 }
+            }
+          },
+          "bottlenecks": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "Inference Latency",
+                "Modality Gaps",
+                "Compute Budget",
+                "Verification Ceiling"
+              ]
+            }
+          },
+          "threat_level": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": { "status": { "const": "fallen" } }
+            },
+            "then": {
+              "required": [
+                "year_fallen",
+                "decisive_year",
+                "flagship_agent",
+                "proof_tier",
+                "proof_tiers",
+                "evidence_summary",
+                "adjacent_unsolved_id",
+                "adjacent_unsolved_note"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": { "status": { "const": "unsolved" } }
+            },
+            "then": {
+              "required": [
+                "explicit_carve_outs",
+                "closest_challenger",
+                "bottlenecks",
+                "threat_level"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

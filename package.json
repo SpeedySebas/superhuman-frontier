@@ -1,0 +1,31 @@
+{
+  "name": "superhuman-frontier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Adversarial living scoreboard tracking the complete boundary of superhuman AI (18 Fallen + 26 Unsolved as of Dec 17, 2026).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "validate": "node scripts/validate.mjs",
+    "validate:links": "node scripts/validate.mjs --check-links",
+    "graphics": "node scripts/generate-graphics.mjs"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.7.0",
+    "js-yaml": "^4.1.0",
+    "marked": "^15.0.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^26.6.12",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "playwright-core": "^1.52.0"
+  }
+}

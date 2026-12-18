@@ -1,0 +1,36 @@
+name: "Propose a Missing Frontier Category"
+description: "Nominate a distinct competitive, perceptual, or creative human domain absent from the 44 canonical categories."
+title: "[Proposal] "
+labels: ["proposal", "triage"]
+body:
+  - type: input
+    id: category_name
+    attributes:
+      label: Proposed Category Name
+      placeholder: "e.g., Live Improvisational Ensemble Theater"
+    validations:
+      required: true
+  - type: dropdown
+    id: group
+    attributes:
+      label: Category Group
+      options:
+        - "Core Games"
+        - "Perceptual & Forensic"
+        - "Subjective & Creative"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope Definition & In-Scope Flagships
+      description: "What defines this domain, what are its canonical benchmark games/arenas, and how do we objectively measure world-#1 human performance?"
+    validations:
+      required: true
+  - type: textarea
+    id: non_overlap
+    attributes:
+      label: Distinctness & Current AI Status
+      description: "Why is this meaningfully distinct from the existing 44 categories, and what is the closest current challenger?"
+    validations:
+      required: true

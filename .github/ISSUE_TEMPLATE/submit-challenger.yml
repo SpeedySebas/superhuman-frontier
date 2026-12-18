@@ -1,0 +1,33 @@
+name: "Submit a New Closest Challenger"
+description: "Report a new state-of-the-art agent or near-miss benchmark score for an Unsolved category."
+title: "[Challenger] "
+labels: ["challenger", "triage"]
+body:
+  - type: input
+    id: category_id
+    attributes:
+      label: Target Unsolved Category ID
+      placeholder: "unsolved-XX"
+    validations:
+      required: true
+  - type: input
+    id: challenger_name
+    attributes:
+      label: Agent / System Name
+      placeholder: "e.g., FactorioAgent v2"
+    validations:
+      required: true
+  - type: textarea
+    id: achievement
+    attributes:
+      label: Verified Achievement
+      description: "What did the system achieve, on which flagship benchmark or ladder, and what is the primary link?"
+    validations:
+      required: true
+  - type: textarea
+    id: shortfall
+    attributes:
+      label: Why It Still Falls Short of World-#1 Superhuman
+      description: "Explain the remaining gap (win rate, speed, OOD failure, or scope restriction)."
+    validations:
+      required: true
