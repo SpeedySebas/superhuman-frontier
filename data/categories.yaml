@@ -14,11 +14,11 @@ categories:
   - id: fallen-01
     canonical_number: 1
     slug: perfect-information-classical-board-games
-    name: Classic Open-Board Strategy Games (Chess, Go, Checkers)
+    name: "Classic Open-Board Strategy Games (Chess, Go, Checkers, Othello, Shogi)"
     group: Core Games
     status: fallen
     year_fallen: "1994-2017"
-    decisive_year: 2016
+    decisive_year: 2017
     flagship_agent: "Chinook (Checkers, 1994), Deep Blue / Stockfish (Chess, 1997+), Logistello / Edax (Othello, 1997), AlphaGo (Go, 2016), Elmo / AlphaZero (Shogi, 2017)"
     proof_tier: direct_h2h
     proof_tiers:
@@ -53,7 +53,6 @@ categories:
     proof_tier: statistical_extrapolation
     proof_tiers:
       - statistical_extrapolation
-      - direct_h2h
     scope_definition: >-
       Two-player board games with explicit dice rolls where both players still see
       the whole board and there is no fog of war.
@@ -75,7 +74,7 @@ categories:
     status: fallen
     year_fallen: "2026"
     decisive_year: 2026
-    flagship_agent: "Ataraxos (Stratego, Nature, Sept/Oct 2026)"
+    flagship_agent: "Ataraxos (Stratego, Nov 2025 preprint; Nature, Sept/Oct 2026)"
     proof_tier: direct_h2h
     proof_tiers:
       - direct_h2h
@@ -144,14 +143,17 @@ categories:
     proof_tier: direct_h2h
     proof_tiers:
       - direct_h2h
+      - statistical_extrapolation
     scope_definition: >-
       Playing out trick-taking hands after the contract is already set, without
       running a live coded bidding auction while opponents listen in.
     flagship_examples:
       - Contract Bridge Declarer Play (NooK)
     evidence_summary: >-
-      Beat eight Bridge world champions at declarer card play when the bidding
-      sequence was fixed and bots played defense.
+      In March 2022 in Paris, NooK faced eight Bridge world champions across 800
+      consecutive deals (80 sets of 10) in a duplicate-board declarer-play format
+      with fixed bidding and identical computer defenders. NooK outperformed the
+      world champions in 67 of the 80 sets (83%).
     adjacent_unsolved_id: unsolved-11
     adjacent_unsolved_note: >-
       Doesn't cover full team signaling games like full-bidding Contract Bridge or Decrypto
@@ -163,7 +165,7 @@ categories:
   - id: fallen-06
     canonical_number: 6
     slug: small-pool-fixed-set-commercial-tcgs
-    name: Small-Set Trading Card Games (<200 Cards)
+    name: Small, Fixed-Set Trading Card Games (Single Set / Static Pool)
     group: Core Games
     status: fallen
     year_fallen: "2026"
@@ -173,18 +175,23 @@ categories:
     proof_tiers:
       - statistical_extrapolation
     scope_definition: >-
-      Trading card games stuck on a fixed, small card pool under 200 cards, played
-      fairly through the normal API without peeking at the opponent's hidden hand.
+      Trading card games with a single static, fixed card set (no rolling
+      multi-expansion churn or open cross-set deckbuilding), played fairly
+      through the standard visible-state API without peeking at the opponent's
+      hidden hand.
     flagship_examples:
       - Cyberpunk TCG 150-card launch set on ChoomBattler (The Rogue AI)
     evidence_summary: >-
-      Self-play RL bot using only the standard API (no peeking at hidden hands). Reached
-      #1 on ChoomBattler (92-5 ladder, >97% overall boss record) and went 307-31 (90.8%)
-      against the top two Bo3 and Bo1 leaderboard players.
+      Self-play RL bot using only the standard visible-state API (no peeking at
+      hidden hands). Reached #1 on ChoomBattler (92-5 ladder, 94.8% win rate) and
+      went 307-31 (90.8%) against the top two Bo3 and Bo1 leaderboard players in
+      the simulator's competitive pool. (Note: citation links the simulator
+      homepage rather than an archived paper or replay log.)
     adjacent_unsolved_id: unsolved-12
     adjacent_unsolved_note: >-
-      Doesn't cover huge, constantly expanding card games like Magic: The Gathering or
-      Yu-Gi-Oh! (Unsolved #12) with 1,000+ cards and weird new rule text every expansion.
+      Doesn't cover large-pool, multi-expansion text-driven card games like
+      Magic: The Gathering or Yu-Gi-Oh! (Unsolved #12) with rolling expansions,
+      open deckbuilding, and prose-driven rule overrides.
     citations:
       - label: "ChoomBattler Cyberpunk TCG Simulator"
         url: https://choombattler.com
@@ -203,13 +210,15 @@ categories:
       - statistical_extrapolation
     scope_definition: >-
       Real-time 2D grid strategy games with fixed mechanics and randomly generated
-      maps from the same distribution, obeying human vision and action-rate limits.
+      maps from the same distribution, obeying normal fog-of-war visibility and
+      the game server's built-in move/tick rules.
     flagship_examples:
       - Generals.io 1v1 public ladder (Average Joe)
     evidence_summary: >-
       Trained via self-play PPO on a JAX simulator. Won 81.5% across 1,000 public 1v1
       ladder games to finish world #1, beating the top-ranked human 27-12 and the #2
-      human 172-58 under human vision and click-rate limits.
+      human 172-58 under normal fog-of-war visibility and the game server's built-in
+      move/tick rules (with action pacing kept comparable to top humans).
     adjacent_unsolved_id: unsolved-13
     adjacent_unsolved_note: >-
       Doesn't cover adapting on the fly to weird unseen human-made levels like
@@ -236,12 +245,18 @@ categories:
     flagship_examples:
       - Dota 2 17-hero pool (OpenAI Five)
     evidence_summary: >-
-      Beat reigning Dota 2 world champions OG 2-0 under a restricted 17-hero pool
-      and modified ruleset.
+      Defeated reigning Dota 2 world champions OG 2-0 under a restricted 17-hero
+      pool and modified ruleset (precomputed mirror/alternate draft and limited
+      hand-scripted helpers such as item/ability purchase orders and courier
+      control). Under the Bayesian weight-of-evidence standard, the 2-0 sweep is
+      corroborated by the 4-day public OpenAI Five Arena (April 18-21, 2019),
+      where it went 7,215-42 (99.4% win rate) across 7,257 games and 3,193 teams.
     adjacent_unsolved_id: unsolved-14
     adjacent_unsolved_note: >-
       Doesn't cross off full-roster PC Dota 2 or League of Legends (Unsolved #14) with
-      128+ heroes, full captain's draft, and practiced championship teams.
+      128+ heroes, full captain's draft, and practiced championship teams. (Mixed
+      pickup-team mobile MOBAs like JueWu also do not meet the practiced championship
+      squad bar.)
     citations:
       - label: "Dota 2 with Large Scale Deep RL (arXiv:1912.06680)"
         url: https://arxiv.org/abs/1912.06680
@@ -278,27 +293,38 @@ categories:
     name: Classic 2D Arcade & Reflex Games (Atari 57)
     group: Core Games
     status: fallen
-    year_fallen: "2020"
-    decisive_year: 2020
-    flagship_agent: "Agent57 / MuZero (Atari 57), specialized timing and reflex controllers"
+    year_fallen: "2020-2023"
+    decisive_year: 2023
+    flagship_agent: "Go-Explore (Montezuma's Revenge & Pitfall!, 2020), LBC (24 Atari human world records, 2023), deterministic arcade controllers"
     proof_tier: statistical_extrapolation
     proof_tiers:
       - statistical_extrapolation
     scope_definition: >-
       Closed 2D arcade engines and timing games with fixed sprites and clear
-      score targets.
+      score targets, played from legal screen/control inputs without reading
+      emulator RAM.
     flagship_examples:
-      - Atari 2600 57-game suite (Agent57, MuZero)
-      - Classic deterministic timing and reflex controllers
+      - Montezuma's Revenge & Pitfall! (Go-Explore)
+      - 24 Atari 57 human world records (LBC; Agent57 earlier cleared the standard single-tester baseline across all 57)
+      - Deterministic pixel-input timing and reflex controllers
     evidence_summary: >-
-      Agent57 beat the human benchmark across all 57 Atari 2600 games, and specialized
-      controllers clear human timing ceilings on closed 2D arcade games.
+      Unlike Agent57 (which cleared the standard single-tester human baseline across
+      all 57 Atari games rather than world records), Go-Explore surpassed human world
+      records on Montezuma's Revenge (~18M peak) and beat expert human scores on
+      Pitfall!, and Learnable Behavior Control (LBC) broke 24 human world records
+      across the 57 Atari games within 1B frames (10,077.52% mean HNS). Frame-perfect
+      deterministic controllers using legal screen inputs exceed human timing
+      ceilings on closed 2D arcade titles.
     adjacent_unsolved_id: unsolved-02
     adjacent_unsolved_note: >-
       Doesn't cover long procedural permadeath survival runs in games like NetHack,
       Shattered Pixel Dungeon, or DCSS (Unsolved #2).
     citations:
-      - label: "Agent57: Outperforming the Atari Human Benchmark (arXiv:2003.13350)"
+      - label: "Go-Explore: First return, then explore (arXiv:2004.12919)"
+        url: https://arxiv.org/abs/2004.12919
+      - label: "LBC: Breaking Atari Human World Records (arXiv:2305.05239)"
+        url: https://arxiv.org/abs/2305.05239
+      - label: "Agent57: Outperforming the Atari Human Baseline (arXiv:2003.13350)"
         url: https://arxiv.org/abs/2003.13350
 
   - id: fallen-11
@@ -321,8 +347,11 @@ categories:
       - Jeopardy! (IBM Watson)
       - Rare-answer trivia quizzes & Fibbage / Balderdash distractors (top LLMs)
     evidence_summary: >-
-      IBM Watson beat all-time Jeopardy! champions Ken Jennings and Brad Rutter, and
-      current LLMs match or beat experts on obscure trivia recall and writing fake answers.
+      IBM Watson beat all-time Jeopardy! champions Ken Jennings and Brad Rutter
+      (2011), establishing the primary verified Tier 1 win. Recent LLMs are also
+      widely used for obscure trivia recall and short-form written distractors
+      (Fibbage / Balderdash), though no linked 2025 world-champion bluffing
+      benchmark paper is cited here.
     adjacent_unsolved_id: unsolved-24
     adjacent_unsolved_note: >-
       Doesn't cross off real comedy or satire (Unsolved #24), like stand-up, New Yorker
@@ -347,9 +376,13 @@ categories:
       - American Crossword Puzzle Tournament (Dr.Fill)
       - The Times Cryptic Crossword Championship (Darmok)
     evidence_summary: >-
-      Dr.Fill outscored every human at the 2021 ACPT, and Darmok solved the 2026 Times
-      Cryptic Championship final nearly three minutes faster than 14-time champ Mark
-      Goodliffe with zero errors.
+      Dr.Fill outscored every human at the 2021 ACPT (all puzzle rounds), and
+      Darmok solved the 30-clue 2026 Times Cryptic Championship final in 6m 52s
+      with zero errors—3m 13s faster than 2026 human champion Liam Hughes
+      (10m 05s), and solving visual wordplay ("SNARF") that tripped up finalists
+      including 14-time champ Mark Goodliffe. Under the Bayesian weight-of-evidence
+      standard, error-free completion across 30 cryptic clues and a >3-minute
+      margin over the tournament champion strongly confirm superhuman skill.
     adjacent_unsolved_id: unsolved-05
     adjacent_unsolved_note: >-
       Doesn't cross off uninstructed puzzlehunts like MIT Mystery Hunt or PuzzleWorld
@@ -369,24 +402,28 @@ categories:
     year_fallen: "2002-2024"
     decisive_year: 2024
     flagship_agent: "Maven / Quackle (Scrabble), optimal solvers for Wordle, Sudoku, Minesweeper, Nonograms, 2D Packing, and Morpion Solitaire (Rosin's MCTS: 178 moves vs. 170 human record)"
-    proof_tier: mathematical_proof
+    proof_tier: statistical_extrapolation
     proof_tiers:
-      - mathematical_proof
       - statistical_extrapolation
+      - mathematical_proof
     scope_definition: >-
-      Fixed-dictionary word games and deterministic grid or math puzzles that can
-      be solved cleanly by exact search, constraint solvers, or MCTS.
+      Fixed-dictionary word games and deterministic grid or math puzzles solved
+      by exact search, constraint solvers, or heuristic MCTS / simulation.
     flagship_examples:
-      - Scrabble (Maven, Quackle)
-      - Wordle, Sudoku, Minesweeper, Nonograms, 2D Packing
-      - Morpion Solitaire (Rosin's MCTS)
+      - Scrabble (Maven, Quackle — statistical/rollout dominance)
+      - Wordle, Sudoku, Nonograms, 2D Packing (exact mathematical/constraint solves)
+      - Minesweeper (forced-guess boards remain probabilistic) & Morpion Solitaire (Rosin's MCTS)
     evidence_summary: >-
-      Search and info-theory solvers mathematically or statistically beat human
-      grandmasters across fixed-dictionary word games and grid logic puzzles.
+      Primary tier is statistical_extrapolation because Scrabble (Maven/Quackle),
+      Morpion Solitaire (Rosin's MCTS: 178 moves vs. 170 human record), and
+      forced-guess Minesweeper boards rely on search/rollout dominance rather than
+      closed-form solves; mathematical_proof covers the formally solved sub-games
+      (Wordle, Sudoku, Nonograms, 2D Packing).
     adjacent_unsolved_id: unsolved-05
     adjacent_unsolved_note: >-
-      Doesn't cover open-ended puzzlehunts (Unsolved #5) or 1,000+ card expanding
-      card games full of rule-bending text (Unsolved #12).
+      Doesn't cover open-ended puzzlehunts (Unsolved #5) or large-pool,
+      multi-expansion card games with rolling expansions and open deckbuilding
+      (Unsolved #12).
 
   - id: fallen-14
     canonical_number: 14
@@ -394,23 +431,25 @@ categories:
     name: Small-Grid Factory Puzzles & Transport Routing (Opus Magnum, OpenTTD)
     group: Core Games
     status: fallen
-    year_fallen: "2024-2026"
-    decisive_year: 2026
-    flagship_agent: "OpusSolver (Opus Magnum 24h 1,000-puzzle sprint), AAAHogEx & operations-research routing bots (OpenTTD unpaused transport routing)"
-    proof_tier: statistical_extrapolation
+    year_fallen: "2024"
+    decisive_year: 2024
+    flagship_agent: "OpusSolver (Opus Magnum 24h 1,000-puzzle sprint), AAAHogEx & OR routing bots (OpenTTD)"
+    proof_tier: direct_h2h
     proof_tiers:
-      - statistical_extrapolation
       - direct_h2h
     scope_definition: >-
       Tight closed-grid assembly puzzles and pure point-to-point transport tycoons
-      without sprawling open-world factory chains.
+      without sprawling open-world factory chains (legal visible-state APIs allowed
+      for symbolic optimization).
     flagship_examples:
       - Opus Magnum 24h 1,000-puzzle sprint (OpusSolver)
       - OpenTTD unpaused transport routing (AAAHogEx, OR routing bots)
     evidence_summary: >-
-      OpusSolver swept all three optimization categories in a 24h 1,000-puzzle sprint
-      against a coordinated human team, and routing bots like AAAHogEx outperform
-      manual GUI clicking in pure transport routing.
+      OpusSolver swept all three optimization categories in the 24h 1,000-puzzle
+      Opus Magnum sprint against a coordinated human team (2024, no 2026 milestone).
+      Note: community OpenTTD routing AIs such as AAAHogEx are included as adjacent
+      context via programmatic routing APIs, without a formal world-championship
+      match log or >95% statistical bound cited here.
     adjacent_unsolved_id: unsolved-01
     adjacent_unsolved_note: >-
       Doesn't cross off open-world factory logistics like Factorio Space Age,
@@ -422,25 +461,27 @@ categories:
   - id: fallen-15
     canonical_number: 15
     slug: street-view-geolocation-and-landmark-photo-dating
-    name: Street-View Geolocation & Landmark Photo Dating (GeoGuessr)
+    name: Street-View Geolocation (GeoGuessr)
     group: Perceptual & Forensic
     status: fallen
-    year_fallen: "2023-2026"
-    decisive_year: 2026
-    flagship_agent: "PIGEON (Stanford, 2023, GeoGuessr), top vision models on landmark photo dating (GTPred, 2026)"
+    year_fallen: "2023"
+    decisive_year: 2023
+    flagship_agent: "PIGEON (Stanford, 2023, GeoGuessr)"
     proof_tier: direct_h2h
     proof_tiers:
       - direct_h2h
       - statistical_extrapolation
     scope_definition: >-
-      Street-view panoramas and landmark-heavy photo benchmarks where road signs,
-      architecture, or recognizable places give away where and when a photo was taken.
+      Street-view panorama geolocation where road signs, vegetation, poles,
+      and architecture give away where an image was taken.
     flagship_examples:
       - GeoGuessr (PIGEON)
-      - Landmark geo-dating (GTPred)
     evidence_summary: >-
-      PIGEON ranked in the top 0.01% of GeoGuessr's Champion Division across 458 blind
-      matches and swept top pro Trevor Rainbolt 6-0.
+      PIGEON (2023) ranked in the top 0.01% of GeoGuessr's Champion Division across
+      458 blind matches and swept top pro Trevor Rainbolt 6-0. (GTPred,
+      arXiv:2601.13207, is tracked only as context—it benchmarks MLLMs on
+      TimeGuessr Explained at 0.8526 geo / 0.8762 time without establishing a
+      world-#1 human comparison, so this category is dated to 2023.)
     adjacent_unsolved_id: unsolved-21
     adjacent_unsolved_note: >-
       Doesn't cover messy unmemorized archival photos without landmarks like YearGuessr,
@@ -448,8 +489,6 @@ categories:
     citations:
       - label: "PIGEON: Predicting Image Geolocations (arXiv:2307.05845)"
         url: https://arxiv.org/abs/2307.05845
-      - label: "GTPred: Geo-localization and Time-of-capture Benchmark (arXiv:2601.13207)"
-        url: https://arxiv.org/abs/2601.13207
 
   - id: fallen-16
     canonical_number: 16
@@ -469,9 +508,13 @@ categories:
     flagship_examples:
       - Real or AI? / SoReal clean static stills (MIRAGE-R1, AIFo)
     evidence_summary: >-
-      Controlled studies put everyday humans near coin-flip odds (54%-62%) on modern
-      AI stills while specialized detectors hit over 95% (and catch 50% of fakes
-      specifically picked because they fooled human annotators).
+      Because no ranked world-#1 human championship exists for spotting unedited
+      static AI stills, Tier 3 evaluates near-ceiling error rates under the
+      perceptual-benchmark rule: AIFo hits 97.05% accuracy across a 6,000-image
+      controlled and real-world benchmark (arXiv:2511.00181), and specialized
+      forensic vision ensembles like MIRAGE-R1 (arXiv:2508.13223) exceed 95% on
+      clean known-generator stills—far beyond the human perceptual ceiling where
+      ordinary viewers sit near chance (54%-62%).
     adjacent_unsolved_id: unsolved-20
     adjacent_unsolved_note: >-
       Doesn't cover compressed social-media reposts, unseen generators, or real-world
@@ -490,7 +533,7 @@ categories:
     status: fallen
     year_fallen: "2021-2024"
     decisive_year: 2024
-    flagship_agent: "Specialized audio transformers and CNNs on ESC-50"
+    flagship_agent: "BEATs (98.1% Top-1 on ESC-50) and specialized audio transformers/CNNs"
     proof_tier: statistical_extrapolation
     proof_tiers:
       - statistical_extrapolation
@@ -498,15 +541,21 @@ categories:
       Labeling short environmental sound clips from a fixed list of categories, with
       no weird physical or causal riddles.
     flagship_examples:
-      - ESC-50 50-class environmental audio benchmark
+      - ESC-50 50-class environmental audio benchmark (BEATs, PaSST, AST)
     evidence_summary: >-
-      Specialized audio models hit 93%-98.5% accuracy on ESC-50 compared to 81.3%
-      for humans.
+      Because no ranked world-#1 human championship exists for closed-set 50-class
+      environmental sound labeling, Tier 3 evaluates near-ceiling error rates:
+      BEATs reaches 98.1% Top-1 accuracy (1.9% error rate, 5-fold CV) on ESC-50,
+      clearing the human perceptual and label-ambiguity ceiling. (The published
+      81.3% ESC-50 human baseline reflects crowd/average listeners, NOT a world
+      champion, and is cited only as reference context.)
     adjacent_unsolved_id: unsolved-21
     adjacent_unsolved_note: >-
       Doesn't cross off open-ended audio riddles, cultural sound IDs, or sparse
       archival photo forensics (Unsolved #21).
     citations:
+      - label: "BEATs: Audio Pre-Training with Acoustic Tokenizers (arXiv:2212.09058)"
+        url: https://arxiv.org/abs/2212.09058
       - label: "ESC-50 Dataset Repository (GitHub)"
         url: https://github.com/karolpiczak/ESC-50
 
@@ -533,8 +582,11 @@ categories:
       +4.1 percentage points and professional canvassers by +10.8 percentage points.
     adjacent_unsolved_id: unsolved-22
     adjacent_unsolved_note: >-
-      Doesn't count for word-capped formal debate (Unsolved #22), where AI dropped back
-      to a tie once message length and response speed were equalized.
+      Doesn't count for asynchronous, word-capped formal debate (Unsolved #22),
+      where AI dropped back to a statistical tie (failing to strictly beat elite
+      debaters) once message length was capped in prepared turns. Also doesn't
+      cover multi-day hidden-role voting and contradiction tracking in Open-Chat
+      Social Deduction (Unsolved #7).
     citations:
       - label: "AI out-persuades expert humans in text-based dialogue (arXiv:2606.16475)"
         url: https://arxiv.org/abs/2606.16475
@@ -571,9 +623,10 @@ categories:
       superhuman verdict primarily covers competitive battling and end-to-end ladder play.)
     adjacent_unsolved_id: unsolved-12
     adjacent_unsolved_note: >-
-      Doesn't cross off open-ended, natural-language card-text TCGs like Magic: The
-      Gathering or Yu-Gi-Oh! (Unsolved #12), where 1,000+ cards and nonstop expansions
-      override base rules via prose rather than a fixed compiled battle simulator.
+      Doesn't cross off large-pool, multi-expansion text-driven card games like
+      Magic: The Gathering or Yu-Gi-Oh! (Unsolved #12), where rolling expansions
+      and open deckbuilding override base rules via prose rather than a fixed
+      compiled battle simulator.
     citations:
       - label: "Jaxcalibur: Gen 9 Randbats #1 Bot (Smogon)"
         url: https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/
@@ -602,7 +655,9 @@ categories:
     scope_definition: >-
       Building sprawling factories from scratch over hours of play, balancing
       multi-planet supply chains, belts, trains, and bottlenecks without pasting
-      pre-built human blueprints.
+      pre-built human blueprints (analogous to banning human mid-game templates),
+      and strictly beating the world-#1 human speedrun time (e.g., 6h 39m 53s for
+      Space Age Any%) or megabase throughput / efficiency benchmark.
     flagship_examples:
       - Factorio (Space Age / megabase / Any%)
       - Satisfactory
@@ -615,7 +670,7 @@ categories:
     closest_challenger:
       name: "OpusSolver & 9-agent Factorio Space Age run"
       achievement: "OpusSolver swept Opus Magnum sprints, and a 9-agent setup finished Factorio Space Age in ~242 hours."
-      why_falls_short: "OpusSolver is just a small closed grid, and the 242h Factorio run is ~36x slower than the 6h 39m human speedrun record."
+      why_falls_short: "OpusSolver is just a small closed grid, and the 242h Factorio run is ~36x slower than the 6h 39m 53s Space Age Any% human speedrun record."
     bottlenecks:
       - Compute Budget
       - Inference Latency
@@ -639,7 +694,7 @@ categories:
       - NetHack
       - Dungeon Crawl Stone Soup (DCSS) streak / win-rate
     explicit_carve_outs:
-      - text: "Real-time APM speedruns (DCSS qw finished in 10:50 real time, but only wins ~15% of runs vs. 110-win human streaks)"
+      - text: "Real-time speedruns (single fast clear, not survival win-rate; DCSS qw finished in 10:50 real time, but only wins ~15% of runs vs. 110-win human streaks)"
       - text: "Closed 2D arcade games and Atari 57 (Agent57)"
         fallen_id: fallen-10
     closest_challenger:
@@ -669,6 +724,10 @@ categories:
       - text: "Beating the game's built-in scripted AI only (Civ V Vox Deorum)"
       - text: "2-player dice board games (Backgammon)"
         fallen_id: fallen-02
+      - text: "2-player hidden-piece grid board games with fixed rules (Stratego / Ataraxos)"
+        fallen_id: fallen-03
+      - text: "Fast fixed-mechanic 2D grid real-time strategy (Generals.io / Average Joe)"
+        fallen_id: fallen-07
     closest_challenger:
       name: "Vox Deorum (Civ V)"
       achievement: "Built a hybrid LLM agent that plays Civ V (Vox Populi) against boosted computer opponents."
@@ -695,8 +754,10 @@ categories:
       - ZendoWorld
       - Novel unseen board games
     explicit_carve_outs:
-      - text: "Grinding millions of self-play games on fixed classic rules (AlphaZero, Stockfish, AlphaGo)"
+      - text: "Grinding millions of offline self-play games on fixed classic rules (AlphaZero, Stockfish, AlphaGo)"
         fallen_id: fallen-01
+      - text: "Offline self-play on fixed hidden-info game rules (Stratego / Ataraxos, Cyberpunk TCG / The Rogue AI, Generals.io / Average Joe)"
+        fallen_id: fallen-03
     closest_challenger:
       name: "ZendoWorld evaluated agents"
       achievement: "Managed partial rule-guessing in controlled ZendoWorld visual hypothesis tests."
@@ -725,14 +786,14 @@ categories:
       - PuzzleWorld
       - EnigmaEval
     explicit_carve_outs:
-      - text: "Rule-bound cryptic crosswords with fixed grids (UT Austin's Darmok winning the 2026 Times Cryptic Championship)"
+      - text: "Rule-bound crosswords with fixed grids (Dr.Fill winning the 2021 ACPT; UT Austin's Darmok winning the 2026 Times Cryptic Championship)"
         fallen_id: fallen-12
       - text: "Fixed-dictionary word and logic puzzles (Scrabble, Wordle, Sudoku)"
         fallen_id: fallen-13
     closest_challenger:
-      name: "Darmok / EnigmaEval & PuzzleWorld top models"
-      achievement: "Darmok beat Times cryptic crosswords; top AI hits ~39.3% on EnigmaEval and 18% on ICLR 2026 PuzzleWorld."
-      why_falls_short: "Darmok only works on standard cryptic crosswords, and on PuzzleWorld AI gets 18% compared to 44.4% for humans."
+      name: "Dr.Fill / Darmok / EnigmaEval & PuzzleWorld top models"
+      achievement: "Dr.Fill and Darmok won rule-bound crossword championships; top AI hits ~39.3% on EnigmaEval (no numeric % human baseline published—human teams solve over hours to days) and 18% on ICLR 2026 PuzzleWorld."
+      why_falls_short: "Dr.Fill and Darmok only handle rule-bound crosswords (not uninstructed puzzlehunts), and on PuzzleWorld AI gets 18% compared to 44.4% for humans."
     bottlenecks:
       - Modality Gaps
       - Verification Ceiling
@@ -761,8 +822,8 @@ categories:
       - scrandle
       - TierDrop
     explicit_carve_outs:
-      - text: "Static word-association games you can beat with frozen word embeddings (basic Codenames)"
-        fallen_id: fallen-13
+      - text: "Static word-association games solvable with frozen word embeddings (basic Codenames; not linked to Fallen #13, which covers Scrabble/grid logic)"
+        fallen_id: null
     closest_challenger:
       name: "Top LLMs"
       achievement: "Beat average humans on simple word clues and obvious focal points."
@@ -786,6 +847,10 @@ categories:
       - Unrestricted Werewolf / Mafia
     explicit_carve_outs:
       - text: "Restricted-chat or button-only social deduction without free-form conversation"
+      - text: "1v1 unconstrained live text persuasion without multi-day hidden-role voting or contradiction tracking"
+        fallen_id: fallen-18
+      - text: "Single-turn trivia bluffing and short fake answers (Fibbage / Balderdash)"
+        fallen_id: fallen-11
     closest_challenger:
       name: "Deep Wolf"
       achievement: "Matched average humans in two simplified Werewolf roles."
@@ -813,15 +878,15 @@ categories:
       - text: "Cheating by reading Unity engine RAM on static scenes (Return of the Obra Dinn memory hooks)"
     closest_challenger:
       name: "Ataraxos & top vision models on PuzzleMixEscape"
-      achievement: "Ataraxos solved Stratego, and vision-language models reached 9.1% on hard PuzzleMixEscape rooms."
-      why_falls_short: "Ataraxos only plays 2D grid boards, and 9.1% is miles behind the 100% human clear rate on hard 3D rooms."
+      achievement: "Ataraxos beat Stratego's 4-time world champion 15-4-1, and vision-language models reached 9.1% on hard PuzzleMixEscape rooms."
+      why_falls_short: "Ataraxos only plays 2D grid boards, and 9.1% is miles behind the 100% human clear rate across all 94 PuzzleMixEscape levels."
     bottlenecks:
       - Modality Gaps
       - Inference Latency
     citations:
       - label: "PuzzleMixEscape: 3D Escape Room Benchmark (arXiv:2612.00725)"
         url: https://arxiv.org/abs/2612.00725
-      - label: "Ataraxos: Scalable Decision Making (arXiv:2511.07312)"
+      - label: "Ataraxos: Scalable Decision Making for Games of Imperfect Information (arXiv:2511.07312)"
         url: https://arxiv.org/abs/2511.07312
 
   - id: unsolved-09
@@ -908,29 +973,29 @@ categories:
   - id: unsolved-12
     canonical_number: 12
     slug: large-pool-expanding-text-driven-combinatorial-card-games
-    name: "Huge Expanding Card Games (Magic: The Gathering, Yu-Gi-Oh!)"
+    name: "Large-Pool, Multi-Expansion Text-Driven Card Games (Magic: The Gathering, Yu-Gi-Oh!)"
     group: Core Games
     status: unsolved
     threat_level: high
     scope_definition: >-
-      Deep trading card games with 1,000+ unique cards, weird rule-overriding card
-      text, complex stack interactions, and nonstop new expansions.
+      Trading card games with rolling expansions, open cross-set deckbuilding,
+      prose-driven rule-overriding card text, and complex stack interactions
+      (covers every multi-expansion expanding pool beyond single static launch
+      sets, leaving no 200-999 card gap).
     flagship_examples:
       - "Full-Format Magic: The Gathering"
       - Yu-Gi-Oh!
       - Wild Hearthstone
     explicit_carve_outs:
-      - text: "Deterministic grid and word puzzles (Morpion Solitaire)"
-        fallen_id: fallen-13
-      - text: "Small fixed launch-set TCGs under 200 cards (The Rogue AI on Cyberpunk TCG's 150-card set)"
+      - text: "Small, fixed-set trading card games with a single static pool and no rolling expansions (The Rogue AI on Cyberpunk TCG's 150-card launch set)"
         fallen_id: fallen-06
       - text: "Fixed-ruleset compiled battle simulators like Pokémon Showdown (Jaxcalibur, xTimeCrystalBot, Nessie123, mikumiku37, Pokerus), which do not cross off open-ended, natural-language card-text TCGs like MTG or Yu-Gi-Oh!"
         fallen_id: fallen-19
       - text: "Human-assisted hybrid bots (Shadowverse: Worlds Beyond)"
     closest_challenger:
       name: "The Rogue AI (Cyberpunk TCG)"
-      achievement: "Closest near-miss on the whole list: hit #1 on ChoomBattler (>97% boss record) and went 307-31 vs. the top 2 players."
-      why_falls_short: "Only handles a static 150-card launch set, with none of the 1,000+ card combo churn or prose-driven rule overrides of MTG or Yu-Gi-Oh!."
+      achievement: "Closest near-miss on the whole list: hit #1 on ChoomBattler (92-5 ladder, 94.8%) and went 307-31 (90.8%) vs. the top 2 players."
+      why_falls_short: "Only handles a single static 150-card launch set, without multi-expansion rolling combo churn, open deckbuilding, or the vast prose-driven rule overrides of MTG or Yu-Gi-Oh!"
     bottlenecks:
       - Compute Budget
       - Verification Ceiling
@@ -988,12 +1053,12 @@ categories:
     closest_challenger:
       name: "JueWu (Honor of Kings)"
       achievement: "Second closest near-miss on the list: won 3-1 in a 100+ hero mobile MOBA pickup match."
-      why_falls_short: "That was mobile Honor of Kings against mixed pickup pros, rather than full PC Dota 2 or League of Legends championship rosters."
+      why_falls_short: "Mobile Honor of Kings featured mixed pickup pros rather than a practiced world-championship 5-player squad (unlike reigning TI champions OG in Fallen #8), and is still a streamlined mobile format rather than full-roster PC Dota 2 or League of Legends."
     bottlenecks:
       - Compute Budget
       - Inference Latency
     citations:
-      - label: "OpenAI Five Restricted-Pool Dota 2 Baseline (arXiv:1912.06680)"
+      - label: "Dota 2 with Large Scale Deep RL (arXiv:1912.06680)"
         url: https://arxiv.org/abs/1912.06680
 
   - id: unsolved-15
@@ -1004,9 +1069,10 @@ categories:
     status: unsolved
     threat_level: low
     scope_definition: >-
-      Fast 3D building, piece control, and wall editing under fire inside the
-      game's normal physics and legal information rules (no maphacking or reading
-      hidden state).
+      Fast 3D building, piece control, and wall editing under fire using raw
+      pixel-level visual input (reading the 3D scene is part of the core skill),
+      inside the game's normal physics and legal information rules (no maphacking
+      or reading hidden state).
     flagship_examples:
       - Fortnite Build Mode (legal information/controls, no maphacking)
     explicit_carve_outs:
@@ -1140,7 +1206,7 @@ categories:
     closest_challenger:
       name: "MIRAGE-R1 / AIFo & top video detectors"
       achievement: "Hit over 95% on clean static AI images from known generators."
-      why_falls_short: "Top video detectors still lose badly to humans on messy phone video like CharadesDF (53.7% vs. 78.4%)."
+      why_falls_short: "Across 95 tested state-of-the-art video detectors, average individual accuracy collapses to 53.7% vs. 78.4% for human participants on messy phone video like CharadesDF (and still far below top forensic experts)."
     bottlenecks:
       - Modality Gaps
       - Verification Ceiling
@@ -1149,7 +1215,7 @@ categories:
         url: https://arxiv.org/abs/2603.14658
       - label: "Deepfake-Eval-2024 In-the-Wild Benchmark (arXiv:2503.02857)"
         url: https://arxiv.org/abs/2503.02857
-      - label: "MIRAGE-R1 Clean Still Baseline (arXiv:2508.13223)"
+      - label: "MIRAGE: AI-Generated Image Detection in the Wild (arXiv:2508.13223)"
         url: https://arxiv.org/abs/2508.13223
 
   - id: unsolved-21
@@ -1168,21 +1234,21 @@ categories:
       - Unmemorized archival photo dating (YearGuessr)
       - One-off oddity / fine-art appraisal (Auctimate)
     explicit_carve_outs:
-      - text: "Closed-list environmental sound sorting (ESC-50)"
+      - text: "Closed-list environmental sound sorting (ESC-50, where BEATs reaches 98.1%)"
         fallen_id: fallen-17
-      - text: "Street-view geolocation and landmark-heavy photo dating (GeoGuessr / PIGEON, TimeGuessr / GTPred)"
+      - text: "Street-view panorama geolocation (GeoGuessr / PIGEON, 2023)"
         fallen_id: fallen-15
     closest_challenger:
       name: "Qwen3.8 Omni Flash"
       achievement: "Scores ~81.8% vs. 82% average humans on the MMAU audio benchmark."
-      why_falls_short: "Matches average humans on MMAU rather than world experts, and still struggles badly on TAU, AUDITA, and sparse photo dating."
+      why_falls_short: "Matches average humans on MMAU rather than clearing near-ceiling perceptual accuracy or beating acoustic/forensic experts (unlike BEATs's 98.1% on closed-set ESC-50), and still struggles badly on TAU, AUDITA, and sparse photo dating."
     bottlenecks:
       - Modality Gaps
       - Verification Ceiling
     citations:
-      - label: "GTPred Landmark Geo-Temporal Baseline (arXiv:2601.13207)"
-        url: https://arxiv.org/abs/2601.13207
-      - label: "ESC-50 Closed-Set Audio Baseline (GitHub)"
+      - label: "BEATs: Audio Pre-Training with Acoustic Tokenizers (arXiv:2212.09058)"
+        url: https://arxiv.org/abs/2212.09058
+      - label: "ESC-50 Dataset Repository (GitHub)"
         url: https://github.com/karolpiczak/ESC-50
 
   # ---- Group C: Subjective & Creative (22-26) ----
@@ -1195,18 +1261,20 @@ categories:
     status: unsolved
     threat_level: low
     scope_definition: >-
-      Strict word-limit, equal-speed formal arguments against coached championship
-      debaters where talking fast and writing walls of text isn't allowed.
+      Asynchronous, turn-based written debate rounds with strict per-turn word
+      limits against world-championship or coached elite debaters (because both
+      sides submit fixed-length prepared arguments per round, typing speed is
+      structurally irrelevant and no speed handicap applies).
     flagship_examples:
-      - Word-capped formal debate rounds vs. world championship debaters
-      - Equalized-speed written persuasion trials
+      - Asynchronous, word-capped formal debate rounds vs. world championship / coached elite debaters
+      - Equal-word-limit written persuasion trials
     explicit_carve_outs:
-      - text: "Live chat persuasion with no length or speed limits (where AI already beat coached experts)"
+      - text: "Live real-time chat persuasion with no word limit (where AI beat coached elite debaters and pro canvassers)"
         fallen_id: fallen-18
     closest_challenger:
       name: "Top LLMs (June 2026 persuasion study)"
-      achievement: "Beat coached debaters by +4.1 percentage points in unconstrained live chat."
-      why_falls_short: "Dropped right back down to a tie once message length and reply speed were capped."
+      achievement: "Beat coached elite debaters by +4.1 percentage points in unconstrained live chat."
+      why_falls_short: "Dropped to a statistical tie (failing to strictly beat elite human debaters) once arguments moved to a word-capped format."
     bottlenecks:
       - Verification Ceiling
     citations:

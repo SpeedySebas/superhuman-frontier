@@ -17,8 +17,8 @@ Nothing has been posted externally. Skim `launch-kit/REVIEW_NOTES.md` first, the
 ## Launch Order (~15 Minutes)
 
 ### Minute 0-2: Quick Sanity Check
-- [ ] Read [`launch-kit/REVIEW_NOTES.md`](REVIEW_NOTES.md) (especially the `[VERIFY HANDLE]` notes in `x-thread.md`).
-- [ ] Open `https://speedysebas.github.io/superhuman-frontier/` and sanity-check dark/light mode, the 46-tile map, tabs, and mobile width.
+- [ ] Read [`launch-kit/REVIEW_NOTES.md`](REVIEW_NOTES.md) (especially the `[VERIFY HANDLE]` notes in `x-thread.md` and the `choombattler.com` / `fallen-11` caveats).
+- [ ] Open `https://speedysebas.github.io/superhuman-frontier/` and sanity-check dark/light mode, the 46-tile map (19 Fallen / 27 Still Human), tabs, and mobile width.
 
 ### Minute 2-5: LessWrong
 - [ ] Go to `https://www.lesswrong.com/newPost`.
@@ -32,7 +32,7 @@ Nothing has been posted externally. Skim `launch-kit/REVIEW_NOTES.md` first, the
 - [ ] Post the prepared first comment right after submitting.
 
 ### Minute 8-11: Reddit
-- [ ] `r/LocalLLaMA`: post from [`launch-kit/reddit-localllama.md`](reddit-localllama.md) (Shapez 2, DCSS, War in the East 2, PuzzleWorld).
+- [ ] `r/LocalLLaMA`: post from [`launch-kit/reddit-localllama.md`](reddit-localllama.md) (Shapez 2, DCSS, War in the East 2, PuzzleWorld, #27 Claude Conjectures).
 - [ ] `r/reinforcementlearning`: post from [`launch-kit/reddit-rl.md`](reddit-rl.md) (Tier 3 ladder stats, Ataraxos, Average Joe, The Rogue AI, Pokémon Showdown bots, #12, #14).
 - [ ] `r/singularity`: upload `launch-kit/scoreboard-graphic.png` as an image post and paste [`launch-kit/reddit-singularity.md`](reddit-singularity.md) in the caption or top comment.
 

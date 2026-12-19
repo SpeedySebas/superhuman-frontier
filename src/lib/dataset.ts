@@ -116,14 +116,14 @@ export const PROOF_TIER_META: Record<
     label: 'Tier 2: Solved the math',
     tierNumber: 'Tier 2',
     description:
-      'Formally solved or proven close enough to optimal play that its mistakes stay below human error rates.'
+      'Formally solved or proven close enough to optimal play that its mistakes stay strictly below human error rates.'
   },
   statistical_extrapolation: {
     short: 'Stats (>95%)',
     label: 'Tier 3: Overwhelming ladder/study stats',
     tierNumber: 'Tier 3',
     description:
-      'Sustained #1 ranked ladder dominance or controlled study stats proving >95% odds of matching world #1.'
+      'Sustained #1 ranked ladder dominance, controlled studies, or near-ceiling perceptual benchmarks proving >95% odds of strictly exceeding world #1 (or the human perceptual ceiling).'
   }
 };
 

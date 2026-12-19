@@ -63,20 +63,6 @@ for (const cat of categories) {
       errors.push(`Duplicate unsolved canonical_number: ${cat.canonical_number}`);
     }
     unsolvedNumbers.add(cat.canonical_number);
-
-    if (
-      (cat.canonical_number === 12 || cat.canonical_number === 14) &&
-      cat.threat_level !== 'high'
-    ) {
-      errors.push(`${cat.id}: canonical #${cat.canonical_number} must have threat_level "high"`);
-    }
-    if (
-      cat.canonical_number !== 12 &&
-      cat.canonical_number !== 14 &&
-      cat.threat_level === 'high'
-    ) {
-      errors.push(`${cat.id}: only canonical #12 and #14 should have threat_level "high"`);
-    }
   } else if (cat.status === 'contested') {
     contestedCount += 1;
   }

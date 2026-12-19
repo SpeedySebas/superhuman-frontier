@@ -94,7 +94,8 @@
           "decisive_year": {
             "type": "integer",
             "minimum": 1990,
-            "maximum": 2030
+            "maximum": 2030,
+            "description": "End year of the milestone window (the year the final verified sub-domain in the bundle cleared the superhuman bar)."
           },
           "flagship_agent": {
             "type": "string",

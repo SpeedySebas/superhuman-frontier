@@ -12,7 +12,7 @@ body:
     id: category_id
     attributes:
       label: Category ID & Name
-      description: "e.g., unsolved-12 - Huge Expanding Card Games (Magic: The Gathering, Yu-Gi-Oh!)"
+      description: "e.g., unsolved-12 - Large-Pool, Multi-Expansion Text-Driven Card Games (Magic: The Gathering, Yu-Gi-Oh!)"
       placeholder: "unsolved-XX"
     validations:
       required: true
@@ -44,7 +44,7 @@ body:
     id: anti_loophole
     attributes:
       label: Fair-Play & Scope Check
-      description: "Explain why this matches what's in scope and doesn't rely on a carve-out or breaking the game's information rules (RAM reading, packet sniffing, or maphacking). No APM or reaction-time cap applies."
+      description: "Explain why this matches what's in scope, satisfies full autonomy and legal information/perceptual-input rules (no RAM reading, packet sniffing, or maphacking), and doesn't rely on a carve-out. No artificial APM or reaction-time cap applies."
     validations:
       required: true
   - type: checkboxes
@@ -52,7 +52,7 @@ body:
     attributes:
       label: Quick Check
       options:
-        - label: "Reliably ties or beats the single best human on earth (not average players)."
+        - label: "Reliably beats (strictly exceeds) the single best human on Earth (not average players or a fluke upset)."
           required: true
         - label: "Primary source links are public and anyone can verify them."
           required: true

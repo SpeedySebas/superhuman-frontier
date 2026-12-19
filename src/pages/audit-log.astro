@@ -13,7 +13,7 @@ const homeHref = withBase(base, '/');
 const stressTests = [
   {
     agent: 'Ataraxos',
-    domain: 'Stratego (Nature, Sept/Oct 2026)',
+    domain: 'Stratego (Nov 2025 preprint; Nature, Sept/Oct 2026)',
     verdict: 'Moved Hidden-Piece Grid Games to Fallen #03',
     fallenTarget: '#fallen-03',
     preserved: '3D Detective Games & Escape Rooms (#08)',
@@ -29,37 +29,47 @@ const stressTests = [
     preserved: 'Adapting Fast to Unseen Human Levels (#13)',
     unsolvedTarget: '#unsolved-13',
     lesson:
-      'Winning 81.5% across 1,000 public ladder games (and 27-12 vs. #1 human) cleared Tier 3 stats, forcing us to split procedural grid maps from blind human-built levels like Trackmania COTD.'
+      'Winning 81.5% across 1,000 public ladder games (and 27-12 vs. #1 human) under normal fog-of-war and server move/tick rules cleared Tier 3 stats, forcing us to split procedural grid maps from blind human-built levels like Trackmania COTD.'
   },
   {
     agent: 'The Rogue AI',
     domain: 'Cyberpunk TCG Launch Set (Dec 2026)',
-    verdict: 'Moved Small-Set Trading Card Games (<200 Cards) to Fallen #06',
+    verdict: 'Moved Small, Fixed-Set Trading Card Games to Fallen #06',
     fallenTarget: '#fallen-06',
-    preserved: 'Huge Expanding Card Games (#12, close call)',
+    preserved: 'Large-Pool, Multi-Expansion Card Games (#12, close call)',
     unsolvedTarget: '#unsolved-12',
     lesson:
-      'Going 307-31 against the top two ChoomBattler players via the normal API proved RL beats small launch sets, and immediately put 1,000+ card games like MTG and Yu-Gi-Oh! on high watch.'
+      'Going 92-5 (94.8%) on ladder and 307-31 (90.8%) against the top two ChoomBattler players via the visible-state API proved RL beats static single-set pools, and immediately put rolling multi-expansion TCGs like MTG and Yu-Gi-Oh! on high watch.'
   },
   {
     agent: 'Darmok',
-    domain: 'Times Cryptic Championship (Nov 2026)',
+    domain: 'Times Cryptic Championship (Oct/Nov 2026)',
     verdict: 'Moved Standard & Cryptic Crosswords to Fallen #12',
     fallenTarget: '#fallen-12',
     preserved: 'Uninstructed Puzzlehunts (#05)',
     unsolvedTarget: '#unsolved-05',
     lesson:
-      'Finishing the 2026 Times final error-free faster than 14-time champ Mark Goodliffe settled rule-bound cryptics, while PuzzleWorld (18% AI vs. 44.4% human) showed open puzzlehunts stay unbeaten.'
+      'Solving the 30-clue 2026 Times final in 6m 52s error-free (3m 13s faster than champion Liam Hughes; solving a clue that tripped up 14-time champ Mark Goodliffe) settled rule-bound cryptics, while PuzzleWorld (18% AI vs. 44.4% human) showed open puzzlehunts stay unbeaten.'
+  },
+  {
+    agent: 'Top LLMs (arXiv:2606.16475)',
+    domain: 'Live Text Persuasion Study (June 2026)',
+    verdict: 'Moved Live Chat Persuasion (No Word Limit) to Fallen #18',
+    fallenTarget: '#fallen-18',
+    preserved: 'Word-Capped Formal Debate (#22)',
+    unsolvedTarget: '#unsolved-22',
+    lesson:
+      'Out-persuading coached elite debaters (+4.1 pp) and pro canvassers (+10.8 pp) in unconstrained live chat cleared Fallen #18, while the distinct asynchronous, word-capped written format (#22) stayed open after AI dropped back to a statistical tie (failing to strictly beat elites).'
   },
   {
     agent: 'Jaxcalibur / Nessie123 / Pokerus',
     domain: 'Pokémon Showdown Ladders (Aug-Nov 2026)',
     verdict: 'Added Simultaneous-Move Hidden-Set Battlers as Fallen #19',
     fallenTarget: '#fallen-19',
-    preserved: 'Huge Expanding Card Games (#12, close call)',
+    preserved: 'Large-Pool, Multi-Expansion Card Games (#12, close call)',
     unsolvedTarget: '#unsolved-12',
     lesson:
-      'Hobbyist self-play RL + search bots topped Randbats, VGC Reg M-C (Bo3/Bo1), and Gen 9 OU fairly (though VGC bots used curated pastes and Pokerus has not ablated teambuilding vs. play), without touching prose-driven 1,000+ card TCGs.'
+      'Hobbyist self-play RL + search bots topped Randbats, VGC Reg M-C (Bo3/Bo1), and Gen 9 OU fairly (though VGC bots used curated pastes and Pokerus has not ablated teambuilding vs. play), without touching prose-driven multi-expansion TCGs.'
   },
   {
     agent: 'Claude Conjectures',

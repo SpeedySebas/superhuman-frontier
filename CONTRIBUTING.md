@@ -8,8 +8,8 @@ Everything on the scoreboard lives in [`data/categories.yaml`](data/categories.y
 
 Before opening an issue or PR, check [`METHODOLOGY.md`](METHODOLOGY.md) for the four basics:
 
-1. Did the bot reliably tie or beat the single best human on earth, rather than average players or one lucky upset?
-2. Did it respect the game's information rules (no reading hidden opponent cards, fog-of-war positions, or unseen state out of RAM or network packets)? No artificial APM or reaction-time cap applies.
+1. Did the bot reliably beat (strictly exceed) the single best human on Earth (rather than average players or a cherry-picked fluke upset contradicting a losing record)?
+2. Did it satisfy our two core fair-play rules: full runtime autonomy and legal information access (no reading hidden opponent cards, fog-of-war positions, or unseen state out of RAM or network packets), plus raw pixel/audio input where reading the scene is the core skill? No artificial APM or reaction-time cap applies.
 3. Does the proof meet Tier 1 (head-to-head match), Tier 2 (math solve), or Tier 3 (>95% statistical ladder/study evidence)?
 4. Does it actually match the category's real scope instead of falling into one of the carve-outs?
 
@@ -21,7 +21,7 @@ Did a new bot just put up a big near-miss on an open category (say, jumping on P
 
 ### 3. Dispute a Verdict or Carve-Out
 
-Think one of the 19 **fallen** calls relied on a loophole, cherry-picked its stats, or overclaimed its scope? Or think a carve-out is unfairly protecting one of the 27 open categories? Open a **Dispute a Verdict** issue or propose splitting the category, like we did between small launch-set TCGs and 1,000+ card expanding TCGs.
+Think one of the 19 **fallen** calls relied on a loophole, cherry-picked its stats, or overclaimed its scope? Or think a carve-out is unfairly protecting one of the 27 open categories? Open a **Dispute a Verdict** issue or propose splitting the category, like we did between small fixed-set TCGs (single static pool) and large-pool, multi-expansion text-driven TCGs.
 
 ### 4. Pitch a Missing Category
 

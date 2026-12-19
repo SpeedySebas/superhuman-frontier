@@ -43,29 +43,32 @@ const fallenChrono = [...fallenList].sort(
   (a, b) => a.decisive_year - b.decisive_year || a.canonical_number - b.canonical_number
 );
 
+const asOfYear = Number(dataset.as_of.slice(0, 4)) || 2026;
+const spanYears = asOfYear - 1994;
+
 const eras = [
   {
     id: 'early',
     badge: '1994-2014',
     title: 'Early rollout engines',
     subtitle:
-      'Backgammon equity bots (TD-Gammon, GNU Backgammon, eXtreme Gammon) beating human grandmaster error rates. Checkers, Chess, and Jeopardy! started here too before their multi-game categories finished later.',
+      "Backgammon's equity bots (TD-Gammon, GNU Backgammon, eXtreme Gammon) beating human grandmaster error rates. Earlier milestones like Checkers, Chess, Othello, Jeopardy!, and Scrabble started here inside multi-game bundles that finished later.",
     items: fallenChrono.filter((c) => c.decisive_year <= 2014)
   },
   {
     id: 'deep-rl',
     badge: '2015-2020',
-    title: 'Board classics, poker, Atari 57, and 17-hero Dota 2',
+    title: 'Board classics, poker, and 17-hero Dota 2',
     subtitle:
-      'AlphaGo and AlphaZero finish the classic board games, poker solvers beat top pros, OpenAI Five beats OG with a 17-hero cap, and Agent57 clears Atari 57.',
+      'AlphaGo, AlphaZero, and Elmo finish the classic board games bundle (2017), poker solvers beat top pros (2019), and OpenAI Five sweeps OG with a 17-hero pool plus 99.4% public Arena play (2019).',
     items: fallenChrono.filter((c) => c.decisive_year >= 2015 && c.decisive_year <= 2020)
   },
   {
     id: 'multimodal',
     badge: '2021-2025',
-    title: 'Racing, drones, Bridge declarer play, puzzles, and sound',
+    title: 'Racing, drones, Bridge, Atari records, puzzles, GeoGuessr, and sound',
     subtitle:
-      'GT Sophy and Swift drone racing, NooK Bridge card play, Scrabble/Morpion Solitaire solvers, LLM trivia distractors, and ESC-50 audio classifiers.',
+      'NooK Bridge duplicate play (2022), GT Sophy & Swift drones (2022-2023), Go-Explore & LBC Atari world records (2020-2023), PIGEON GeoGuessr (2023), OpusSolver (2024), Scrabble/grid solvers (2002-2024), BEATs ESC-50 (2021-2024), and Jeopardy!/trivia (2011-2025).',
     items: fallenChrono.filter((c) => c.decisive_year >= 2021 && c.decisive_year <= 2025)
   },
   {
@@ -73,7 +76,7 @@ const eras = [
     badge: '2026',
     title: 'The 2026 pile-up',
     subtitle:
-      'Nine categories hit or finished in 2026: Stratego (Ataraxos), Generals.io (Average Joe), Times Cryptics (Darmok), Cyberpunk TCG (The Rogue AI), Pokémon Showdown (Jaxcalibur, xTimeCrystalBot, Nessie123, mikumiku37, Pokerus), OpenTTD/Opus Magnum sprints, GeoGuessr/GTPred, clean AI image detectors, and live chat persuasion.',
+      'Verified 2026 milestones: Stratego (Ataraxos), static-pool Cyberpunk TCG (The Rogue AI), Generals.io (Average Joe), Times Cryptics (Darmok), clean AI image detectors (MIRAGE-R1 / AIFo), live chat persuasion (arXiv:2606.16475), and Pokémon Showdown ladders (Jaxcalibur, xTimeCrystalBot, Nessie123, mikumiku37, Pokerus).',
     items: fallenChrono.filter((c) => c.decisive_year >= 2026)
   }
 ];
@@ -115,9 +118,9 @@ const tierShortMap: Record<string, string> = {
           </h1>
 
           <p class="mt-4 max-w-xl text-sm leading-relaxed sm:text-base" style="color: var(--text-muted);">
-            Where autonomous AI actually beats the single best human on Earth, and where top humans still win.
-            No average-human benchmarks, no memory-reading cheats, and clear carve-outs wherever a narrow win
-            next door doesn't generalize.
+            Where autonomous AI reliably beats (strictly exceeds) the single best human on Earth—or exceeds the
+            human perceptual ceiling where no world championship exists—and where top humans still win. No hidden-info
+            cheats, full runtime autonomy, and clear carve-outs wherever a narrow win next door doesn't generalize.
           </p>
 
           <div class="mt-6 flex flex-wrap items-center gap-4">
@@ -864,11 +867,12 @@ const tierShortMap: Record<string, string> = {
     <div id="panel-timeline" class="mt-6 hidden" role="tabpanel">
       <div class="border-b pb-6" style="border-color: var(--border);">
         <h2 class="font-display text-2xl font-semibold tracking-tight">
-          Thirty-Two Years of Falling Dominoes
+          {spanYears} Years of Falling Dominoes
         </h2>
         <p class="mt-1.5 max-w-2xl text-sm" style="color: var(--text-muted);">
-          Only Backgammon finished completely before 2015. Then came deep RL (4 categories), then 2021-2025 (5 categories),
-          and then nine categories landed or wrapped up in 2026 alone.
+          Only Backgammon's standalone category finished before 2015 (earlier milestones like Checkers, Chess, Othello,
+          Jeopardy!, and Scrabble live inside multi-game categories that wrapped up later). Then came {eras[1].items.length} categories in 2015-2020, {eras[2].items.length} in 2021-2025,
+          and {eras[3].items.length} verified milestones in 2026 alone.
         </p>
 
         <!-- Visual era pace bars (Pudding.cool style inline bar chart) -->
