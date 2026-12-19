@@ -25,7 +25,7 @@ Most AI capability lists break down in one of two ways. Either people declare a 
 
 So I tried keeping the rules simple in `data/categories.yaml` and `METHODOLOGY.md`.
 
-First, the bar is the single best human on earth, not average players or 99.9%. Any autonomous system counts (RL, LLMs, tree search, MILP/SAT solvers, or hybrids) as long as it plays fair without reading hidden state out of RAM or abusing superhuman clicking speed.
+First, the bar is the single best human on Earth, not average players or 99.9%. Any autonomous system counts (RL, LLMs, tree search, MILP/SAT solvers, or hybrids) with one hard rule: no breaking the game's information rules (no reading hidden opponent cards, fog-of-war enemy positions, or unseen state out of RAM or network packets). No artificial APM or reaction-time cap applies; if a bot plays inside the game's actual physics and legal information and still beats the best humans, even at 1ms reaction time, it counts.
 
 Second, a category only gets marked fallen if it clears one of three proof tiers:
 

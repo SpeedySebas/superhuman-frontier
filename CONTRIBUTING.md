@@ -9,7 +9,7 @@ Everything on the scoreboard lives in [`data/categories.yaml`](data/categories.y
 Before opening an issue or PR, check [`METHODOLOGY.md`](METHODOLOGY.md) for the four basics:
 
 1. Did the bot reliably tie or beat the single best human on earth, rather than average players or one lucky upset?
-2. Did it play under fair human observation and input rules (no RAM reading, packet sniffing, or insane click-rate loops)?
+2. Did it respect the game's information rules (no reading hidden opponent cards, fog-of-war positions, or unseen state out of RAM or network packets)? No artificial APM or reaction-time cap applies.
 3. Does the proof meet Tier 1 (head-to-head match), Tier 2 (math solve), or Tier 3 (>95% statistical ladder/study evidence)?
 4. Does it actually match the category's real scope instead of falling into one of the carve-outs?
 

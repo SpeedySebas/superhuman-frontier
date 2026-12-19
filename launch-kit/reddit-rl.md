@@ -22,7 +22,7 @@ I built a public scoreboard ([live site](https://speedysebas.github.io/superhuma
 
 Two design choices in `METHODOLOGY.md` might be useful for RL folks:
 
-1. Tier 3 statistical ladder proof (>95%). You don't need to organize a formal championship broadcast to mark a category fallen if you have overwhelming >95% statistical proof, like sustained #1 public ladder dominance under human vision and action-rate limits (which is how Average Joe and The Rogue AI qualified).
+1. Tier 3 statistical ladder proof (>95%). You don't need to organize a formal championship broadcast to mark a category fallen if you have overwhelming >95% statistical proof, like sustained #1 public ladder dominance under legal game information rules (no maphacking or RAM reading), which is how Average Joe and The Rogue AI qualified.
 2. Carve-outs linking solved neighbors so narrow wins don't steal credit for harder generalization walls:
    - Average Joe (Generals.io procedural grids) moved Fallen #7, leaving Unsolved #13 (Adapting Fast to Unseen Human Levels like Trackmania COTD, where Linesight still needs per-track offline RL).
    - The Rogue AI (150-card launch set) moved Fallen #6, putting Unsolved #12 (Huge 1,000+ Card Expanding TCGs like MTG and Yu-Gi-Oh!) on high watch.

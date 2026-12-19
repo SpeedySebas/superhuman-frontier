@@ -14,10 +14,11 @@ To move a category from **still human** to **fallen**, an AI has to reliably mat
 
 ### Does the Type of AI Matter?
 
-No. LLMs, reinforcement learning, tree search, SAT/MILP solvers, audio or vision classifiers, and messy multi-agent combos all count equally. The only catch is they have to play fair:
+No. LLMs, reinforcement learning, tree search, SAT/MILP solvers, audio or vision classifiers, and messy multi-agent combos all count equally.
 
-- No reading opponent cards, hidden positions, or enemy bone coordinates out of game RAM or network packets (like reading Unity memory in *Return of the Obra Dinn* or *Gorilla Tag*).
-- No superhuman clicking speed or wall-of-text spam in tasks where physical speed isn't supposed to be the game (like flooding a word-capped formal debate or brute-forcing clicks at 1,000 actions per second).
+There is one hard fair-play rule: no breaking the game's information rules. Reading hidden opponent cards, fog-of-war enemy positions, or unseen state out of game RAM or network packets (like reading Unity memory in *Return of the Obra Dinn* or *Gorilla Tag*) is a maphack, not playing the game.
+
+There is no artificial APM or reaction-time cap. If a bot stays inside the game's actual physics and legal information rules and beats the best humans on Earth, even at 1ms reaction time, it counts. (Category #22, Word-Capped Formal Debate, keeps its word limit only because equal-length text is literally what defines that category vs. unconstrained live chat in Fallen #18.)
 
 ### Does Accuracy Percentage Matter?
 

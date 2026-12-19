@@ -953,10 +953,11 @@ categories:
     status: unsolved
     threat_level: low
     scope_definition: >-
-      Fast 3D building, piece control, and wall editing under fire using normal
-      screen pixels and fair human reaction/input limits.
+      Fast 3D building, piece control, and wall editing under fire inside the
+      game's normal physics and legal information rules (no maphacking or reading
+      hidden state).
     flagship_examples:
-      - Fortnite Build Mode (latency-capped, pixels/fair controls)
+      - Fortnite Build Mode (legal information/controls, no maphacking)
     explicit_carve_outs:
       - text: "Clean voxel APIs without complex edit-coursing (Minecraft Bridge or Block UHC bots via Mineflayer)"
     closest_challenger:

@@ -29,7 +29,7 @@ To make the boundary concrete and easy to argue against, I put together the **Su
 
 ### 1. The rules: beating world #1 under three proof tiers
 
-The bar here is the single best human on earth, not average players, 99.9% of casuals, or one lucky upset. Any autonomous system counts (LLMs, RL, search, SAT/MILP solvers, classifiers, or hybrids), provided it plays under fair human rules: no reading hidden cards or enemy bone positions out of RAM, and no superhuman clicking speed or wall-of-text spam where physical throughput wasn't supposed to be the game.
+The bar here is the single best human on Earth, not average players, 99.9% of casuals, or one lucky upset. Any autonomous system counts (LLMs, RL, search, SAT/MILP solvers, classifiers, or hybrids), with one hard rule: no breaking the game's information rules (no reading hidden opponent cards, fog-of-war enemy positions, or unseen state out of RAM or network packets). No artificial APM or reaction-time cap applies; if a bot plays inside the game's physics and legal information rules and beats the best humans on Earth, even at 1ms reaction time, it wins.
 
 A category moves to **fallen** as soon as it meets any of three proof tiers:
 

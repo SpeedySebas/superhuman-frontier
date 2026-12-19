@@ -16,7 +16,7 @@ body:
       label: What's Wrong With It?
       options:
         - "Tier 3 stats don't actually clear world #1 human play"
-        - "Bot used an unfair speed, click-rate, or memory-reading loophole"
+        - "Bot broke information rules (maphack, RAM reading, or packet sniffing)"
         - "Category should be split (like Small-Set vs. Expanding TCGs)"
         - "A carve-out unfairly blocks a real win"
         - "Link or score number needs a fix"

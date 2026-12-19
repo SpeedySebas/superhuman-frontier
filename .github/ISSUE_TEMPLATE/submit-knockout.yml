@@ -44,7 +44,7 @@ body:
     id: anti_loophole
     attributes:
       label: Fair-Play & Scope Check
-      description: "Explain why this matches what's in scope and doesn't rely on a carve-out, RAM reading, packet sniffing, or superhuman clicking speed."
+      description: "Explain why this matches what's in scope and doesn't rely on a carve-out or breaking the game's information rules (RAM reading, packet sniffing, or maphacking). No APM or reaction-time cap applies."
     validations:
       required: true
   - type: checkboxes

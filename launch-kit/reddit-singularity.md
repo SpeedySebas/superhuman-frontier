@@ -39,4 +39,4 @@ After decades of slow wins like Chess (1997), Jeopardy! (2011), Go (2016), Poker
 - Sound & Media Forensics (2): Compressed deepfake video (CharadesDF, where top detectors lose 53.7% vs. 78.4% human) and weird sound riddles / unmarked old photos (YearGuessr, Odd Echo).
 - Writing, Art & Debate (5): Word-capped formal debate, full-length original novels, top-tier comedy and satire (New Yorker captions), original songwriting, and inventing original fine art styles.
 
-Every single item requires beating the single best human on earth under fair rules (no RAM reading or click-speed cheats) and has a one-click link to challenge our call if you think we got it wrong.
+Every single item requires beating the single best human on Earth without breaking information rules (no maphacking or reading hidden state from RAM/packets) and has a one-click link to challenge our call if you think we got it wrong.
