@@ -80,9 +80,9 @@ const bottlenecksList = [
 ] as const;
 
 const tierShortMap: Record<string, string> = {
-  direct_h2h: 'head-to-head',
-  mathematical_proof: 'math solve',
-  statistical_extrapolation: 'stats >95%'
+  direct_h2h: 'Head-to-head',
+  mathematical_proof: 'Math solve',
+  statistical_extrapolation: 'Stats >95%'
 };
 ---
 
@@ -93,18 +93,18 @@ const tierShortMap: Record<string, string> = {
       <div class="grid gap-8 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-10">
         <!-- Left: Voice & Intro -->
         <div>
-          <div class="font-mono-num text-xs lowercase" style="color: var(--text-subtle);">
-            snapshot: dec 17, 2026 · 44 categories tracked
+          <div class="font-mono-num text-xs" style="color: var(--text-subtle);">
+            Snapshot: Dec 17, 2026 · 44 categories tracked
           </div>
 
           <h1 class="font-display mt-3 text-4xl font-semibold leading-[1.06] tracking-tight sm:text-5xl">
-            <span style="color: var(--fallen);">{fallenList.length} fallen.</span>
+            <span style="color: var(--fallen);">{fallenList.length} Fallen.</span>
             <br />
-            <span style="color: var(--unsolved);">{unsolvedList.length} still human.</span>
+            <span style="color: var(--unsolved);">{unsolvedList.length} Still Human.</span>
           </h1>
 
           <p class="mt-4 max-w-xl text-sm leading-relaxed sm:text-base" style="color: var(--text-muted);">
-            Where autonomous AI actually beats the single best human on earth, and where top humans still win.
+            Where autonomous AI actually beats the single best human on Earth, and where top humans still win.
             No average-human benchmarks, no memory-reading cheats, and clear carve-outs wherever a narrow win
             next door doesn't generalize.
           </p>
@@ -114,24 +114,24 @@ const tierShortMap: Record<string, string> = {
               href={`${REPO_URL}/issues/new?template=submit-knockout.yml`}
               target="_blank"
               rel="noopener noreferrer"
-              class="ink-btn inline-flex items-center gap-1.5 rounded-sm px-4 py-2 text-sm font-semibold lowercase no-underline"
+              class="ink-btn inline-flex items-center gap-1.5 rounded-sm px-4 py-2 text-sm font-semibold no-underline"
               style="background-color: var(--unsolved); color: #ffffff;"
             >
-              prove us wrong -&gt;
+              Prove Us Wrong -&gt;
             </a>
             <a
               href={methodologyHref}
-              class="text-sm font-medium lowercase underline underline-offset-4"
+              class="text-sm font-medium underline underline-offset-4"
               style="color: var(--text);"
             >
-              how we judge it
+              How We Judge It
             </a>
             <a
               href={auditLogHref}
-              class="text-sm font-medium lowercase underline underline-offset-4"
+              class="text-sm font-medium underline underline-offset-4"
               style="color: var(--text-muted);"
             >
-              2026 audit notes
+              2026 Audit Notes
             </a>
           </div>
         </div>
@@ -142,21 +142,21 @@ const tierShortMap: Record<string, string> = {
           style="border: 1.5px solid var(--border-strong); background-color: var(--surface);"
         >
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3" style="border-bottom: 1px solid var(--border);">
-            <span class="font-mono-num text-xs font-semibold lowercase" style="color: var(--text);">
-              the 44-category map
+            <span class="font-mono-num text-xs font-semibold" style="color: var(--text);">
+              The 44-Category Map
             </span>
-            <div class="flex items-center gap-3 font-mono-num text-[11px] lowercase" style="color: var(--text-muted);">
+            <div class="flex items-center gap-3 font-mono-num text-[11px]" style="color: var(--text-muted);">
               <span class="inline-flex items-center gap-1">
                 <span class="inline-block h-2.5 w-2.5 rounded-[1px]" style="background-color: var(--fallen);" />
-                fallen
+                Fallen
               </span>
               <span class="inline-flex items-center gap-1">
                 <span class="inline-block h-2.5 w-2.5 rounded-[1px]" style="background-color: var(--unsolved);" />
-                still human
+                Still Human
               </span>
               <span class="inline-flex items-center gap-1">
                 <span class="inline-block h-2.5 w-2.5 rounded-[1px]" style="background-color: var(--threat);" />
-                close call
+                Close Call
               </span>
             </div>
           </div>
@@ -164,8 +164,8 @@ const tierShortMap: Record<string, string> = {
           <div class="mt-3.5 grid gap-4 sm:grid-cols-[0.82fr_1.18fr]">
             <!-- Fallen 18 tiles -->
             <div>
-              <div class="mb-2 font-mono-num text-[11px] font-semibold lowercase" style="color: var(--fallen);">
-                fallen ({fallenList.length})
+              <div class="mb-2 font-mono-num text-[11px] font-semibold" style="color: var(--fallen);">
+                Fallen ({fallenList.length})
               </div>
               <div class="grid grid-cols-6 gap-1.5">
                 {fallenList.map((cat) => (
@@ -190,8 +190,8 @@ const tierShortMap: Record<string, string> = {
 
             <!-- Still Human 26 tiles -->
             <div>
-              <div class="mb-2 font-mono-num text-[11px] font-semibold lowercase" style="color: var(--unsolved);">
-                still human ({unsolvedList.length})
+              <div class="mb-2 font-mono-num text-[11px] font-semibold" style="color: var(--unsolved);">
+                Still Human ({unsolvedList.length})
               </div>
               <div class="grid grid-cols-7 gap-1.5">
                 {unsolvedList.map((cat) => {
@@ -205,7 +205,7 @@ const tierShortMap: Record<string, string> = {
                       data-preview-status={isHigh ? 'threat' : 'unsolved'}
                       data-preview-num={`#${String(cat.canonical_number).padStart(2, '0')}`}
                       data-preview-title={cat.name}
-                      data-preview-meta={`${isHigh ? 'close call · ' : ''}closest: ${cat.closest_challenger.name}`}
+                      data-preview-meta={`${isHigh ? 'Close call · ' : ''}Closest: ${cat.closest_challenger.name}`}
                       title={`Still Human #${cat.canonical_number}: ${cat.name}`}
                       class="waffle-tile font-mono-num flex h-7 cursor-pointer items-center justify-center rounded-[2px] border text-[11px] font-semibold"
                       style={
@@ -230,7 +230,7 @@ const tierShortMap: Record<string, string> = {
           >
             <div class="min-w-0">
               <span id="waffle-preview-title" class="font-medium" style="color: var(--text);">
-                hover or tap any tile to preview, click to open its receipts
+                Hover or tap any tile to preview, click to open its receipts
               </span>
               <span id="waffle-preview-meta" class="ml-2 font-mono-num text-[11px]" style="color: var(--text-muted);" />
             </div>
@@ -245,13 +245,13 @@ const tierShortMap: Record<string, string> = {
       >
         {groupCounts.map((g) => (
           <span class="inline-flex items-center gap-2">
-            <strong class="font-sans text-xs font-semibold lowercase" style="color: var(--text);">
+            <strong class="font-sans text-xs font-semibold" style="color: var(--text);">
               {g.label}:
             </strong>
             <span>
-              <span style="color: var(--fallen);">{g.fallen} fallen</span>
+              <span style="color: var(--fallen);">{g.fallen} Fallen</span>
               {' / '}
-              <span style="color: var(--unsolved);">{g.unsolved} still human</span>
+              <span style="color: var(--unsolved);">{g.unsolved} Still Human</span>
             </span>
           </span>
         ))}
@@ -270,10 +270,10 @@ const tierShortMap: Record<string, string> = {
           role="tab"
           aria-selected="true"
           data-tab="unsolved"
-          class="tab-btn -mb-px cursor-pointer border-b-2 pb-3 text-sm font-semibold lowercase transition-colors sm:text-base"
+          class="tab-btn -mb-px cursor-pointer border-b-2 pb-3 text-sm font-semibold transition-colors sm:text-base"
           style="border-color: var(--unsolved); color: var(--text);"
         >
-          still human ({unsolvedList.length})
+          Still Human ({unsolvedList.length})
         </button>
         <button
           id="tab-btn-fallen"
@@ -281,10 +281,10 @@ const tierShortMap: Record<string, string> = {
           role="tab"
           aria-selected="false"
           data-tab="fallen"
-          class="tab-btn -mb-px cursor-pointer border-b-2 pb-3 text-sm font-medium lowercase transition-colors sm:text-base"
+          class="tab-btn -mb-px cursor-pointer border-b-2 pb-3 text-sm font-medium transition-colors sm:text-base"
           style="border-color: transparent; color: var(--text-muted);"
         >
-          fallen ({fallenList.length})
+          Fallen ({fallenList.length})
         </button>
         <button
           id="tab-btn-timeline"
@@ -292,20 +292,20 @@ const tierShortMap: Record<string, string> = {
           role="tab"
           aria-selected="false"
           data-tab="timeline"
-          class="tab-btn -mb-px cursor-pointer border-b-2 pb-3 text-sm font-medium lowercase transition-colors sm:text-base"
+          class="tab-btn -mb-px cursor-pointer border-b-2 pb-3 text-sm font-medium transition-colors sm:text-base"
           style="border-color: transparent; color: var(--text-muted);"
         >
-          timeline (1994-2026)
+          Timeline (1994-2026)
         </button>
       </div>
 
       <button
         id="expand-all-btn"
         type="button"
-        class="mb-2.5 cursor-pointer font-mono-num text-xs lowercase underline underline-offset-4"
+        class="mb-2.5 cursor-pointer font-mono-num text-xs underline underline-offset-4"
         style="color: var(--text-muted);"
       >
-        expand all
+        Expand All
       </button>
     </div>
 
@@ -319,7 +319,7 @@ const tierShortMap: Record<string, string> = {
           <input
             id="unsolved-search"
             type="search"
-            placeholder="filter by game, bot, or keyword (factorio, mtg, hanabi, deepfake...)"
+            placeholder="Filter by game, bot, or keyword (Factorio, MTG, Hanabi, deepfake...)"
             class="flex-1 rounded-sm border px-3 py-2 text-sm outline-none"
             style="border-color: var(--border); background-color: var(--surface); color: var(--text);"
           />
@@ -327,10 +327,10 @@ const tierShortMap: Record<string, string> = {
             id="threat-toggle"
             type="button"
             aria-pressed="false"
-            class="cursor-pointer rounded-sm border px-3 py-2 font-mono-num text-xs font-semibold lowercase transition-colors"
+            class="cursor-pointer rounded-sm border px-3 py-2 font-mono-num text-xs font-semibold transition-colors"
             style="border-color: var(--threat-border); background-color: var(--threat-bg); color: var(--threat);"
           >
-            close calls only (#12, #14)
+            Close Calls Only (#12, #14)
           </button>
         </div>
 
@@ -339,19 +339,19 @@ const tierShortMap: Record<string, string> = {
             <button
               type="button"
               data-group="ALL"
-              class="u-group-btn cursor-pointer font-medium lowercase underline underline-offset-4"
+              class="u-group-btn cursor-pointer font-medium underline underline-offset-4"
               style="color: var(--text); font-weight: 700;"
             >
-              all ({unsolvedList.length})
+              All ({unsolvedList.length})
             </button>
             {groupCounts.map((g) => (
               <button
                 type="button"
                 data-group={g.name}
-                class="u-group-btn cursor-pointer font-medium lowercase no-underline"
+                class="u-group-btn cursor-pointer font-medium no-underline"
                 style="color: var(--text-muted);"
               >
-                {g.label.toLowerCase()} ({g.unsolved})
+                {g.label} ({g.unsolved})
               </button>
             ))}
           </div>
@@ -360,12 +360,12 @@ const tierShortMap: Record<string, string> = {
             <select
               id="bottleneck-select"
               aria-label="Filter by bottleneck"
-              class="rounded-sm border px-2 py-1 text-xs lowercase"
+              class="rounded-sm border px-2 py-1 text-xs"
               style="border-color: var(--border); background-color: var(--surface); color: var(--text);"
             >
-              <option value="ALL">all bottlenecks</option>
+              <option value="ALL">All bottlenecks</option>
               {bottlenecksList.map((b) => (
-                <option value={b}>{BOTTLENECK_LABELS[b].toLowerCase()}</option>
+                <option value={b}>{BOTTLENECK_LABELS[b]}</option>
               ))}
             </select>
             <span id="unsolved-count-label" class="font-mono-num text-xs" style="color: var(--text-subtle);">
@@ -440,10 +440,10 @@ const tierShortMap: Record<string, string> = {
                       )}
                     </div>
                     <div class="mt-0.5 truncate text-xs" style="color: var(--text-muted);">
-                      closest: {cat.closest_challenger.name}
+                      Closest: {cat.closest_challenger.name}
                       <span class="hidden sm:inline" style="color: var(--text-subtle);">
                         {' · '}
-                        {GROUP_META[cat.group].short.toLowerCase()}
+                        {GROUP_META[cat.group].short}
                       </span>
                     </div>
                   </div>
@@ -467,8 +467,8 @@ const tierShortMap: Record<string, string> = {
                 <div class="grid gap-6 md:grid-cols-2">
                   <div class="space-y-4">
                     <div>
-                      <div class="font-mono-num text-[11px] font-semibold lowercase" style="color: var(--text-subtle);">
-                        what counts
+                      <div class="font-mono-num text-[11px] font-semibold" style="color: var(--text-subtle);">
+                        What Counts
                       </div>
                       <p class="mt-1 text-sm leading-relaxed" style="color: var(--text);">
                         {cat.scope_definition}
@@ -476,8 +476,8 @@ const tierShortMap: Record<string, string> = {
                     </div>
 
                     <div>
-                      <div class="font-mono-num text-[11px] font-semibold lowercase" style="color: var(--text-subtle);">
-                        in-scope games &amp; benchmarks
+                      <div class="font-mono-num text-[11px] font-semibold" style="color: var(--text-subtle);">
+                        In-Scope Games &amp; Benchmarks
                       </div>
                       <p class="mt-1 text-xs leading-relaxed sm:text-sm" style="color: var(--text-muted);">
                         {cat.flagship_examples.join(' · ')}
@@ -485,8 +485,8 @@ const tierShortMap: Record<string, string> = {
                     </div>
 
                     <div>
-                      <div class="font-mono-num text-[11px] font-semibold lowercase" style="color: var(--text-subtle);">
-                        why bots stall here
+                      <div class="font-mono-num text-[11px] font-semibold" style="color: var(--text-subtle);">
+                        Why Bots Stall Here
                       </div>
                       <p class="mt-1 text-xs sm:text-sm" style="color: var(--text-muted);">
                         {cat.bottlenecks.map((b) => BOTTLENECK_LABELS[b]).join(' · ')}
@@ -496,8 +496,8 @@ const tierShortMap: Record<string, string> = {
 
                   <div class="space-y-4">
                     <div>
-                      <div class="font-mono-num text-[11px] font-semibold lowercase" style="color: var(--text-subtle);">
-                        closest challenger: <span style="color: var(--text);">{cat.closest_challenger.name}</span>
+                      <div class="font-mono-num text-[11px] font-semibold" style="color: var(--text-subtle);">
+                        Closest Challenger: <span style="color: var(--text);">{cat.closest_challenger.name}</span>
                       </div>
                       <p class="mt-1 text-xs leading-relaxed sm:text-sm" style="color: var(--text);">
                         {cat.closest_challenger.achievement}
@@ -508,8 +508,8 @@ const tierShortMap: Record<string, string> = {
                     </div>
 
                     <div>
-                      <div class="font-mono-num text-[11px] font-semibold lowercase" style="color: var(--text-subtle);">
-                        what doesn't count (carve-outs)
+                      <div class="font-mono-num text-[11px] font-semibold" style="color: var(--text-subtle);">
+                        What Doesn't Count (Carve-Outs)
                       </div>
                       <ul class="mt-1.5 space-y-1.5 text-xs sm:text-sm" style="color: var(--text-muted);">
                         {cat.explicit_carve_outs.map((co) => {
@@ -522,10 +522,10 @@ const tierShortMap: Record<string, string> = {
                                   type="button"
                                   data-jump-to={linkedFallen.id}
                                   data-jump-tab="fallen"
-                                  class="shrink-0 cursor-pointer font-mono-num text-[11px] font-semibold lowercase underline underline-offset-2"
+                                  class="shrink-0 cursor-pointer font-mono-num text-[11px] font-semibold underline underline-offset-2"
                                   style="color: var(--fallen);"
                                 >
-                                  see fallen #{String(linkedFallen.canonical_number).padStart(2, '0')} -&gt;
+                                  See Fallen #{String(linkedFallen.canonical_number).padStart(2, '0')} &rarr;
                                 </button>
                               )}
                             </li>
@@ -543,8 +543,8 @@ const tierShortMap: Record<string, string> = {
                   <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
                     {cat.citations && cat.citations.length > 0 ? (
                       <>
-                        <span class="font-mono-num text-[11px] lowercase" style="color: var(--text-subtle);">
-                          sources:
+                        <span class="font-mono-num text-[11px]" style="color: var(--text-subtle);">
+                          Sources:
                         </span>
                         {cat.citations.map((cite) => (
                           <a
@@ -559,13 +559,13 @@ const tierShortMap: Record<string, string> = {
                         ))}
                       </>
                     ) : (
-                      <span class="font-mono-num text-[11px] lowercase" style="color: var(--text-subtle);">
-                        category #{String(cat.canonical_number).padStart(2, '0')}
+                      <span class="font-mono-num text-[11px]" style="color: var(--text-subtle);">
+                        Category #{String(cat.canonical_number).padStart(2, '0')}
                       </span>
                     )}
                   </div>
 
-                  <div class="flex flex-wrap items-center gap-4 lowercase">
+                  <div class="flex flex-wrap items-center gap-4">
                     <a
                       href={challengerUrl}
                       target="_blank"
@@ -573,7 +573,7 @@ const tierShortMap: Record<string, string> = {
                       class="underline underline-offset-2"
                       style="color: var(--text-muted);"
                     >
-                      log closer bot
+                      Log Closer Bot
                     </a>
                     <a
                       href={knockoutUrl}
@@ -582,7 +582,7 @@ const tierShortMap: Record<string, string> = {
                       class="font-semibold underline underline-offset-2"
                       style="color: var(--unsolved);"
                     >
-                      claim knockout -&gt;
+                      Claim Knockout &rarr;
                     </a>
                   </div>
                 </div>
@@ -592,8 +592,8 @@ const tierShortMap: Record<string, string> = {
         })}
       </div>
 
-      <div id="unsolved-empty" class="hidden py-10 text-center text-sm lowercase" style="color: var(--text-muted);">
-        nothing matches those filters.
+      <div id="unsolved-empty" class="hidden py-10 text-center text-sm" style="color: var(--text-muted);">
+        Nothing matches those filters.
       </div>
     </div>
 
@@ -605,7 +605,7 @@ const tierShortMap: Record<string, string> = {
         <input
           id="fallen-search"
           type="search"
-          placeholder="filter by game, agent, or year (ataraxos, average joe, darmok, the rogue ai...)"
+          placeholder="Filter by game, agent, or year (Ataraxos, Average Joe, Darmok, The Rogue AI...)"
           class="w-full rounded-sm border px-3 py-2 text-sm outline-none"
           style="border-color: var(--border); background-color: var(--surface); color: var(--text);"
         />
@@ -615,34 +615,34 @@ const tierShortMap: Record<string, string> = {
             <button
               type="button"
               data-tier="ALL"
-              class="f-tier-btn cursor-pointer font-medium lowercase underline underline-offset-4"
+              class="f-tier-btn cursor-pointer font-medium underline underline-offset-4"
               style="color: var(--text); font-weight: 700;"
             >
-              all ({fallenList.length})
+              All ({fallenList.length})
             </button>
             <button
               type="button"
               data-tier="direct_h2h"
-              class="f-tier-btn cursor-pointer font-medium lowercase no-underline"
+              class="f-tier-btn cursor-pointer font-medium no-underline"
               style="color: var(--text-muted);"
             >
-              head-to-head
+              Head-to-Head
             </button>
             <button
               type="button"
               data-tier="mathematical_proof"
-              class="f-tier-btn cursor-pointer font-medium lowercase no-underline"
+              class="f-tier-btn cursor-pointer font-medium no-underline"
               style="color: var(--text-muted);"
             >
-              math solve
+              Math Solve
             </button>
             <button
               type="button"
               data-tier="statistical_extrapolation"
-              class="f-tier-btn cursor-pointer font-medium lowercase no-underline"
+              class="f-tier-btn cursor-pointer font-medium no-underline"
               style="color: var(--text-muted);"
             >
-              stats (&gt;95%)
+              Stats (&gt;95%)
             </button>
           </div>
 
@@ -650,12 +650,12 @@ const tierShortMap: Record<string, string> = {
             <select
               id="fallen-group-select"
               aria-label="Filter fallen categories by group"
-              class="rounded-sm border px-2 py-1 text-xs lowercase"
+              class="rounded-sm border px-2 py-1 text-xs"
               style="border-color: var(--border); background-color: var(--surface); color: var(--text);"
             >
-              <option value="ALL">all groups</option>
+              <option value="ALL">All groups</option>
               {groups.map((g) => (
-                <option value={g}>{GROUP_META[g].label.toLowerCase()}</option>
+                <option value={g}>{GROUP_META[g].label}</option>
               ))}
             </select>
             <span id="fallen-count-label" class="font-mono-num text-xs" style="color: var(--text-subtle);">
@@ -742,8 +742,8 @@ const tierShortMap: Record<string, string> = {
                 <div class="grid gap-6 md:grid-cols-2">
                   <div class="space-y-4">
                     <div>
-                      <div class="font-mono-num text-[11px] font-semibold lowercase" style="color: var(--text-subtle);">
-                        the receipts
+                      <div class="font-mono-num text-[11px] font-semibold" style="color: var(--text-subtle);">
+                        The Receipts
                       </div>
                       <p class="mt-1 text-sm leading-relaxed" style="color: var(--text);">
                         {cat.evidence_summary}
@@ -751,8 +751,8 @@ const tierShortMap: Record<string, string> = {
                     </div>
 
                     <div>
-                      <div class="font-mono-num text-[11px] font-semibold lowercase" style="color: var(--text-subtle);">
-                        what fell
+                      <div class="font-mono-num text-[11px] font-semibold" style="color: var(--text-subtle);">
+                        What Fell
                       </div>
                       <p class="mt-1 text-xs leading-relaxed sm:text-sm" style="color: var(--text-muted);">
                         {cat.scope_definition}
@@ -762,8 +762,8 @@ const tierShortMap: Record<string, string> = {
 
                   <div class="space-y-4">
                     <div>
-                      <div class="font-mono-num text-[11px] font-semibold lowercase" style="color: var(--text-subtle);">
-                        how it was proved
+                      <div class="font-mono-num text-[11px] font-semibold" style="color: var(--text-subtle);">
+                        How It Was Proved
                       </div>
                       <ul class="mt-1 space-y-1 text-xs sm:text-sm" style="color: var(--text-muted);">
                         {cat.proof_tiers.map((tier) => (
@@ -776,8 +776,8 @@ const tierShortMap: Record<string, string> = {
                     </div>
 
                     <div>
-                      <div class="font-mono-num text-[11px] font-semibold lowercase" style="color: var(--text-subtle);">
-                        what's still human next door
+                      <div class="font-mono-num text-[11px] font-semibold" style="color: var(--text-subtle);">
+                        What's Still Human Next Door
                       </div>
                       <p class="mt-1 text-xs leading-relaxed sm:text-sm" style="color: var(--text-muted);">
                         {cat.adjacent_unsolved_note}
@@ -787,10 +787,10 @@ const tierShortMap: Record<string, string> = {
                           type="button"
                           data-jump-to={adjacentUnsolved.id}
                           data-jump-tab="unsolved"
-                          class="mt-1.5 cursor-pointer font-mono-num text-xs font-semibold lowercase underline underline-offset-2"
+                          class="mt-1.5 cursor-pointer font-mono-num text-xs font-semibold underline underline-offset-2"
                           style="color: var(--unsolved);"
                         >
-                          see still human #{String(adjacentUnsolved.canonical_number).padStart(2, '0')}: {adjacentUnsolved.name} -&gt;
+                          See Still Human #{String(adjacentUnsolved.canonical_number).padStart(2, '0')}: {adjacentUnsolved.name} &rarr;
                         </button>
                       )}
                     </div>
@@ -804,8 +804,8 @@ const tierShortMap: Record<string, string> = {
                   <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
                     {cat.citations && cat.citations.length > 0 ? (
                       <>
-                        <span class="font-mono-num text-[11px] lowercase" style="color: var(--text-subtle);">
-                          sources:
+                        <span class="font-mono-num text-[11px]" style="color: var(--text-subtle);">
+                          Sources:
                         </span>
                         {cat.citations.map((cite) => (
                           <a
@@ -820,8 +820,8 @@ const tierShortMap: Record<string, string> = {
                         ))}
                       </>
                     ) : (
-                      <span class="font-mono-num text-[11px] lowercase" style="color: var(--text-subtle);">
-                        fallen #{String(cat.canonical_number).padStart(2, '0')}
+                      <span class="font-mono-num text-[11px]" style="color: var(--text-subtle);">
+                        Fallen #{String(cat.canonical_number).padStart(2, '0')}
                       </span>
                     )}
                   </div>
@@ -830,10 +830,10 @@ const tierShortMap: Record<string, string> = {
                     href={disputeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="lowercase underline underline-offset-2"
+                    class="underline underline-offset-2"
                     style="color: var(--text-muted);"
                   >
-                    dispute this call -&gt;
+                    Dispute This Call &rarr;
                   </a>
                 </div>
               </div>
@@ -842,8 +842,8 @@ const tierShortMap: Record<string, string> = {
         })}
       </div>
 
-      <div id="fallen-empty" class="hidden py-10 text-center text-sm lowercase" style="color: var(--text-muted);">
-        nothing matches those filters.
+      <div id="fallen-empty" class="hidden py-10 text-center text-sm" style="color: var(--text-muted);">
+        Nothing matches those filters.
       </div>
     </div>
 
@@ -852,8 +852,8 @@ const tierShortMap: Record<string, string> = {
     <!-- =================================================================== -->
     <div id="panel-timeline" class="mt-6 hidden" role="tabpanel">
       <div class="border-b pb-6" style="border-color: var(--border);">
-        <h2 class="font-display text-2xl font-semibold tracking-tight lowercase">
-          thirty-two years of falling dominoes
+        <h2 class="font-display text-2xl font-semibold tracking-tight">
+          Thirty-Two Years of Falling Dominoes
         </h2>
         <p class="mt-1.5 max-w-2xl text-sm" style="color: var(--text-muted);">
           Only Backgammon finished completely before 2015. Then came deep RL (4 categories), then 2021-2025 (5 categories),
@@ -890,7 +890,7 @@ const tierShortMap: Record<string, string> = {
                 <span class="font-mono-num text-xs font-semibold" style="color: var(--fallen);">
                   {era.badge}
                 </span>
-                <h3 class="font-display text-lg font-semibold lowercase" style="color: var(--text);">
+                <h3 class="font-display text-lg font-semibold" style="color: var(--text);">
                   {era.title}
                 </h3>
               </div>
@@ -925,10 +925,10 @@ const tierShortMap: Record<string, string> = {
                     type="button"
                     data-jump-to={cat.id}
                     data-jump-tab="fallen"
-                    class="shrink-0 cursor-pointer self-start font-mono-num text-xs font-semibold lowercase underline underline-offset-4 sm:self-center"
+                    class="shrink-0 cursor-pointer self-start font-mono-num text-xs font-semibold underline underline-offset-4 sm:self-center"
                     style="color: var(--fallen);"
                   >
-                    receipts #{String(cat.canonical_number).padStart(2, '0')} -&gt;
+                    Receipts #{String(cat.canonical_number).padStart(2, '0')} &rarr;
                   </button>
                 </div>
               ))}
@@ -1049,7 +1049,7 @@ const tierShortMap: Record<string, string> = {
               setCardExpanded(card.id, allExpanded);
             }
           });
-          expandAllBtn.textContent = allExpanded ? 'collapse all' : 'expand all';
+          expandAllBtn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
         });
       }
 

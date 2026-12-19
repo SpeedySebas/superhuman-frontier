@@ -10,7 +10,7 @@ Repo: https://github.com/SpeedySebas/superhuman-frontier
 ## Title Options
 
 1. **We mapped the 26 games & tasks where AI still loses to top humans, and several look wide open for indie LLM/tool agents**
-2. **18 fallen, 26 still human: a scoreboard of where AI actually beats #1 humans (and the best targets left for solo builders)**
+2. **18 Fallen, 26 Still Human: A Scoreboard of Where AI Actually Beats #1 Humans (and the Best Targets Left for Solo Builders)**
 
 ---
 

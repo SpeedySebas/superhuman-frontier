@@ -8,7 +8,7 @@ Repo: `https://github.com/SpeedySebas/superhuman-frontier`
 
 ## Title Options (Max 80 Chars)
 
-1. `Show HN: Superhuman AI Frontier - 18 fallen vs. 26 still-human categories` *(74 chars, recommended)*
+1. `Show HN: Superhuman AI Frontier - 18 Fallen vs. 26 Still-Human Categories` *(74 chars, recommended)*
 2. `Show HN: Tracking the 44 domains where AI beats (or loses to) #1 humans` *(73 chars)*
 3. `Show HN: A PR-driven map of where autonomous AI beats the best human on earth` *(79 chars)*
 

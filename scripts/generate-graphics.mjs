@@ -161,37 +161,37 @@ function buildOgHtml() {
 </head>
 <body>
   <div class="mono top-meta">
-    <span><strong style="color:#1A1917;">superhuman frontier</strong> · 44 categories tracked</span>
-    <span>snapshot: dec 17, 2026</span>
+    <span><strong style="color:#1A1917;">Superhuman Frontier</strong> · 44 categories tracked</span>
+    <span>Snapshot: Dec 17, 2026</span>
   </div>
 
   <div class="mid">
     <div>
       <div class="serif h1">
-        <div style="color:#176846;">${fallen.length} fallen.</div>
-        <div style="color:#C9421E;">${unsolved.length} still human.</div>
+        <div style="color:#176846;">${fallen.length} Fallen.</div>
+        <div style="color:#C9421E;">${unsolved.length} Still Human.</div>
       </div>
       <div class="sub">
-        Where autonomous AI beats the best human on earth, and where top humans still win.
+        Where autonomous AI beats the best human on Earth, and where top humans still win.
         No average-human benchmarks or memory-reading shortcuts.
       </div>
       <div class="mono groups">
-        games: 14 / 19 &nbsp;·&nbsp; sound &amp; fakes: 3 / 2 &nbsp;·&nbsp; writing, art &amp; debate: 1 / 5
+        Games: 14 / 19 &nbsp;·&nbsp; Sound &amp; Fakes: 3 / 2 &nbsp;·&nbsp; Writing, Art &amp; Debate: 1 / 5
       </div>
     </div>
 
     <div class="map-box">
       <div class="mono map-hdr">
-        <span style="color:#1A1917;font-weight:700;">the 44-tile scoreboard</span>
-        <span>amber = close call (#12, #14)</span>
+        <span style="color:#1A1917;font-weight:700;">The 44-Tile Scoreboard</span>
+        <span>Amber = Close Call (#12, #14)</span>
       </div>
       <div style="display:flex;gap:20px;align-items:flex-start;">
         <div>
-          <div class="mono tile-sec-label" style="color:#176846;">fallen (${fallen.length})</div>
+          <div class="mono tile-sec-label" style="color:#176846;">Fallen (${fallen.length})</div>
           <div class="grid-6">${fallenTiles}</div>
         </div>
         <div>
-          <div class="mono tile-sec-label" style="color:#C9421E;">still human (${unsolved.length})</div>
+          <div class="mono tile-sec-label" style="color:#C9421E;">Still Human (${unsolved.length})</div>
           <div class="grid-7">${unsolvedTiles}</div>
         </div>
       </div>
@@ -200,7 +200,7 @@ function buildOgHtml() {
 
   <div class="mono footer">
     <span>speedysebas.github.io/superhuman-frontier</span>
-    <span class="cta">prove us wrong -&gt;</span>
+    <span class="cta">Prove Us Wrong -&gt;</span>
   </div>
 </body>
 </html>`;
@@ -307,15 +307,15 @@ function buildScoreboardHtml() {
   <div class="top">
     <div>
       <div class="mono" style="font-size:14px;color:#555047;">
-        superhuman frontier · snapshot dec 17, 2026 · 44 categories
+        Superhuman Frontier · Snapshot Dec 17, 2026 · 44 Categories
       </div>
       <div class="serif h1">
-        <span style="color:#176846;">${fallen.length} fallen.</span>
-        <span style="color:#C9421E;margin-left:14px;">${unsolved.length} still human.</span>
+        <span style="color:#176846;">${fallen.length} Fallen.</span>
+        <span style="color:#C9421E;margin-left:14px;">${unsolved.length} Still Human.</span>
       </div>
     </div>
     <div class="mono note-box">
-      world-#1 bar · head-to-head, math, or &gt;95% ladder stats · fair rules
+      World-#1 bar · Head-to-head, math, or &gt;95% ladder stats · Fair rules
     </div>
   </div>
 
@@ -324,7 +324,7 @@ function buildScoreboardHtml() {
     <div class="sheet">
       <div>
         <div class="sec-hdr">
-          <span class="serif" style="font-size:22px;font-weight:700;color:#176846;">the 2026 fallen wave (${wave2026.length})</span>
+          <span class="serif" style="font-size:22px;font-weight:700;color:#176846;">The 2026 Fallen Wave (${wave2026.length})</span>
           <span class="mono" style="font-size:12px;color:#555047;">+${priorCount} earlier (1994-2025)</span>
         </div>
 
@@ -357,7 +357,7 @@ function buildScoreboardHtml() {
     <div class="sheet">
       <div>
         <div class="sec-hdr">
-          <span class="serif" style="font-size:22px;font-weight:700;color:#C9421E;">still human (${unsolved.length}) &amp; close calls</span>
+          <span class="serif" style="font-size:22px;font-weight:700;color:#C9421E;">Still Human (${unsolved.length}) &amp; Close Calls</span>
           <span class="mono" style="font-size:12px;color:#555047;">44-tile map below</span>
         </div>
 
@@ -397,7 +397,7 @@ function buildScoreboardHtml() {
           </div>
         </div>
         <div style="background:#EDE8DC;border:1px solid #D8D1C2;padding:9px 12px;margin-top:16px;font-size:12px;color:#555047;line-height:1.4;">
-          <strong style="color:#1A1917;">carve-outs keep it honest:</strong>
+          <strong style="color:#1A1917;">Carve-outs keep it honest:</strong>
           Ataraxos (Stratego) doesn't cross off 3D detective games. Darmok (Times Cryptics) doesn't cross off MIT Mystery Hunt. The Rogue AI (150-card Cyberpunk) doesn't cross off Magic: The Gathering.
         </div>
       </div>
@@ -416,9 +416,9 @@ function buildScoreboardHtml() {
   </div>
 
   <div class="mono footer">
-    <span>scoreboard: https://speedysebas.github.io/superhuman-frontier/</span>
-    <span>repo &amp; prs: https://github.com/SpeedySebas/superhuman-frontier</span>
-    <span style="color:#C9421E;font-weight:700;">prove us wrong -&gt;</span>
+    <span>Scoreboard: https://speedysebas.github.io/superhuman-frontier/</span>
+    <span>Repo &amp; PRs: https://github.com/SpeedySebas/superhuman-frontier</span>
+    <span style="color:#C9421E;font-weight:700;">Prove Us Wrong -&gt;</span>
   </div>
 </body>
 </html>`;

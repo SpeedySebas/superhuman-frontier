@@ -1,25 +1,25 @@
-# how we judge what counts
+# How We Judge What Counts
 
-This list maps out where autonomous AI reliably ties or beats the **best human on earth** (*fallen*) and where top humans still win (*still human*), as of **December 17, 2026**.
+This list maps out where autonomous AI reliably ties or beats the **best human on Earth** (*Fallen*) and where top humans still win (*Still Human*), as of **December 17, 2026**.
 
 The rules here try to stop two annoying things from happening at the same time: people claiming AI beat everything just because it beat average players or found a dumb shortcut, and people pretending nothing counts unless a TV network hosted a world title match.
 
 ---
 
-## what counts as "superhuman"?
+## What Counts as "Superhuman"?
 
-### beating the single best human, not average people
+### Beating the Single Best Human, Not Average People
 
 To move a category from **still human** to **fallen**, an AI has to reliably match or beat the best human player or expert on earth. Beating average crowdworkers, beating 99.9% of casual players, or winning one lucky best-of-one upset doesn't count.
 
-### does the type of AI matter?
+### Does the Type of AI Matter?
 
 No. LLMs, reinforcement learning, tree search, SAT/MILP solvers, audio or vision classifiers, and messy multi-agent combos all count equally. The only catch is they have to play fair:
 
 - No reading opponent cards, hidden positions, or enemy bone coordinates out of game RAM or network packets (like reading Unity memory in *Return of the Obra Dinn* or *Gorilla Tag*).
 - No superhuman clicking speed or wall-of-text spam in tasks where physical speed isn't supposed to be the game (like flooding a word-capped formal debate or brute-forcing clicks at 1,000 actions per second).
 
-### does accuracy percentage matter?
+### Does Accuracy Percentage Matter?
 
 Nope. Only beating the best humans matters.
 
@@ -27,23 +27,23 @@ If a noisy task is so hard that the best humans only get 60% right, a bot that r
 
 ---
 
-## what kind of proof gets a category marked fallen?
+## What Kind of Proof Gets a Category Marked Fallen?
 
 Any of these three:
 
-### 1. beating the champ head-to-head (`direct_h2h`)
+### 1. Beating the Champ Head-to-Head (`direct_h2h`)
 
 The AI beat the reigning world #1 or a world championship field under fair, regulated match rules over enough games that it wasn't a fluke.
 
 Examples: **AlphaGo** beating Lee Sedol and Ke Jie, **Ataraxos** beating 4-time Stratego world champion Pim Niemeijer 15-4-1, **Darmok** solving the 2026 *Times* Cryptic Crossword final nearly three minutes faster than 14-time champ Mark Goodliffe with zero mistakes, and **NooK** beating eight Bridge world champions in fixed-bidding declarer play.
 
-### 2. solving the math (`mathematical_proof`)
+### 2. Solving the Math (`mathematical_proof`)
 
 The game is formally solved (weakly or strongly), or proven close enough to Nash equilibrium that the bot's worst-case mistakes are smaller than human error rates.
 
 Examples: **Chinook** weakly solving Checkers in 2007, **Cepheus** basically weakly solving Heads-Up Limit Hold'em in 2015, and exact search solvers for deterministic grid puzzles and finite-dictionary word games.
 
-### 3. overwhelming ladder or study stats (`statistical_extrapolation`)
+### 3. Overwhelming Ladder or Study Stats (`statistical_extrapolation`)
 
 Nobody held a formal title match, so instead there is massive quantitative evidence, like sustained #1 ranked ladder dominance over top human players, large controlled studies, or rollout equity error comparisons. It has to prove with **>95% probability** that the bot is at least as good as the best human on earth.
 
@@ -51,7 +51,7 @@ Examples: **Average Joe** finishing #1 on the Generals.io public 1v1 ladder (81.
 
 ---
 
-## why all the carve-outs?
+## Why All the Carve-Outs?
 
 Because narrow breakthroughs keep getting exaggerated into broad wins, and nobody should get credit for beating an easier neighbor.
 
@@ -66,7 +66,7 @@ A few examples from 2026:
 
 ---
 
-## how do categories move or get split?
+## How Do Categories Move or Get Split?
 
 Everything goes through pull requests or issues checked against `data/schema.json`:
 

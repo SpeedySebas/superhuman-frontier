@@ -1,10 +1,10 @@
-# prove us wrong
+# Prove Us Wrong
 
 Everything on the scoreboard lives in [`data/categories.yaml`](data/categories.yaml), and the whole point of putting it in a repo is so people can poke holes in it. If we missed a bot, overrated a statistical claim, or drew a sloppy boundary between two categories, open an issue or send a PR.
 
-## four ways to jump in
+## Four Ways to Jump In
 
-### 1. claim a knockout (move something to fallen)
+### 1. Claim a Knockout (Move Something to Fallen)
 
 Before opening an issue or PR, check [`METHODOLOGY.md`](METHODOLOGY.md) for the four basics:
 
@@ -15,19 +15,19 @@ Before opening an issue or PR, check [`METHODOLOGY.md`](METHODOLOGY.md) for the 
 
 If yes, either use the **Claim a Knockout** issue form, or fork the repo, update `data/categories.yaml` (with real source URLs in `citations`), log it in `CHANGELOG.md`, and run `npm ci && npm run validate && npm run build`.
 
-### 2. log a closer challenger
+### 2. Log a Closer Challenger
 
 Did a new bot just put up a big near-miss on an open category (say, jumping on PuzzleWorld or beating top players in an adjacent mode)? Use the **Submit a New Closest Challenger** issue form or send a PR updating `closest_challenger` in `data/categories.yaml`.
 
-### 3. dispute a verdict or carve-out
+### 3. Dispute a Verdict or Carve-Out
 
 Think one of the 18 **fallen** calls relied on a loophole, cherry-picked its stats, or overclaimed its scope? Or think a carve-out is unfairly protecting one of the 26 open categories? Open a **Dispute a Verdict** issue or propose splitting the category, like we did between small launch-set TCGs and 1,000+ card expanding TCGs.
 
-### 4. pitch a missing category
+### 4. Pitch a Missing Category
 
 Notice a genuine arena of human skill that isn't covered by any of the 44 categories yet? Open a **Propose a Missing Category** issue with what counts, how top humans are measured, why it's different from what's already on the board, and where bots currently fail.
 
-## running checks locally
+## Running Checks Locally
 
 ```bash
 npm ci

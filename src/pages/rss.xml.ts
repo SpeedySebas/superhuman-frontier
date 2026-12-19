@@ -57,7 +57,7 @@ export const GET: APIRoute = () => {
     <title>Superhuman AI Frontier: Scoreboard &amp; Audit Log</title>
     <link>${SITE_URL}/</link>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Plain-spoken tracker mapping where AI beats the best human on earth (${dataset.summary.fallen} fallen, ${dataset.summary.unsolved} still human as of ${dataset.as_of}).</description>
+    <description>Scoreboard tracking where autonomous AI beats the best human on Earth (${dataset.summary.fallen} fallen, ${dataset.summary.unsolved} still human as of ${dataset.as_of}).</description>
     <language>en-us</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
 ${itemsXml}

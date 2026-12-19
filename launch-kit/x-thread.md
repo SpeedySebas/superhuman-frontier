@@ -12,7 +12,7 @@ Note before posting: any handle marked `[VERIFY HANDLE]` was intentionally left 
 
 We mapped where autonomous AI actually beats the best human on earth as of Dec 17, 2026:
 
-18 fallen. 26 still human.
+18 Fallen. 26 Still Human.
 
 No average-human benchmarks. No reading game memory cheats. Just 44 specific categories and the receipts.
 

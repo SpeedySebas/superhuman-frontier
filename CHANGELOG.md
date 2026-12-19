@@ -1,4 +1,4 @@
-# audit log
+# Audit Log
 
 All updates to `data/categories.yaml` get logged here and pushed out automatically to `/rss.xml`.
 
@@ -6,7 +6,7 @@ All updates to `data/categories.yaml` get logged here and pushed out automatical
 
 First public snapshot after two rounds of stress-testing the boundaries between the 18 fallen categories and the 26 still-human ones.
 
-### what changed during the 2026 audit
+### What Changed During the 2026 Audit
 
 - Stratego split (Ataraxos, Nature Sept/Oct 2026): marked Hidden-Piece Grid Games (Stratego) as Fallen #3 after Ataraxos beat 4-time world champion Pim Niemeijer 15-4-1, while keeping 3D Detective Games & Escape Rooms (Unsolved #8) separate.
 - Generals.io split (Average Joe, ICML 2026 workshop): accepted Tier 3 statistical evidence for 2D Grid Real-Time Strategy (Generals.io) as Fallen #7 (#1 public 1v1 ladder with an 81.5% win rate across 1,000 games), while keeping Adapting Fast to Unseen Human Levels (Unsolved #13) open for blind human tracks like Trackmania Cup of the Day.

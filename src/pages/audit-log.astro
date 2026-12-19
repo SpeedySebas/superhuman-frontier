@@ -53,27 +53,27 @@ const stressTests = [
 ---
 
 <BaseLayout
-  title="audit log: superhuman ai frontier"
+  title="Audit Log: Superhuman AI Frontier"
   description="How two audit rounds and 2026 breakthroughs (Ataraxos, Average Joe, The Rogue AI, Darmok) split narrow wins from the 26 still-human categories."
   activeNav="audit-log"
 >
   <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-12">
     <div class="flex flex-wrap items-end justify-between gap-4 border-b pb-6" style="border-color: var(--border);">
       <div>
-        <div class="font-mono-num text-xs lowercase" style="color: var(--fallen);">
-          audit notes · two rounds before v1.0
+        <div class="font-mono-num text-xs" style="color: var(--fallen);">
+          Audit Notes · Two Rounds Before v1.0
         </div>
-        <h1 class="font-display mt-1 text-3xl font-semibold tracking-tight lowercase sm:text-4xl">
-          how 2026 wins stress-tested the list
+        <h1 class="font-display mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">
+          How 2026 Wins Stress-Tested the List
         </h1>
         <p class="mt-2 text-sm" style="color: var(--text-muted);">
           Every time a new bot beat a narrow version of a domain, we split out the exact solved slice instead of
           hand-waving the whole thing away.
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-4 text-xs lowercase">
+      <div class="flex flex-wrap items-center gap-4 text-xs">
         <a href={homeHref} class="underline underline-offset-4" style="color: var(--text-muted);">
-          &lt;- back to scoreboard
+          &lt;- Back to Scoreboard
         </a>
         <a
           href={`${REPO_URL}/issues/new?template=dispute-verdict.yml`}
@@ -82,7 +82,7 @@ const stressTests = [
           class="ink-btn rounded-sm px-3 py-1.5 font-semibold no-underline"
           style="background-color: var(--surface); color: var(--text);"
         >
-          dispute a verdict -&gt;
+          Dispute a Verdict -&gt;
         </a>
       </div>
     </div>
@@ -100,12 +100,12 @@ const stressTests = [
           <p class="mt-1.5 text-xs leading-relaxed sm:text-sm" style="color: var(--text-muted);">
             {item.lesson}
           </p>
-          <div class="mt-3 flex flex-wrap gap-4 font-mono-num text-[11px] lowercase">
+          <div class="mt-3 flex flex-wrap gap-4 font-mono-num text-[11px]">
             <a href={`${homeHref}${item.fallenTarget}`} class="underline underline-offset-2" style="color: var(--fallen);">
-              see fallen &rarr;
+              See Fallen &rarr;
             </a>
             <a href={`${homeHref}${item.unsolvedTarget}`} class="underline underline-offset-2" style="color: var(--unsolved);">
-              left open: {item.preserved} &rarr;
+              Left Open: {item.preserved} &rarr;
             </a>
           </div>
         </article>

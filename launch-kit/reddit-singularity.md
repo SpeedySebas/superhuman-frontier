@@ -18,7 +18,7 @@ Repo: https://github.com/SpeedySebas/superhuman-frontier
 
 People argue constantly about whether AI is "already superhuman at everything" or "still hits a wall," mostly because everyone uses different bars.
 
-So we mapped the whole boundary into a single public scoreboard as of December 17, 2026: **18 fallen, 26 still human.**
+So we mapped the whole boundary into a single public scoreboard as of December 17, 2026: **18 Fallen, 26 Still Human.**
 
 Interactive scoreboard & timeline: https://speedysebas.github.io/superhuman-frontier/
 Open dataset & PR challenges: https://github.com/SpeedySebas/superhuman-frontier
