@@ -1,9 +1,9 @@
 {
   "name": "superhuman-frontier",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Scoreboard tracking where autonomous AI beats the best human on earth (18 fallen, 26 still human as of Dec 17, 2026).",
+  "description": "Scoreboard tracking where autonomous AI beats the best human on earth (19 fallen, 27 still human as of Dec 19, 2026).",
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",

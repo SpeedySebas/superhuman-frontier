@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { REPO_URL, SITE_URL, withBase } from '../lib/dataset';
+import { formatAsOfDate, loadDataset, REPO_URL, SITE_URL, withBase } from '../lib/dataset';
 
 interface Props {
   title?: string;
@@ -8,9 +8,13 @@ interface Props {
   activeNav?: 'scoreboard' | 'methodology' | 'audit-log';
 }
 
+const dataset = loadDataset();
+const formattedDate = formatAsOfDate(dataset.as_of);
+const countHeadline = `${dataset.summary.fallen} Fallen, ${dataset.summary.unsolved} Still Human`;
+
 const {
-  title = 'Superhuman AI Frontier: 18 Fallen, 26 Still Human',
-  description = 'A scoreboard tracking where autonomous AI beats the best human on Earth, and the 26 categories where top humans still win (Dec 17, 2026).',
+  title = `Superhuman AI Frontier: ${countHeadline}`,
+  description = `A scoreboard tracking where autonomous AI beats the best human on Earth, and the ${dataset.summary.unsolved} categories where top humans still win (${formattedDate}).`,
   activeNav = 'scoreboard'
 } = Astro.props;
 
@@ -160,11 +164,11 @@ const faviconHref = withBase(base, '/favicon.svg');
         style="color: var(--text-muted);"
       >
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono-num">
-          <span class="font-semibold" style="color: var(--text);">Superhuman Frontier v1.0</span>
+          <span class="font-semibold" style="color: var(--text);">Superhuman Frontier v{dataset.version}</span>
           <span style="color: var(--text-subtle);">·</span>
-          <span>Dec 17, 2026</span>
+          <span>{formattedDate}</span>
           <span style="color: var(--text-subtle);">·</span>
-          <span>18 Fallen, 26 Still Human</span>
+          <span>{countHeadline}</span>
         </div>
         <div class="flex flex-wrap items-center gap-4">
           <a href={methodologyHref} class="hover:underline" style="color: var(--text-muted);">

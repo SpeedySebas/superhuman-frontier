@@ -21,17 +21,17 @@ Did a new bot just put up a big near-miss on an open category (say, jumping on P
 
 ### 3. Dispute a Verdict or Carve-Out
 
-Think one of the 18 **fallen** calls relied on a loophole, cherry-picked its stats, or overclaimed its scope? Or think a carve-out is unfairly protecting one of the 26 open categories? Open a **Dispute a Verdict** issue or propose splitting the category, like we did between small launch-set TCGs and 1,000+ card expanding TCGs.
+Think one of the 19 **fallen** calls relied on a loophole, cherry-picked its stats, or overclaimed its scope? Or think a carve-out is unfairly protecting one of the 27 open categories? Open a **Dispute a Verdict** issue or propose splitting the category, like we did between small launch-set TCGs and 1,000+ card expanding TCGs.
 
 ### 4. Pitch a Missing Category
 
-Notice a genuine arena of human skill that isn't covered by any of the 44 categories yet? Open a **Propose a Missing Category** issue with what counts, how top humans are measured, why it's different from what's already on the board, and where bots currently fail.
+Notice a genuine arena of human skill that isn't covered by any of the 46 categories yet? Open a **Propose a Missing Category** issue with what counts, how top humans are measured, why it's different from what's already on the board, and where bots currently fail.
 
 ## Running Checks Locally
 
 ```bash
 npm ci
-npm run validate          # checks json schema, 18/26 counts, and cross-links
+npm run validate          # checks json schema, 19/27 counts, and cross-links
 npm run validate:links    # also fetches every citation url to confirm http 200
 npm run build             # builds the static astro site into dist/
 npm run preview           # previews the built site locally

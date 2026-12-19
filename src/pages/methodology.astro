@@ -1,8 +1,9 @@
 ---
 import { marked } from 'marked';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { readRootMarkdown, REPO_URL, withBase } from '../lib/dataset';
+import { loadDataset, readRootMarkdown, REPO_URL, withBase } from '../lib/dataset';
 
+const dataset = loadDataset();
 const rawMarkdown = readRootMarkdown('METHODOLOGY.md').replace(/^#\s+.*\r?\n+/, '');
 const renderedHtml = await marked.parse(rawMarkdown);
 const base = import.meta.env.BASE_URL;
@@ -18,7 +19,7 @@ const homeHref = withBase(base, '/');
     <div class="flex flex-wrap items-end justify-between gap-4 border-b pb-6" style="border-color: var(--border);">
       <div>
         <div class="font-mono-num text-xs" style="color: var(--text-subtle);">
-          From METHODOLOGY.md · v1.0
+          From METHODOLOGY.md · v{dataset.version}
         </div>
         <h1 class="font-display mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">
           How We Judge What Counts

@@ -23,8 +23,8 @@ function parseChangelog(markdown: string): ChangelogEntry[] {
     const [firstLine, ...rest] = block.split('\n');
     const match = firstLine.match(/^\[([^\]]+)\]\s*[—-]\s*(\d{4}-\d{2}-\d{2})\s*[—-]\s*(.+)$/);
     return {
-      version: match ? match[1].trim() : 'v1.0',
-      date: match ? match[2].trim() : '2026-12-17',
+      version: match ? match[1].trim() : 'v1.1',
+      date: match ? match[2].trim() : '2026-12-19',
       title: match ? match[3].trim() : firstLine.trim(),
       body: rest.join('\n').trim()
     };

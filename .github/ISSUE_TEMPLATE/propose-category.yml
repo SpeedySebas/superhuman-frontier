@@ -1,5 +1,5 @@
 name: "Propose a Missing Category"
-description: "Suggest a real game or skill area missing from the 44 categories."
+description: "Suggest a real game or skill area missing from the 46 categories."
 title: "[Proposal] "
 labels: ["proposal", "triage"]
 body:
@@ -18,6 +18,7 @@ body:
         - "Core Games"
         - "Perceptual & Forensic"
         - "Subjective & Creative"
+        - "Scientific Discovery"
     validations:
       required: true
   - type: textarea
@@ -31,6 +32,6 @@ body:
     id: non_overlap
     attributes:
       label: Why It's Distinct & Closest Bot
-      description: "How is this meaningfully different from the 44 categories already tracked, and what's the best bot so far?"
+      description: "How is this meaningfully different from the 46 categories already tracked, and what's the best bot so far?"
     validations:
       required: true

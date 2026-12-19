@@ -3,7 +3,11 @@ import path from 'node:path';
 import yaml from 'js-yaml';
 
 export type ProofTier = 'direct_h2h' | 'mathematical_proof' | 'statistical_extrapolation';
-export type CategoryGroup = 'Core Games' | 'Perceptual & Forensic' | 'Subjective & Creative';
+export type CategoryGroup =
+  | 'Core Games'
+  | 'Perceptual & Forensic'
+  | 'Subjective & Creative'
+  | 'Scientific Discovery';
 export type Bottleneck =
   | 'Inference Latency'
   | 'Modality Gaps'
@@ -78,8 +82,16 @@ export const SITE_URL = 'https://speedysebas.github.io/superhuman-frontier';
 export const GROUP_META: Record<CategoryGroup, { label: string; short: string }> = {
   'Core Games': { label: 'Games', short: 'Games' },
   'Perceptual & Forensic': { label: 'Sound & Fakes', short: 'Sound & Fakes' },
-  'Subjective & Creative': { label: 'Writing, Art & Debate', short: 'Creative & Debate' }
+  'Subjective & Creative': { label: 'Writing, Art & Debate', short: 'Creative & Debate' },
+  'Scientific Discovery': { label: 'Science', short: 'Science' }
 };
+
+export function formatAsOfDate(isoDate: string): string {
+  const [year, month, day] = isoDate.split('-').map(Number);
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  if (!year || !month || !day || !months[month - 1]) return isoDate;
+  return `${months[month - 1]} ${day}, ${year}`;
+}
 
 export const BOTTLENECK_LABELS: Record<Bottleneck, string> = {
   'Inference Latency': 'Too slow in real time',

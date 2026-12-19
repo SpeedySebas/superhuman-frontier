@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   BOTTLENECK_LABELS,
   buildChallengeIssueUrl,
+  formatAsOfDate,
   GROUP_META,
   loadDataset,
   PROOF_TIER_META,
@@ -14,12 +15,22 @@ import {
 } from '../lib/dataset';
 
 const dataset = loadDataset();
+const formattedDate = formatAsOfDate(dataset.as_of);
 const fallenList = dataset.categories.filter((c): c is FallenCategory => c.status === 'fallen');
 const unsolvedList = dataset.categories.filter((c): c is UnsolvedCategory => c.status === 'unsolved');
+const highThreatLabels = unsolvedList
+  .filter((c) => c.threat_level === 'high')
+  .map((c) => `#${c.canonical_number}`)
+  .join(', ');
 
 const categoryById = new Map<string, Category>(dataset.categories.map((c) => [c.id, c]));
 
-const groups = ['Core Games', 'Perceptual & Forensic', 'Subjective & Creative'] as const;
+const groups = [
+  'Core Games',
+  'Perceptual & Forensic',
+  'Subjective & Creative',
+  'Scientific Discovery'
+] as const;
 const groupCounts = groups.map((g) => ({
   name: g,
   label: GROUP_META[g].label,
@@ -62,7 +73,7 @@ const eras = [
     badge: '2026',
     title: 'The 2026 pile-up',
     subtitle:
-      'Eight categories hit or finished in 2026: Stratego (Ataraxos), Generals.io (Average Joe), Times Cryptics (Darmok), Cyberpunk TCG (The Rogue AI), OpenTTD/Opus Magnum sprints, GeoGuessr/GTPred, clean AI image detectors, and live chat persuasion.',
+      'Nine categories hit or finished in 2026: Stratego (Ataraxos), Generals.io (Average Joe), Times Cryptics (Darmok), Cyberpunk TCG (The Rogue AI), Pokémon Showdown (Jaxcalibur, xTimeCrystalBot, Nessie123, mikumiku37, Pokerus), OpenTTD/Opus Magnum sprints, GeoGuessr/GTPred, clean AI image detectors, and live chat persuasion.',
     items: fallenChrono.filter((c) => c.decisive_year >= 2026)
   }
 ];
@@ -87,14 +98,14 @@ const tierShortMap: Record<string, string> = {
 ---
 
 <BaseLayout activeNav="scoreboard">
-  <!-- Editorial Hero & 44-Tile Horizon Map -->
+  <!-- Editorial Hero & Horizon Map -->
   <section class="border-b" style="border-color: var(--border);">
     <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-11">
       <div class="grid gap-8 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-10">
         <!-- Left: Voice & Intro -->
         <div>
           <div class="font-mono-num text-xs" style="color: var(--text-subtle);">
-            Snapshot: Dec 17, 2026 · 44 categories tracked
+            Snapshot: {formattedDate} · {dataset.summary.total} categories tracked
           </div>
 
           <h1 class="font-display mt-3 text-4xl font-semibold leading-[1.06] tracking-tight sm:text-5xl">
@@ -136,14 +147,14 @@ const tierShortMap: Record<string, string> = {
           </div>
         </div>
 
-        <!-- Right: The Interactive 44-Tile Scoreboard -->
+        <!-- Right: The Interactive Scoreboard Map -->
         <div
           class="rounded-sm p-4 sm:p-5"
           style="border: 1.5px solid var(--border-strong); background-color: var(--surface);"
         >
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3" style="border-bottom: 1px solid var(--border);">
             <span class="font-mono-num text-xs font-semibold" style="color: var(--text);">
-              The 44-Category Map
+              The {dataset.summary.total}-Category Map
             </span>
             <div class="flex items-center gap-3 font-mono-num text-[11px]" style="color: var(--text-muted);">
               <span class="inline-flex items-center gap-1">
@@ -162,12 +173,12 @@ const tierShortMap: Record<string, string> = {
           </div>
 
           <div class="mt-3.5 grid gap-4 sm:grid-cols-[0.82fr_1.18fr]">
-            <!-- Fallen 18 tiles -->
+            <!-- Fallen tiles -->
             <div>
               <div class="mb-2 font-mono-num text-[11px] font-semibold" style="color: var(--fallen);">
                 Fallen ({fallenList.length})
               </div>
-              <div class="grid grid-cols-6 gap-1.5">
+              <div class="grid grid-cols-5 gap-1.5">
                 {fallenList.map((cat) => (
                   <button
                     type="button"
@@ -188,7 +199,7 @@ const tierShortMap: Record<string, string> = {
               </div>
             </div>
 
-            <!-- Still Human 26 tiles -->
+            <!-- Still Human tiles -->
             <div>
               <div class="mb-2 font-mono-num text-[11px] font-semibold" style="color: var(--unsolved);">
                 Still Human ({unsolvedList.length})
@@ -310,7 +321,7 @@ const tierShortMap: Record<string, string> = {
     </div>
 
     <!-- =================================================================== -->
-    <!-- PANEL 1: STILL HUMAN (26, DEFAULT)                                  -->
+    <!-- PANEL 1: STILL HUMAN (DEFAULT)                                      -->
     <!-- =================================================================== -->
     <div id="panel-unsolved" class="mt-5" role="tabpanel">
       <!-- Slim Filter Bar -->
@@ -330,7 +341,7 @@ const tierShortMap: Record<string, string> = {
             class="cursor-pointer rounded-sm border px-3 py-2 font-mono-num text-xs font-semibold transition-colors"
             style="border-color: var(--threat-border); background-color: var(--threat-bg); color: var(--threat);"
           >
-            Close Calls Only (#12, #14)
+            Close Calls Only ({highThreatLabels})
           </button>
         </div>
 
@@ -598,7 +609,7 @@ const tierShortMap: Record<string, string> = {
     </div>
 
     <!-- =================================================================== -->
-    <!-- PANEL 2: FALLEN (18)                                                -->
+    <!-- PANEL 2: FALLEN                                                     -->
     <!-- =================================================================== -->
     <div id="panel-fallen" class="mt-5 hidden" role="tabpanel">
       <div class="flex flex-col gap-3 pb-4">
@@ -857,7 +868,7 @@ const tierShortMap: Record<string, string> = {
         </h2>
         <p class="mt-1.5 max-w-2xl text-sm" style="color: var(--text-muted);">
           Only Backgammon finished completely before 2015. Then came deep RL (4 categories), then 2021-2025 (5 categories),
-          and then eight categories landed or wrapped up in 2026 alone.
+          and then nine categories landed or wrapped up in 2026 alone.
         </p>
 
         <!-- Visual era pace bars (Pudding.cool style inline bar chart) -->

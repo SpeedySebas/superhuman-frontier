@@ -1,6 +1,6 @@
 # How We Judge What Counts
 
-This list maps out where autonomous AI reliably ties or beats the **best human on Earth** (*Fallen*) and where top humans still win (*Still Human*), as of **December 17, 2026**.
+This list maps out where autonomous AI reliably ties or beats the **best human on Earth** (*Fallen*) and where top humans still win (*Still Human*), as of **December 19, 2026**.
 
 The rules here try to stop two annoying things from happening at the same time: people claiming AI beat everything just because it beat average players or found a dumb shortcut, and people pretending nothing counts unless a TV network hosted a world title match.
 
@@ -48,7 +48,7 @@ Examples: **Chinook** weakly solving Checkers in 2007, **Cepheus** basically wea
 
 Nobody held a formal title match, so instead there is massive quantitative evidence, like sustained #1 ranked ladder dominance over top human players, large controlled studies, or rollout equity error comparisons. It has to prove with **>95% probability** that the bot is at least as good as the best human on earth.
 
-Examples: **Average Joe** finishing #1 on the Generals.io public 1v1 ladder (81.5% win rate across 1,000 games, going 27-12 vs. the #1 human and 172-58 vs. the #2 human), **The Rogue AI** hitting #1 on ChoomBattler for Cyberpunk TCG's launch set (90.8% across 338 games against the top two players), **Quackle and Maven** in Scrabble, **eXtreme Gammon** rollout equity error in Backgammon, **ESC-50** sound classifiers, and **MIRAGE-R1 / AIFo** on unedited static AI images.
+Examples: **Average Joe** finishing #1 on the Generals.io public 1v1 ladder (81.5% win rate across 1,000 games, going 27-12 vs. the #1 human and 172-58 vs. the #2 human), **The Rogue AI** hitting #1 on ChoomBattler for Cyberpunk TCG's launch set (90.8% across 338 games against the top two players), **Jaxcalibur / xTimeCrystalBot / Nessie123 / mikumiku37 / Pokerus** topping all three major Pokémon Showdown ladders between Aug and Nov 2026, **Quackle and Maven** in Scrabble, **eXtreme Gammon** rollout equity error in Backgammon, **ESC-50** sound classifiers, and **MIRAGE-R1 / AIFo** on unedited static AI images.
 
 ---
 
@@ -61,7 +61,8 @@ Every **still human** category lists two things: the specific games or benchmark
 A few examples from 2026:
 
 - **Ataraxos** beating Stratego crossed off *Hidden-Piece Grid Games* (Fallen #3), and still left *3D Detective Games & Escape Rooms* (Unsolved #8) wide open.
-- **The Rogue AI** sweeping Cyberpunk TCG's 150-card launch set crossed off *Small-Set Trading Card Games (<200 Cards)* (Fallen #6), while leaving *Huge Expanding Card Games* like Magic: The Gathering (Unsolved #12) open, though marked as a close call.
+- **The Rogue AI** sweeping Cyberpunk TCG's 150-card launch set crossed off *Small-Set Trading Card Games (<200 Cards)* (Fallen #6), and hobbyist self-play RL + search bots topping all three major Pokémon Showdown ladders crossed off *Simultaneous-Move Stochastic & Hidden-Set Battlers* (Fallen #19), while leaving *Huge Expanding Card Games* like Magic: The Gathering (Unsolved #12) open, though marked as a close call.
+- **Claude Conjectures** (Dec 17, 2026) scanned genomics databases for ~2.3M raw leads curated down to 270 conjectures by human biologists, so *Autonomous Scientific Conjecturing & Unifying Theory* (Unsolved #27) opened in our new `Scientific Discovery` group until models achieve high-precision hypothesis selection without human filtering.
 - **Darmok** winning the *Times* Cryptic Championship crossed off *Standard & Cryptic Crosswords* (Fallen #12), while *Uninstructed Puzzlehunts* like MIT Mystery Hunt and PuzzleWorld (Unsolved #5) stayed open.
 - Live chat persuasion fell to top LLMs in the June 2026 study (Fallen #18), while *Word-Capped Formal Debate* (Unsolved #22) stayed open because AI dropped back to a tie once length and typing speed were capped.
 

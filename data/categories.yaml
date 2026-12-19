@@ -1,14 +1,14 @@
-version: "1.0"
-as_of: "2026-12-17"
+version: "1.1"
+as_of: "2026-12-19"
 summary:
-  total: 44
-  fallen: 18
-  unsolved: 26
+  total: 46
+  fallen: 19
+  unsolved: 27
   contested: 0
 
 categories:
   # ==========================================================================
-  # PART I: FALLEN CATEGORIES (18)
+  # PART I: FALLEN CATEGORIES (19)
   # ==========================================================================
 
   - id: fallen-01
@@ -120,6 +120,8 @@ categories:
     evidence_summary: >-
       Cepheus basically weakly solved Heads-Up Limit Hold'em, and Libratus and Pluribus
       beat top poker pros over large hand samples in 2-player and 6-player No-Limit Hold'em.
+      (Early simultaneous-move footnote: exploitative Rock-Paper-Scissors opponent-modeling
+      bots such as Iocaine Powder in 1999 marked an early milestone in psychological exploitation.)
     adjacent_unsolved_id: unsolved-09
     adjacent_unsolved_note: >-
       Doesn't count for 3+ player negotiation games like Full-Press Diplomacy (Unsolved #9),
@@ -537,8 +539,55 @@ categories:
       - label: "AI out-persuades expert humans in text-based dialogue (arXiv:2606.16475)"
         url: https://arxiv.org/abs/2606.16475
 
+  - id: fallen-19
+    canonical_number: 19
+    slug: simultaneous-move-stochastic-hidden-set-battlers
+    name: "Simultaneous-Move Stochastic & Hidden-Set Battlers (Pokémon: Randbats, VGC, OU)"
+    group: Core Games
+    status: fallen
+    year_fallen: "2026"
+    decisive_year: 2026
+    flagship_agent: "Jaxcalibur / xTimeCrystalBot (Gen 9 Randbats #1), Nessie123 / mikumiku37 (VGC Reg M-C Bo3 & Bo1 #1), Pokerus (Gen 9 OU #1)"
+    proof_tier: statistical_extrapolation
+    proof_tiers:
+      - statistical_extrapolation
+    scope_definition: >-
+      Two-player zero-sum simultaneous-move battlers combining heavy combat RNG,
+      deep hidden-set inference (unrevealed moves, items, EVs, abilities, Tera types),
+      and competitive squad formats.
+    flagship_examples:
+      - Gen 9 Random Battles (Jaxcalibur, xTimeCrystalBot)
+      - VGC Reg M-C Bo3 Open Team Sheets & Bo1 (Nessie123, mikumiku37)
+      - Gen 9 OU (Pokerus)
+    evidence_summary: >-
+      Between August and November 2026, hobbyist self-play RL + search bots topped
+      all three major Pokémon Showdown ladders under fair game rules: Jaxcalibur
+      reached #1 in Gen 9 Random Battles (2557 Elo peak, 95.3% GXE) followed by
+      xTimeCrystalBot; Nessie123 (Bo3 Open Team Sheets) and mikumiku37 (Bo1,
+      1857 Elo / 81.2% GXE) topped VGC Reg M-C; and Pokerus reached #1 on Gen 9 OU
+      using an autonomous from-scratch teambuilder trained across self-play.
+      (Note: VGC bots piloted curated/human paste pools and Pokerus's standalone
+      teambuilding vs. battling split has not yet been formally ablated, so the
+      superhuman verdict primarily covers competitive battling and end-to-end ladder play.)
+    adjacent_unsolved_id: unsolved-12
+    adjacent_unsolved_note: >-
+      Doesn't cross off open-ended, natural-language card-text TCGs like Magic: The
+      Gathering or Yu-Gi-Oh! (Unsolved #12), where 1,000+ cards and nonstop expansions
+      override base rules via prose rather than a fixed compiled battle simulator.
+    citations:
+      - label: "Jaxcalibur: Gen 9 Randbats #1 Bot (Smogon)"
+        url: https://www.smogon.com/forums/threads/jaxcalibur-a-gen-9-randbats-bot-that-reached-1-on-the-ladder.3787537/
+      - label: "xTimeCrystalBot Ladder Profile (Pokémon Showdown)"
+        url: https://pokemonshowdown.com/users/xtimecrystalbot
+      - label: "Nessie123: OTS VGC Reg M-C Bo3 #1 Bot (Smogon)"
+        url: https://www.smogon.com/forums/threads/nessie123-an-ots-vgc-bot-that-topped-the-reg-m-c-bo3-ladder.3789213/
+      - label: "mikumiku37: VGC Reg M-C Bo1 #1 Bot (Smogon)"
+        url: https://www.smogon.com/forums/threads/mikumiku37-a-self-play-vgc-bot-reached-1-on-the-vgc-reg-m-c-ladder.3789199/
+      - label: "Pokerus: Gen 9 OU Self-Play Teambuilder #1 Bot (Smogon)"
+        url: https://www.smogon.com/forums/threads/pokerus-selfplay-teambuilder-bot-reached-1-on-gen9-ou-ladder.3790884/
+
   # ==========================================================================
-  # PART II: STILL HUMAN / UNSOLVED CATEGORIES (26)
+  # PART II: STILL HUMAN / UNSOLVED CATEGORIES (27)
   # ==========================================================================
 
   # ---- Group A: Core Games (1-19) ----
@@ -875,6 +924,8 @@ categories:
         fallen_id: fallen-13
       - text: "Small fixed launch-set TCGs under 200 cards (The Rogue AI on Cyberpunk TCG's 150-card set)"
         fallen_id: fallen-06
+      - text: "Fixed-ruleset compiled battle simulators like Pokémon Showdown (Jaxcalibur, xTimeCrystalBot, Nessie123, mikumiku37, Pokerus), which do not cross off open-ended, natural-language card-text TCGs like MTG or Yu-Gi-Oh!"
+        fallen_id: fallen-19
       - text: "Human-assisted hybrid bots (Shadowverse: Worlds Beyond)"
     closest_challenger:
       name: "The Rogue AI (Cyberpunk TCG)"
@@ -1252,3 +1303,32 @@ categories:
     bottlenecks:
       - Verification Ceiling
       - Modality Gaps
+
+  # ---- Group D: Scientific Discovery (27) ----
+
+  - id: unsolved-27
+    canonical_number: 27
+    slug: autonomous-scientific-conjecturing-unifying-theory
+    name: Autonomous Scientific Conjecturing & Unifying Theory
+    group: Scientific Discovery
+    status: unsolved
+    threat_level: medium
+    scope_definition: >-
+      Autonomously generating high-precision, paradigm-shifting scientific hypotheses
+      or unifying conceptual theories without relying on human scientists to filter
+      out >99% of raw candidates.
+    flagship_examples:
+      - Unifying theoretical frameworks (physics, mathematics, biology)
+      - Autonomous high-signal experimental hypothesis selection without human curation
+    explicit_carve_outs:
+      - text: "Brute-force sequence/database anomaly-mining throughput where human biologists curate the final shortlist"
+      - text: "Formal proof verification of already-stated math problems"
+    closest_challenger:
+      name: "Anthropic Claude Conjectures (Dec 2026)"
+      achievement: "Teams of Claude agents scanned public genomics databases over two months, generating ~2.3 million raw leads (60,000 submitted for human review) that Anthropic biologists curated down to 270 public conjectures backed by up to $100M in wet-lab grants."
+      why_falls_short: "Required human biologists to filter out >99% of raw leads; only 4 had preliminary cell-free experimental support at launch, and Anthropic's own TASTE evaluation still shows frontier models trailing experienced human researchers at autonomous scientific taste."
+    bottlenecks:
+      - Verification Ceiling
+    citations:
+      - label: "Anthropic: Claude Conjectures (Dec 17, 2026)"
+        url: https://www.anthropic.com/conjectures

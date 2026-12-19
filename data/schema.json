@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://speedysebas.github.io/superhuman-frontier/data/schema.json",
   "title": "Superhuman AI Scoreboard Dataset",
-  "description": "Schema for the 44 tracked categories (18 fallen, 26 still human as of December 17, 2026).",
+  "description": "Schema for the 46 tracked categories (19 fallen, 27 still human as of December 19, 2026).",
   "type": "object",
   "required": ["version", "as_of", "summary", "categories"],
   "additionalProperties": false,
@@ -60,7 +60,7 @@
           },
           "group": {
             "type": "string",
-            "enum": ["Core Games", "Perceptual & Forensic", "Subjective & Creative"]
+            "enum": ["Core Games", "Perceptual & Forensic", "Subjective & Creative", "Scientific Discovery"]
           },
           "status": {
             "type": "string",

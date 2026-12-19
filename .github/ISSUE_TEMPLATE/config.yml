@@ -5,4 +5,4 @@ contact_links:
     about: Check the world-#1 bar, the 3 proof tiers, and how carve-outs work before opening an issue.
   - name: Read the Raw Dataset
     url: https://github.com/SpeedySebas/superhuman-frontier/blob/main/data/categories.yaml
-    about: Inspect all 44 categories (18 fallen, 26 still human) and every carve-out in one file.
+    about: Inspect all 46 categories (19 fallen, 27 still human) and every carve-out in one file.

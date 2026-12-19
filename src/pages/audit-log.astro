@@ -1,8 +1,10 @@
 ---
 import { marked } from 'marked';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { readRootMarkdown, REPO_URL, withBase } from '../lib/dataset';
+import { formatAsOfDate, loadDataset, readRootMarkdown, REPO_URL, withBase } from '../lib/dataset';
 
+const dataset = loadDataset();
+const formattedDate = formatAsOfDate(dataset.as_of);
 const rawChangelog = readRootMarkdown('CHANGELOG.md').replace(/^#\s+.*\r?\n+/, '');
 const renderedChangelog = await marked.parse(rawChangelog);
 const base = import.meta.env.BASE_URL;
@@ -48,20 +50,40 @@ const stressTests = [
     unsolvedTarget: '#unsolved-05',
     lesson:
       'Finishing the 2026 Times final error-free faster than 14-time champ Mark Goodliffe settled rule-bound cryptics, while PuzzleWorld (18% AI vs. 44.4% human) showed open puzzlehunts stay unbeaten.'
+  },
+  {
+    agent: 'Jaxcalibur / Nessie123 / Pokerus',
+    domain: 'Pokémon Showdown Ladders (Aug-Nov 2026)',
+    verdict: 'Added Simultaneous-Move Hidden-Set Battlers as Fallen #19',
+    fallenTarget: '#fallen-19',
+    preserved: 'Huge Expanding Card Games (#12, close call)',
+    unsolvedTarget: '#unsolved-12',
+    lesson:
+      'Hobbyist self-play RL + search bots topped Randbats, VGC Reg M-C (Bo3/Bo1), and Gen 9 OU fairly (though VGC bots used curated pastes and Pokerus has not ablated teambuilding vs. play), without touching prose-driven 1,000+ card TCGs.'
+  },
+  {
+    agent: 'Claude Conjectures',
+    domain: 'Anthropic Genomics Scan (Dec 17, 2026)',
+    verdict: 'Added Scientific Conjecturing as Unsolved #27',
+    fallenTarget: '',
+    preserved: 'Autonomous Scientific Conjecturing (#27)',
+    unsolvedTarget: '#unsolved-27',
+    lesson:
+      'Claude agents generated ~2.3M raw leads (60k submitted for review), which human biologists filtered down to 270 conjectures (only 4 with preliminary cell-free support). High throughput is still short of autonomous scientific taste.'
   }
 ];
 ---
 
 <BaseLayout
   title="Audit Log: Superhuman AI Frontier"
-  description="How two audit rounds and 2026 breakthroughs (Ataraxos, Average Joe, The Rogue AI, Darmok) split narrow wins from the 26 still-human categories."
+  description={`How audit rounds and 2026 breakthroughs (Ataraxos, Average Joe, The Rogue AI, Darmok, Pokémon Showdown bots, Claude Conjectures) shaped the ${dataset.summary.fallen} fallen / ${dataset.summary.unsolved} still-human board.`}
   activeNav="audit-log"
 >
   <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-12">
     <div class="flex flex-wrap items-end justify-between gap-4 border-b pb-6" style="border-color: var(--border);">
       <div>
         <div class="font-mono-num text-xs" style="color: var(--fallen);">
-          Audit Notes · Two Rounds Before v1.0
+          Audit Notes · v{dataset.version} ({formattedDate})
         </div>
         <h1 class="font-display mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">
           How 2026 Wins Stress-Tested the List
@@ -101,9 +123,11 @@ const stressTests = [
             {item.lesson}
           </p>
           <div class="mt-3 flex flex-wrap gap-4 font-mono-num text-[11px]">
-            <a href={`${homeHref}${item.fallenTarget}`} class="underline underline-offset-2" style="color: var(--fallen);">
-              See Fallen &rarr;
-            </a>
+            {item.fallenTarget && (
+              <a href={`${homeHref}${item.fallenTarget}`} class="underline underline-offset-2" style="color: var(--fallen);">
+                See Fallen &rarr;
+              </a>
+            )}
             <a href={`${homeHref}${item.unsolvedTarget}`} class="underline underline-offset-2" style="color: var(--unsolved);">
               Left Open: {item.preserved} &rarr;
             </a>
@@ -112,6 +136,6 @@ const stressTests = [
       ))}
     </section>
 
-    <section id="v1.0" class="editorial-prose mt-9" set:html={renderedChangelog} />
+    <section id="v1.1" class="editorial-prose mt-9" set:html={renderedChangelog} />
   </div>
 </BaseLayout>

@@ -2,6 +2,18 @@
 
 All updates to `data/categories.yaml` get logged here and pushed out automatically to `/rss.xml`.
 
+## [v1.1] - 2026-12-19 - Pokémon Showdown & Scientific Conjecturing Update (19 Fallen, 27 Still Human)
+
+Added Fallen #19 (Pokémon Showdown ladders), expanded the scoreboard with a new 4th group (`Scientific Discovery`) for Unsolved #27, and added an early simultaneous-move footnote to Fallen #04.
+
+### What Changed in v1.1
+
+- Added **Fallen #19 — Simultaneous-Move Stochastic & Hidden-Set Battlers (Pokémon: Randbats, VGC, OU)**: Tier 3 statistical evidence (`statistical_extrapolation`) across Aug–Nov 2026 hobbyist self-play RL + search bots topping all three major Pokémon Showdown ladders under fair game rules — Jaxcalibur (Gen 9 Randbats #1, 2557 Elo peak, 95.3% GXE) followed by xTimeCrystalBot, Nessie123 (VGC Reg M-C Bo3 OTS #1), mikumiku37 (VGC Reg M-C Bo1 #1, 1857 Elo / 81.2% GXE), and Pokerus (Gen 9 OU #1 with an autonomous self-play teambuilder). Notes caveats that VGC bots piloted curated/human paste pools and Pokerus's teambuilding vs. battling split has not yet been formally ablated.
+- Updated **Unsolved #12 — Huge Expanding Card Games (Magic: The Gathering, Yu-Gi-Oh!)**: added an explicit carve-out linking to Fallen #19 clarifying that fixed-ruleset compiled battle simulators like Pokémon Showdown do not cross off open-ended, natural-language card-text TCGs.
+- Added **Unsolved #27 — Autonomous Scientific Conjecturing & Unifying Theory** (new `Scientific Discovery` group, `threat_level: medium`): tracks autonomous high-precision hypothesis generation without human filtering of >99% of raw candidates. Closest challenger: Anthropic's Claude Conjectures (Dec 17, 2026), which scanned genomics databases to yield ~2.3M raw leads (60,000 submitted for human review) curated by human biologists down to 270 conjectures backed by up to $100M in wet-lab grants (only 4 with preliminary cell-free support; TASTE eval still trails human researchers).
+- Updated **Fallen #04 — Poker & Fixed-Rule Betting Games**: added a brief footnote citing exploitative Rock-Paper-Scissors opponent-modeling bots (e.g., *Iocaine Powder*, 1999) as an early simultaneous-move psychological exploitation milestone (no new category added).
+- Explicitly excluded as separate categories: Metronome Battle (subsumed by Fallen #19) and OpenTTD (already covered under Fallen #14).
+
 ## [v1.0] - 2026-12-17 - Initial Release (18 Fallen, 26 Still Human)
 
 First public snapshot after two rounds of stress-testing the boundaries between the 18 fallen categories and the 26 still-human ones.

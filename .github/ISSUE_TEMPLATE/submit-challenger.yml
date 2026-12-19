@@ -1,5 +1,5 @@
 name: "Submit a Closer Challenger"
-description: "Report a new strongest bot or near-miss score on one of the 26 still-human categories."
+description: "Report a new strongest bot or near-miss score on one of the 27 still-human categories."
 title: "[Challenger] "
 labels: ["challenger", "triage"]
 body:

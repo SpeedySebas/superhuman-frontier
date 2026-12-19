@@ -10,11 +10,11 @@ Note before posting: any handle marked `[VERIFY HANDLE]` was intentionally left 
 
 ## Post 1/5 (Hook + Graphic)
 
-We mapped where autonomous AI actually beats the best human on earth as of Dec 17, 2026:
+We mapped where autonomous AI actually beats the best human on earth as of Dec 19, 2026:
 
-18 Fallen. 26 Still Human.
+19 Fallen. 27 Still Human.
 
-No average-human benchmarks. No reading game memory cheats. Just 44 specific categories and the receipts.
+No average-human benchmarks. No reading game memory cheats. Just 46 specific categories and the receipts.
 
 Live scoreboard: https://speedysebas.github.io/superhuman-frontier/
 
@@ -24,9 +24,10 @@ Live scoreboard: https://speedysebas.github.io/superhuman-frontier/
 
 ## Post 2/5 (The 2026 Wave)
 
-For twenty years only a handful of board games fell. Then 2026 knocked out or wrapped up eight categories at once:
+For decades only ten categories fell. Then 2026 knocked out or wrapped up nine categories (highlights below):
 
 - Stratego: Ataraxos beat 4x champ Pim Niemeijer 15-4-1
+- Pokémon Showdown (Randbats, VGC, OU): Jaxcalibur, Nessie123, mikumiku37, Pokerus topped all 3 ladders
 - Generals.io: Average Joe hit #1 (81.5% across 1,000 ladder games)
 - Cyberpunk TCG (150-card set): The Rogue AI went 307-31 vs. top 2 players
 - Times Cryptic Crosswords: Darmok beat Mark Goodliffe with 0 errors
@@ -41,6 +42,8 @@ Every open category lists carve-outs so narrow wins next door don't steal credit
 - Ataraxos (Stratego) != 3D detective games (Shadows of Doubt)
 - Darmok (Times Cryptics) != MIT Mystery Hunt or PuzzleWorld
 - Average Joe (Generals.io) != Trackmania Cup of the Day blind tracks
+- Pokémon Showdown bots != prose-driven MTG / Yu-Gi-Oh!
+- Claude Conjectures (Dec 17) opens #27: human biologists still filtered ~2.3M leads down to 270
 
 Two close calls look closest to falling next:
 #12 Huge Expanding TCGs (MTG, Yu-Gi-Oh!)
@@ -72,4 +75,5 @@ https://github.com/SpeedySebas/superhuman-frontier
 - Average Joe / Generals.io (Matej Straka, Martin Schmid, Viliam Lisy) `[VERIFY HANDLE]`
 - Darmok / UT Austin (Siddhartha Chatterjee) `[VERIFY HANDLE]`
 - The Rogue AI / ChoomBattler `[VERIFY HANDLE]`
+- Pokémon Showdown bots (Jaxcalibur, xTimeCrystalBot, Nessie123, mikumiku37, Pokerus) `[VERIFY HANDLE]`
 - OpusSolver (`github.com/gtw123/OpusSolver`) `[VERIFY HANDLE]`

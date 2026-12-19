@@ -109,7 +109,7 @@ body {
   box-shadow: 1px 1px 0 var(--border-strong);
 }
 
-/* 44-tile scoreboard cells */
+/* Scoreboard map tiles */
 .waffle-tile {
   transition: transform 110ms ease, filter 110ms ease, box-shadow 110ms ease;
 }

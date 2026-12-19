@@ -9,7 +9,7 @@ Raw dataset: https://github.com/SpeedySebas/superhuman-frontier/blob/main/data/c
 
 ## Shared Resolution Criteria (Paste into Every Market Description)
 
-> **Resolution Criteria (Superhuman AI Frontier v1.0):**
+> **Resolution Criteria (Superhuman AI Frontier v1.1):**
 > Resolves **YES** if, on or before **December 31, 2027 (23:59 UTC)**, a publicly verifiable autonomous AI system (LLM, RL, search, SAT/MILP, or hybrid) meets **at least one** of the three proof tiers defined in [Superhuman AI Frontier Rules](https://speedysebas.github.io/superhuman-frontier/methodology/) for the category's **in-scope games/benchmarks**, **without** relying on any listed **carve-out** or breaking the game's information rules (no reading hidden opponent cards, fog-of-war positions, or unseen state out of RAM or network packets; no artificial APM or reaction-time cap applies):
 >
 > 1. Tier 1 (head-to-head match): Beat the reigning world #1 or world championship finalist field in regulated, fair matches over a real sample.
@@ -25,9 +25,9 @@ Raw dataset: https://github.com/SpeedySebas/superhuman-frontier/blob/main/data/c
 - Close Date: `2027-12-31`
 - Category Link: `https://speedysebas.github.io/superhuman-frontier/#unsolved-12`
 - Description:
-  Following *The Rogue AI* sweeping Cyberpunk TCG's 150-card launch set in Dec 2026 (Fallen #6), Unsolved #12 is the #1 close call on the Superhuman AI Frontier scoreboard.
+  Following *The Rogue AI* sweeping Cyberpunk TCG's 150-card launch set in Dec 2026 (Fallen #6) and hobbyist bots topping all three major Pokémon Showdown ladders (Fallen #19), Unsolved #12 is the #1 close call on the Superhuman AI Frontier scoreboard.
   In-scope games: Full-Format *Magic: The Gathering*, *Yu-Gi-Oh!*, or *Wild Hearthstone* (1,000+ unique cards with prose-driven rule overrides and multi-expansion churn).
-  Carve-outs (will NOT resolve YES): Small fixed-pool launch sets (<200 cards), human-assisted hybrid bots (*Shadowverse: Worlds Beyond*), deterministic puzzles, or bots peeking at hidden opponent hands.
+  Carve-outs (will NOT resolve YES): Small fixed-pool launch sets (<200 cards), fixed-ruleset compiled battle simulators like Pokémon Showdown (Fallen #19), human-assisted hybrid bots (*Shadowverse: Worlds Beyond*), deterministic puzzles, or bots peeking at hidden opponent hands.
   *(Paste Shared Resolution Criteria above.)*
 
 ---
@@ -93,8 +93,8 @@ Raw dataset: https://github.com/SpeedySebas/superhuman-frontier/blob/main/data/c
 ---
 
 ## Market 7 (Aggregate Tracker Market)
-- Title: How many of the 26 still-human categories on Superhuman AI Frontier will move to "Fallen" by December 31, 2027?
+- Title: How many of the 27 still-human categories on Superhuman AI Frontier will move to "Fallen" by December 31, 2027?
 - Suggested Buckets: `0-1` | `2-3` | `4-6` | `7-10` | `11+`
 - Category Link: `https://speedysebas.github.io/superhuman-frontier/`
 - Description:
-  Starting snapshot as of December 17, 2026: **18 fallen, 26 still human** (`v1.0` in `SpeedySebas/superhuman-frontier`). Resolves to the verified count of Unsolved #1 to #26 categories clearing Tier 1, Tier 2, or Tier 3 proof without carve-out loopholes by December 31, 2027.
+  Starting snapshot as of December 19, 2026: **19 fallen, 27 still human** (`v1.1` in `SpeedySebas/superhuman-frontier`). Resolves to the verified count of Unsolved #1 to #27 categories clearing Tier 1, Tier 2, or Tier 3 proof without carve-out loopholes by December 31, 2027.

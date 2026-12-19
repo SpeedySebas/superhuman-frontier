@@ -24,12 +24,39 @@ function findBrowserExecutable() {
 }
 
 const dataset = yaml.load(fs.readFileSync(path.join(rootDir, 'data', 'categories.yaml'), 'utf8'));
+const totalCount = dataset.categories.length;
 const fallen = dataset.categories.filter((c) => c.status === 'fallen');
 const unsolved = dataset.categories.filter((c) => c.status === 'unsolved');
 const highThreats = unsolved.filter((c) => c.threat_level === 'high');
+const highThreatNums = highThreats.map((c) => `#${c.canonical_number}`).join(', ');
 
 const wave2026 = fallen.filter((c) => c.decisive_year === 2026);
 const priorCount = fallen.length - wave2026.length;
+
+function formatAsOfDate(isoDate) {
+  const [year, month, day] = String(isoDate).split('-').map(Number);
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  if (!year || !month || !day || !months[month - 1]) return String(isoDate);
+  return `${months[month - 1]} ${day}, ${year}`;
+}
+const asOfLabel = formatAsOfDate(dataset.as_of);
+
+const tierLabelMap = {
+  direct_h2h: 'Head-to-head',
+  mathematical_proof: 'Math solve',
+  statistical_extrapolation: 'Stats >95%'
+};
+
+const groupCounts = [
+  { key: 'Core Games', label: 'Games', desc: 'Factorio Space Age, NetHack/DCSS streaks, War in the East 2, MIT Mystery Hunt, Full-Press Diplomacy, Trackmania COTD, EVE Online' },
+  { key: 'Perceptual & Forensic', label: 'Sound & Fakes', desc: 'Compressed deepfake video (CharadesDF 53.7% vs 78.4%), weird sound riddles & old photos (YearGuessr)' },
+  { key: 'Subjective & Creative', label: 'Creative & Debate', desc: 'Word-capped debate, full-length novels, top-tier comedy, original songwriting, inventing new art styles' },
+  { key: 'Scientific Discovery', label: 'Science', desc: 'Autonomous scientific conjecturing & unifying theory (Claude Conjectures curated by humans)' }
+].map((g) => ({
+  ...g,
+  fallen: fallen.filter((c) => c.group === g.key).length,
+  unsolved: unsolved.filter((c) => c.group === g.key).length
+}));
 
 function escapeHtml(s) {
   return String(s)
@@ -40,8 +67,8 @@ function escapeHtml(s) {
 }
 
 function renderWaffleTiles(small = false) {
-  const size = small ? 28 : 34;
-  const fontSize = small ? 11 : 12;
+  const size = small ? 24 : 34;
+  const fontSize = small ? 10 : 12;
   const fallenTiles = fallen
     .map(
       (c) =>
@@ -111,11 +138,13 @@ function buildOgHtml() {
     color: #555047;
   }
   .groups {
-    margin-top: 20px;
-    font-size: 13px;
+    margin-top: 18px;
+    font-size: 12.5px;
     color: #555047;
-    line-height: 1.5;
-    white-space: nowrap;
+    line-height: 1.55;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 16px;
   }
   .map-box {
     background: #FCFBF7;
@@ -137,7 +166,7 @@ function buildOgHtml() {
     font-weight: 700;
     margin-bottom: 8px;
   }
-  .grid-6 { display: grid; grid-template-columns: repeat(6, 34px); gap: 5px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 34px); gap: 5px; }
   .grid-7 { display: grid; grid-template-columns: repeat(7, 34px); gap: 5px; }
   .footer {
     border-top: 1px solid #D8D1C2;
@@ -161,8 +190,8 @@ function buildOgHtml() {
 </head>
 <body>
   <div class="mono top-meta">
-    <span><strong style="color:#1A1917;">Superhuman Frontier</strong> · 44 categories tracked</span>
-    <span>Snapshot: Dec 17, 2026</span>
+    <span><strong style="color:#1A1917;">Superhuman Frontier</strong> · ${totalCount} categories tracked</span>
+    <span>Snapshot: ${escapeHtml(asOfLabel)}</span>
   </div>
 
   <div class="mid">
@@ -176,19 +205,24 @@ function buildOgHtml() {
         No average-human benchmarks or memory-reading shortcuts.
       </div>
       <div class="mono groups">
-        Games: 14 / 19 &nbsp;·&nbsp; Sound &amp; Fakes: 3 / 2 &nbsp;·&nbsp; Writing, Art &amp; Debate: 1 / 5
+        ${groupCounts
+          .map(
+            (g) =>
+              `<span><strong style="color:#1A1917;">${escapeHtml(g.label)}:</strong> <span style="color:#176846;">${g.fallen}F</span> · <span style="color:#C9421E;">${g.unsolved}H</span></span>`
+          )
+          .join('')}
       </div>
     </div>
 
     <div class="map-box">
       <div class="mono map-hdr">
-        <span style="color:#1A1917;font-weight:700;">The 44-Tile Scoreboard</span>
-        <span>Amber = Close Call (#12, #14)</span>
+        <span style="color:#1A1917;font-weight:700;">The ${totalCount}-Tile Scoreboard</span>
+        <span>Amber = Close Call (${escapeHtml(highThreatNums)})</span>
       </div>
-      <div style="display:flex;gap:20px;align-items:flex-start;">
+      <div style="display:flex;gap:22px;align-items:flex-start;">
         <div>
           <div class="mono tile-sec-label" style="color:#176846;">Fallen (${fallen.length})</div>
-          <div class="grid-6">${fallenTiles}</div>
+          <div class="grid-5">${fallenTiles}</div>
         </div>
         <div>
           <div class="mono tile-sec-label" style="color:#C9421E;">Still Human (${unsolved.length})</div>
@@ -274,7 +308,7 @@ function buildScoreboardHtml() {
   }
   .row-item {
     border-bottom: 1px solid #D8D1C2;
-    padding: 7px 0;
+    padding: 5.5px 0;
   }
   .row-item:last-child { border-bottom: 0; }
   .threat-item {
@@ -285,8 +319,8 @@ function buildScoreboardHtml() {
   }
   .mini-cols {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
     margin-top: 14px;
     border-top: 1px solid #D8D1C2;
     padding-top: 12px;
@@ -307,7 +341,7 @@ function buildScoreboardHtml() {
   <div class="top">
     <div>
       <div class="mono" style="font-size:14px;color:#555047;">
-        Superhuman Frontier · Snapshot Dec 17, 2026 · 44 Categories
+        Superhuman Frontier · Snapshot ${escapeHtml(asOfLabel)} · ${totalCount} Categories
       </div>
       <div class="serif h1">
         <span style="color:#176846;">${fallen.length} Fallen.</span>
@@ -330,35 +364,34 @@ function buildScoreboardHtml() {
 
         <div style="margin-top:4px;">
           ${wave2026
-            .slice(0, 8)
             .map(
               (c) => `
             <div class="row-item">
               <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
-                <span style="font-size:13.5px;font-weight:700;color:#1A1917;">#${String(c.canonical_number).padStart(2, '0')} ${escapeHtml(c.name)}</span>
-                <span class="mono" style="font-size:11px;color:#176846;white-space:nowrap;">${escapeHtml(c.proof_tier.replace('_', ' '))}</span>
+                <span style="font-size:12.5px;font-weight:700;color:#1A1917;">#${String(c.canonical_number).padStart(2, '0')} ${escapeHtml(c.name)}</span>
+                <span class="mono" style="font-size:10.5px;color:#176846;white-space:nowrap;">${escapeHtml(tierLabelMap[c.proof_tier] || c.proof_tier)}</span>
               </div>
-              <div style="font-size:11.5px;color:#555047;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.flagship_agent)}</div>
+              <div style="font-size:11px;color:#555047;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.flagship_agent)}</div>
             </div>`
             )
             .join('')}
         </div>
       </div>
 
-      <div style="background:#EDE8DC;border:1px solid #D8D1C2;padding:10px 12px;margin-top:8px;">
+      <div style="background:#EDE8DC;border:1px solid #D8D1C2;padding:9px 12px;margin-top:8px;">
         <div class="mono" style="font-size:11px;font-weight:700;color:#176846;">1994-2025 ALSO FALLEN (${priorCount})</div>
-        <div style="font-size:12px;color:#1A1917;margin-top:3px;line-height:1.35;">
-          Chess, Go, Checkers, Shogi · Backgammon · Poker · Bridge declarer play · 17-hero Dota 2 · GT Sophy &amp; Swift drones · Atari 57 · Jeopardy! &amp; trivia · Scrabble &amp; grid solvers · ESC-50 sound sorting
+        <div style="font-size:11.5px;color:#1A1917;margin-top:3px;line-height:1.35;">
+          Chess, Go, Checkers, Othello, Shogi · Backgammon · Poker (incl. 1999 RPS footnote) · Bridge declarer play · 17-hero Dota 2 · GT Sophy &amp; Swift drones · Atari 57 · Jeopardy! &amp; trivia · Scrabble &amp; grid solvers · ESC-50 sound sorting
         </div>
       </div>
     </div>
 
-    <!-- Right Column: Still Human + 44-tile map + High-threat near misses -->
+    <!-- Right Column: Still Human + tile map + High-threat near misses -->
     <div class="sheet">
       <div>
         <div class="sec-hdr">
           <span class="serif" style="font-size:22px;font-weight:700;color:#C9421E;">Still Human (${unsolved.length}) &amp; Close Calls</span>
-          <span class="mono" style="font-size:12px;color:#555047;">44-tile map below</span>
+          <span class="mono" style="font-size:12px;color:#555047;">${totalCount}-tile map below</span>
         </div>
 
         ${highThreats
@@ -377,39 +410,32 @@ function buildScoreboardHtml() {
           .join('')}
 
         <div class="mini-cols">
+          ${groupCounts
+            .map(
+              (g) => `
           <div>
-            <div class="mono" style="font-size:12px;font-weight:700;color:#C9421E;">GAMES (19)</div>
-            <div style="font-size:12.5px;color:#555047;margin-top:4px;line-height:1.4;">
-              Factorio Space Age, NetHack/DCSS streaks, War in the East 2, MIT Mystery Hunt, Full-Press Diplomacy, Trackmania COTD, EVE Online
+            <div class="mono" style="font-size:11px;font-weight:700;color:#C9421E;">${escapeHtml(g.label.toUpperCase())} (${g.unsolved})</div>
+            <div style="font-size:11.5px;color:#555047;margin-top:4px;line-height:1.35;">
+              ${escapeHtml(g.desc)}
             </div>
-          </div>
-          <div>
-            <div class="mono" style="font-size:12px;font-weight:700;color:#C9421E;">SOUND &amp; FAKES (2)</div>
-            <div style="font-size:12.5px;color:#555047;margin-top:4px;line-height:1.4;">
-              Compressed deepfake video (CharadesDF 53.7% vs 78.4%), weird sound riddles &amp; old photos (YearGuessr)
-            </div>
-          </div>
-          <div>
-            <div class="mono" style="font-size:12px;font-weight:700;color:#C9421E;">CREATIVE &amp; DEBATE (5)</div>
-            <div style="font-size:12.5px;color:#555047;margin-top:4px;line-height:1.4;">
-              Word-capped debate, full-length novels, top-tier comedy, original songwriting, inventing new art styles
-            </div>
-          </div>
+          </div>`
+            )
+            .join('')}
         </div>
-        <div style="background:#EDE8DC;border:1px solid #D8D1C2;padding:9px 12px;margin-top:16px;font-size:12px;color:#555047;line-height:1.4;">
+        <div style="background:#EDE8DC;border:1px solid #D8D1C2;padding:9px 12px;margin-top:14px;font-size:11.5px;color:#555047;line-height:1.4;">
           <strong style="color:#1A1917;">Carve-outs keep it honest:</strong>
-          Ataraxos (Stratego) doesn't cross off 3D detective games. Darmok (Times Cryptics) doesn't cross off MIT Mystery Hunt. The Rogue AI (150-card Cyberpunk) doesn't cross off Magic: The Gathering.
+          Ataraxos (Stratego) doesn't cross off 3D detective games. Darmok (Times Cryptics) doesn't cross off MIT Mystery Hunt. The Rogue AI (150-card Cyberpunk) &amp; Pokémon Showdown bots don't cross off Magic: The Gathering.
         </div>
       </div>
 
       <div style="border-top:1px solid #D8D1C2;padding-top:12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:14px;">
         <div>
-          <div class="mono" style="font-size:11px;color:#176846;font-weight:700;margin-bottom:5px;">FALLEN (18)</div>
-          <div style="display:grid;grid-template-columns:repeat(9,28px);gap:4px;">${fallenTiles}</div>
+          <div class="mono" style="font-size:11px;color:#176846;font-weight:700;margin-bottom:5px;">FALLEN (${fallen.length})</div>
+          <div style="display:grid;grid-template-columns:repeat(10,24px);gap:4px;">${fallenTiles}</div>
         </div>
         <div>
-          <div class="mono" style="font-size:11px;color:#C9421E;font-weight:700;margin-bottom:5px;">STILL HUMAN (26)</div>
-          <div style="display:grid;grid-template-columns:repeat(13,28px);gap:4px;">${unsolvedTiles}</div>
+          <div class="mono" style="font-size:11px;color:#C9421E;font-weight:700;margin-bottom:5px;">STILL HUMAN (${unsolved.length})</div>
+          <div style="display:grid;grid-template-columns:repeat(14,24px);gap:4px;">${unsolvedTiles}</div>
         </div>
       </div>
     </div>
